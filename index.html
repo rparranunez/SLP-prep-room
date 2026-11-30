@@ -144,9 +144,14 @@ const SKILLS=[
  {id:"exam",name:"Exam info",c:"var(--E)",d:"Format, levels, tips",ic:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#555" stroke-width="1.6"/>'}
 ];
 const KINDS={material:"My material",activity:"Activity",link:"Link",blog:"Blog post"};
-/* Posts with this tag are highlighted and shown first in their skill */
-const FEATURED_TAG="types-of-writing";
-const isFeat=p=>p.tags.includes(FEATURED_TAG);
+/* Posts with one of these tags are highlighted and shown first in their skill.
+   To add a new group: add a line with the tag, the heading, the subtitle, the badge text and the heading for the rest. */
+const FEATURED=[
+ {tag:"types-of-writing",head:"Types of writing",sub:"Model texts and practice for each type",badge:"Text type",rest:"More resources"},
+ {tag:"reading-tips",head:"Reading tips",sub:"Start here: how to approach the reading test",badge:"💡 Tip",rest:"Reading practice"}
+];
+const featOf=p=>FEATURED.find(f=>p.tags.includes(f.tag));
+const isFeat=p=>!!featOf(p);
 const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -194,7 +199,7 @@ function renderTags(){
 function card(p){
   const s=SK[p.skill];
   const f=isFeat(p);
-  return `<article class="card${f?" feat":""}" tabindex="0" data-open="${esc(p.id)}" style="--c:${s.c}">${p.pinned?'<span class="pin">Pinned</span>':f?'<span class="badge">Text type</span>':""}
+  return `<article class="card${f?" feat":""}" tabindex="0" data-open="${esc(p.id)}" style="--c:${s.c}">${p.pinned?'<span class="pin">Pinned</span>':f?`<span class="badge">${esc(featOf(p).badge)}</span>`:""}
   <div class="meta"><span class="kind">${KINDS[p.kind]}</span><span>${s.name}</span>${p.level?`<span>${esc(p.level)}</span>`:""}</div>
   <h3>${esc(p.title)}</h3>${p.summary?`<p>${esc(p.summary)}</p>`:""}
   <div class="meta">${p.tags.slice(0,4).map(t=>"#"+esc(t)).join(" ")}</div></article>`;
@@ -203,9 +208,11 @@ function render(){
   renderTabs();renderTags();
   const list=filtered(false);
   $("#countNote").textContent=`${posts.length} resources`;
-  const split=(st.skill!=="all"||st.tag===FEATURED_TAG)&&list.some(isFeat);
-  const feat=list.filter(isFeat).sort((a,b)=>a.title.localeCompare(b.title)),rest=list.filter(p=>!isFeat(p));
-  $("#grid").innerHTML=split?`<h2 class="gridhead">Types of writing<span>Model texts and practice for each type</span></h2>`+feat.map(card).join("")+(rest.length?`<h2 class="gridhead" style="margin-top:18px">More resources</h2>`+rest.map(card).join(""):""):list.length?list.map(card).join(""):`<div class="empty">${posts.length?"Nothing matches these filters yet.":"No resources yet — check back soon."}</div>`;
+  const groups=FEATURED.map(f=>({f,items:list.filter(p=>featOf(p)===f).sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}))})).filter(g=>g.items.length&&(st.skill!=="all"||st.tag===g.f.tag));
+  const shown=new Set(groups.flatMap(g=>g.items));
+  const rest=list.filter(p=>!shown.has(p)).sort((a,b)=>(b.pinned-a.pinned)||b.date.localeCompare(a.date)||a.title.localeCompare(b.title,undefined,{numeric:true}));
+  const restHead=groups.length===1?groups[0].f.rest:"More resources";
+  $("#grid").innerHTML=groups.length?groups.map(g=>`<h2 class="gridhead">${esc(g.f.head)}<span>${esc(g.f.sub)}</span></h2>`+g.items.map(card).join("")).join("")+(rest.length?`<h2 class="gridhead" style="margin-top:18px">${esc(restHead)}</h2>`+rest.map(card).join(""):""):list.length?list.map(card).join(""):`<div class="empty">${posts.length?"Nothing matches these filters yet.":"No resources yet — check back soon."}</div>`;
 }
 function related(p){
   return posts.filter(o=>o.id!==p.id).map(o=>({o,s:o.tags.filter(t=>p.tags.includes(t)).length*2+(o.skill===p.skill?1:0)})).filter(x=>x.s>1).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.o);
