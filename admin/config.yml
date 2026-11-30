@@ -80,3 +80,11 @@ collections:
           - { label: "Texto de bienvenida", name: intro, widget: text }
           - { label: "Autora (sale en el pie)", name: author, widget: string }
           - { label: "Texto del pie", name: footer, widget: string, required: false }
+      - name: about
+        label: Sección About me
+        file: content/about.json
+        fields:
+          - { label: "Título", name: title, widget: string }
+          - { label: "Foto (opcional)", name: photo, widget: image, required: false, hint: "Si la dejas vacía, sale un círculo con la R." }
+          - { label: "Frase corta bajo el título", name: intro, widget: string, required: false }
+          - { label: "Texto", name: body, widget: markdown }

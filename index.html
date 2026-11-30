@@ -81,6 +81,11 @@ form.ed textarea{min-height:220px;resize:vertical}
 .ask.on{display:flex}
 .status{font-size:14px;color:var(--soft);min-height:1.4em}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:14px}
+.aboutbtn{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px}
+.aboutbtn .av{width:32px;height:32px;font-size:15px}
+.av{flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;background:var(--W);color:#fff;display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:700;font-size:44px;overflow:hidden}
+.about-head{display:flex;gap:18px;align-items:center;margin:10px 0 6px}
+.about-head h2{margin:0 0 4px}
 @media(max-width:900px){.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{min-height:88px}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tab,.panel{transition:none}}
@@ -96,6 +101,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
       <h1 id="siteTitle">SLP Prep Room</h1>
       <p id="intro">Materials, links and tips to get you ready for the STANAG 6001 exam. Pick a skill, filter by tag, open anything that looks useful.</p>
     </div>
+    <button class="chip aboutbtn" type="button" data-about><span class="av" id="aboutAv" aria-hidden="true">R</span>About me</button>
   </header>
 
   <div class="allbar">
@@ -116,7 +122,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
 
   <footer>
     <p style="margin:0 0 6px"><strong>Created by <span id="author">Raquel</span></strong> · <span id="footerText">New resources appear here as I add them — check back before each class.</span></p>
-    <a href="/admin/" style="color:var(--soft)">Teacher login</a>
+    <a href="#about" style="color:var(--soft)">About me</a> · <a href="/admin/" style="color:var(--soft)">Teacher login</a>
   </footer>
 </div>
 
@@ -208,6 +214,18 @@ function openPost(id){
   $("#veil").classList.add("on");pan.classList.add("on");pan.scrollTop=0;
   history.replaceState(null,"","#post-"+p.id);
 }
+let about=null;
+const avatar=(cls,id)=>about&&safeImg(about.photo)?`<img class="${cls}"${id?` id="${id}"`:""} src="${esc(safeImg(about.photo))}" alt="">`:`<span class="${cls}"${id?` id="${id}"`:""} aria-hidden="true">R</span>`;
+function safeImg(u){u=String(u||"").trim();return /^\/[^\/]/.test(u)||/^https:\/\//i.test(u)?u:""}
+function openAbout(){
+  if(!about)return;
+  const pan=$("#panel");pan.style.setProperty("--c","var(--W)");
+  pan.innerHTML=`<button class="btn close" type="button" data-close>Close</button>
+  <div class="about-head">${avatar("av")}<div><h2>${esc(about.title||"About me")}</h2>${about.intro?`<p style="color:var(--soft);margin:0">${esc(about.intro)}</p>`:""}</div></div>
+  <div class="body">${md(about.body||"")}</div>`;
+  $("#veil").classList.add("on");pan.classList.add("on");pan.scrollTop=0;
+  history.replaceState(null,"","#about");
+}
 function hide(){$("#veil").classList.remove("on");$("#panel").classList.remove("on");history.replaceState(null,"",st.skill==="all"?location.pathname:"#"+st.skill)}
 
 document.addEventListener("click",e=>{
@@ -216,6 +234,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.tag!==undefined){st.tag=st.tag===t.dataset.tag?"":t.dataset.tag;render();return}
   if(t.dataset.tagjump){st.tag=t.dataset.tagjump;st.skill="all";hide();render();return}
   if(t.dataset.open){openPost(t.dataset.open);return}
+  if(t.hasAttribute("data-about")){openAbout();return}
   if(t.hasAttribute("data-close"))hide();
 });
 document.addEventListener("keydown",e=>{
@@ -227,7 +246,7 @@ $("#q").addEventListener("input",e=>{st.q=e.target.value;render()});
 $("#kindSel").innerHTML=`<option value="">All types</option>`+Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
 $("#kindSel").addEventListener("change",e=>{st.kind=e.target.value;render()});
 $("#levelSel").addEventListener("change",e=>{st.level=e.target.value;render()});
-function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(SK[h]){st.skill=h;render()}else if(h.startsWith("post-"))openPost(h.slice(5))}
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(SK[h]){st.skill=h;render()}else if(h==="about")openAbout();else if(h.startsWith("post-"))openPost(h.slice(5))}
 window.addEventListener("hashchange",fromHash);
 
 fetch("/content/settings.json").then(r=>r.ok?r.json():null).then(s=>{if(!s)return;
@@ -235,6 +254,10 @@ fetch("/content/settings.json").then(r=>r.ok?r.json():null).then(s=>{if(!s)retur
   if(s.intro)$("#intro").textContent=s.intro;
   if(s.author)$("#author").textContent=s.author;
   if(s.footer!==undefined)$("#footerText").textContent=s.footer;
+}).catch(()=>{});
+fetch("/content/about.json").then(r=>r.ok?r.json():null).then(a=>{if(!a)return;about=a;
+  const old=$("#aboutAv");if(old)old.outerHTML=avatar("av","aboutAv");
+  if(location.hash==="#about")openAbout();
 }).catch(()=>{});
 fetch("/posts.json").then(r=>r.json()).then(list=>{posts=list.map(norm);render();fromHash()})
   .catch(()=>{$("#grid").innerHTML='<div class="empty">Couldn’t load the resources. Please refresh the page.</div>'});
