@@ -137,7 +137,7 @@ const KINDS={material:"My material",activity:"Activity",link:"Link",blog:"Blog p
 const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const safeUrl=u=>typeof u==="string"&&/^https:\/\//i.test(u.trim())?u.trim():"";
+const safeUrl=u=>typeof u==="string"&&(/^https:\/\//i.test(u.trim())||/^\/[^\/]/.test(u.trim()))?u.trim():"";
 
 let posts=[];
 const st={skill:"all",q:"",kind:"",level:"",tag:""};

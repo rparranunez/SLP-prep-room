@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pros and cons essay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-100:light-dark(#fcf8f6,#241f30);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-500:light-dark(#a3979e,#7d7387);
+--color-neutral-600:light-dark(#7a6e77,#a99fb1);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--color-divider:light-dark(#efe2da,#3b3348);
+--line:light-dark(#ecdcd3,#3d3449);
+--hl-request:light-dark(#f6d3de,#5a2a3a);
+--font-body:"Lexend",system-ui,sans-serif;--font-heading:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-heading)}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* Hero */
+.hero{position:relative;height:clamp(150px,19vw,220px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:6px 0 0;font-weight:500;font-size:15px}
+.hscore{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;background:rgb(255 255 255 / .82);padding:8px 14px;border-radius:999px;color:#22192f}
+.bars{display:flex;gap:3px;align-items:flex-end;height:20px}
+.bar{width:9px;height:20px;background:#ffd9cc;border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
+.bar>div{background:#22192f;transition:height .4s}
+.float{animation:float 6s ease-in-out infinite}
+.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.8s ease-in-out infinite}
+@keyframes flag{50%{transform:scaleX(.8)}}
+
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}
+.tab{flex:none;display:inline-flex;align-items:center;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+
+/* Generic */
+.page-sec{padding:28px 0 32px}
+.shead{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 480px}
+.bignum{flex:0 0 72px;font-size:56px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:19px}
+h3{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.15}
+.kicker{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;font-size:15px;font-weight:700;background:var(--color-text);color:var(--color-bg);text-decoration:none}
+.button:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.button:disabled{opacity:.45;cursor:not-allowed}
+.button svg{width:18px;height:18px}
+.secondary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);font-size:15px;font-weight:700;text-decoration:none}
+.secondary:hover:not(:disabled){border-color:var(--color-text)}
+.secondary:disabled{opacity:.45;cursor:not-allowed}
+.secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.secondary svg{width:17px;height:17px}
+.hint{color:var(--color-neutral-700)}
+.feedback{font-size:16px;margin:6px 0 0;display:block;color:var(--color-neutral-700)}
+.wrong{color:var(--color-accent-700)!important}
+.right{color:var(--color-text)!important;font-weight:600}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking,.secondary.speaking{background:var(--color-accent);color:#22192f;border-color:var(--color-accent)}
+.task{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:18px;padding:16px 18px;margin-bottom:18px;font-size:18px}
+.task svg{width:40px;height:40px;flex:none}
+.task small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:13px;margin-bottom:2px}
+.lvl{display:inline-block;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);padding:0 9px;font-size:13px;font-weight:800;vertical-align:middle;line-height:1.7}
+.lvl.l2{background:var(--color-text);color:var(--color-bg)}
+details.card summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:10px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::before{content:"+";width:28px;height:28px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;font-weight:800;flex:none}
+details.card[open] summary::before{content:"–"}
+details.card[open] summary{margin-bottom:14px}
+.sw{flex:none;width:22px;height:14px;display:inline-block;border-radius:4px}
+.sw-open{background:var(--color-accent)}.sw-time{background:var(--color-accent-200)}.sw-problem{background:var(--color-text)}
+.sw-link{height:0;border-bottom:3px solid var(--color-text);border-radius:0}.sw-request{background:var(--hl-request)}.sw-close{background:var(--color-neutral-300)}
+
+/* Structure */
+.anatomy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.mail{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:sticky;top:80px}
+.mail-top{background:var(--color-surface);padding:10px 14px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.mail-top i{width:11px;height:11px;border-radius:50%;display:block;background:var(--color-neutral-400)}
+.mail-top i:first-child{background:var(--color-accent)}.mail-top i:nth-child(2){background:var(--color-accent-300)}
+.mail-top span{margin-left:10px;font-size:14px;color:var(--color-neutral-700)}
+.mail-body{padding:16px 18px;display:grid;gap:9px}
+.sk{display:flex;gap:10px;align-items:center;border-radius:12px;padding:6px 8px;transition:background .2s}
+.sk b{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.sk .lines{flex:1;display:grid;gap:5px}
+.sk .lines i{display:block;height:8px;border-radius:5px;background:var(--color-neutral-300)}
+.sk .lines i.subj{height:10px;background:var(--color-accent-200)}
+.sk.on{background:var(--color-accent-100)}
+.steps{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.step{display:flex;gap:13px;align-items:flex-start;background:var(--color-bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.step b.n{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.step strong{display:block;font-weight:800}
+.step span.d{color:var(--color-neutral-700);font-size:16px}
+.step.on{border-color:var(--color-accent);box-shadow:0 0 0 3px var(--color-accent-200)}
+.pair{display:flex;flex-direction:column;gap:8px}
+.pair .arrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.pair .arrow em{font-style:italic;background:var(--color-surface);border-radius:999px;padding:4px 12px}
+.pair .arrow svg{width:18px;height:18px;color:var(--color-accent)}
+
+/* Language */
+.lang-card h3{display:flex;align-items:center;gap:10px;font-size:20px}
+.phrase{display:flex;gap:6px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--color-divider)}
+.phrase:first-of-type{border-top:0}
+.phrase span{flex:1;font-style:italic;font-size:18px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--color-divider)}
+.ba:first-of-type{border-top:0}
+.ba .before{background:var(--color-accent-100);border-radius:12px;padding:9px 12px;text-decoration:line-through;text-decoration-color:var(--color-accent)}
+.ba .after{background:var(--color-surface);border-radius:12px;padding:9px 12px;font-weight:600}
+.ba svg{width:22px;height:22px;color:var(--color-accent)}
+.ba-label{grid-column:1/-1;color:var(--color-accent-700)}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vocab span{border:1px solid var(--line);border-radius:18px;padding:4px 12px;font-size:16px;font-weight:600}
+.vocab span b{color:var(--color-accent-700)}
+
+/* Models */
+.topic-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.topic{display:flex;align-items:center;gap:12px;text-align:left;background:var(--color-bg);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:800;font-size:18px}
+.topic svg{width:52px;height:52px;flex:none}
+.topic small{display:block;font-weight:400;color:var(--color-neutral-700);font-size:14px}
+.topic:hover{border-color:var(--color-accent)}
+.topic[aria-pressed="true"]{border-color:var(--color-text);box-shadow:0 0 0 3px var(--color-accent-200)}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#22192f;color:#f5eee9;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.play{width:50px;height:50px;border-radius:50%;border:0;background:var(--color-accent);color:#22192f;display:grid;place-items:center;flex:none}
+.play:hover{background:#ff8a6a}
+.play svg{width:22px;height:22px}
+.player .meta{flex:1;min-width:150px;line-height:1.3}
+.player .meta strong{display:block}
+.player .meta span{font-size:14px;color:#ffb8a3}
+.player select{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:7px 12px;max-width:220px}
+.player select option{color:#22192f}
+.player .ghost{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px}
+.player .ghost svg{width:16px;height:16px}
+.wave{display:flex;gap:3px;align-items:flex-end;height:22px}
+.wave i{width:4px;height:6px;background:#ffb8a3;border-radius:3px}
+.player.is-playing .wave i{animation:eq .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s!important}.wave i:nth-child(3){animation-delay:.3s!important}.wave i:nth-child(4){animation-delay:.45s!important}.wave i:nth-child(5){animation-delay:.6s!important}
+@keyframes eq{50%{height:22px}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--color-bg)}
+.legend span{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.email{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.email-head{background:var(--color-surface);border-bottom:1px solid var(--line);padding:14px 20px;display:grid;gap:4px;font-size:16px}
+.email-head .row{display:flex;gap:10px}
+.email-head .row b{width:70px;color:var(--color-neutral-700);font-weight:600;flex:none}
+.email-content{padding:22px clamp(18px,3vw,30px);font-size:19px;line-height:1.8}
+.para{position:relative;margin:0 0 16px}
+.para:last-child{margin:0}
+.para .tagline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--color-accent-700);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.para .tagline b{width:22px;height:22px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:12px}
+.para .note{display:block;font-size:15.5px;line-height:1.5;color:var(--color-neutral-700);background:var(--color-neutral-100);border-left:3px solid var(--color-accent-300);border-radius:6px;padding:6px 11px;margin-top:6px}
+.annotations-off .note,.annotations-off .tagline{display:none}
+.email-content .s{border-radius:6px;padding:1px 2px;cursor:pointer;transition:background .2s}
+.email-content .s:hover{background:var(--color-surface)}
+.email-content .s.active{background:var(--color-accent-100);box-shadow:0 0 0 2px var(--color-accent-300)}
+.email-content mark{background:transparent;color:inherit;border-radius:5px}
+.hl mark{padding:1px 5px;font-weight:700}
+.hl mark[data-k="open"]{background:var(--color-accent);color:#22192f}
+.hl mark[data-k="time"]{background:var(--color-accent-200)}
+.hl mark[data-k="problem"]{background:var(--color-text);color:var(--color-bg)}
+.hl mark[data-k="link"]{padding:0;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.hl mark[data-k="request"]{background:var(--hl-request)}
+.hl mark[data-k="close"]{background:var(--color-neutral-300)}
+.no-audio{background:var(--color-accent-100);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+
+/* Practice */
+.activity{margin-bottom:18px}
+.activity-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.num{font-size:40px;font-weight:800;line-height:1;color:var(--color-accent);flex:none}
+.activity-head h3{margin:0;flex:1;font-size:clamp(22px,2.4vw,28px)}
+.ascore{font-size:14px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:4px 12px}
+.question{padding:14px 0;border-top:1px solid var(--color-divider)}
+.q-text{font-weight:600;margin-bottom:8px;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-size:16px;font-weight:700;padding:8px 16px;min-height:42px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);border-radius:999px;text-align:left}
+.opt.round{width:44px;height:44px;padding:0;text-align:center;border-radius:50%}
+.opt:hover{border-color:var(--color-accent)}
+.opt[aria-pressed="true"]{border-color:var(--color-text);background:var(--color-text);color:var(--color-bg)}
+.opt.is-right{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.opt.is-wrong{background:var(--color-accent-100);color:var(--color-text);border-color:var(--color-accent)}
+.gap-input{width:9.5em;max-width:100%;font-weight:700;padding:0 8px;border:0;border-bottom:3px solid var(--color-text);background:var(--color-neutral-100);border-radius:6px 6px 0 0;text-align:center;font-size:17px}
+.gap-input:focus{outline:none;background:var(--color-accent-100)}
+.gap-input.ok{background:var(--color-surface);border-color:var(--color-text)}
+.gap-input.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.controls>.feedback{margin:0 0 0 8px;font-weight:800;color:var(--color-accent-700)}
+
+/* Your turn */
+.task-picker{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.task-dots{display:flex;flex-wrap:wrap;gap:6px}
+.task-dot{display:flex;align-items:center;gap:8px;background:var(--color-bg);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;min-height:40px}
+.task-dot b{width:28px;height:28px;border-radius:50%;background:var(--color-surface);display:grid;place-items:center;font-size:13px}
+.task-dot:hover{border-color:var(--color-accent)}
+.task-dot[aria-pressed="true"]{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+.task-dot[aria-pressed="true"] b{background:var(--color-bg);color:var(--color-text)}
+.task-dot.done b{background:var(--color-accent);color:#22192f}
+#write-icon{flex:none}#write-icon svg{width:40px;height:40px}
+.task.flash{animation:flash .6s ease}
+@keyframes flash{30%{transform:scale(1.012);box-shadow:0 0 0 4px var(--color-accent-300)}}
+.icon-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px;background:var(--color-surface)}
+.icon-badge svg{width:26px;height:26px}
+textarea{display:block;width:100%;padding:16px;border:1.5px solid var(--color-neutral-400);border-radius:16px;background:var(--color-bg);margin:6px 0;min-height:280px;resize:vertical;font-size:17px;line-height:1.6}
+textarea:focus{border-color:var(--color-text);outline:none}
+.counter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--color-neutral-700)}
+.counter .track{flex:1;min-width:160px;height:12px;background:var(--color-neutral-300);position:relative;overflow:hidden}
+.counter .track span{position:absolute;inset:0 auto 0 0;width:0;background:var(--color-text);transition:width .3s,background .3s}
+.counter .track span.good{background:var(--color-accent)}
+.counter .track em{position:absolute;top:0;bottom:0;left:75%;width:25%;background:var(--color-accent-300)}
+.counter b{color:var(--color-text)}
+.checklist{display:flex;flex-direction:column;margin-top:6px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-divider);font-size:16px;cursor:pointer;margin:0}
+.check input{appearance:none;width:24px;height:24px;border:2px solid var(--color-text);border-radius:7px;flex:none;display:grid;place-items:center;margin:0;background:var(--color-bg);cursor:pointer}
+.check input:checked{background:var(--color-text)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--color-bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.celebrate{margin-top:12px;background:var(--color-accent);color:#22192f;border-radius:14px;padding:12px 16px;font-weight:700}
+.ai{background:#22192f;color:#f5eee9;border:0}
+.ai h3{color:#fff;font-size:26px}
+.ai .hint{color:#c6bdc9}
+.ai-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.ai-head svg{width:64px;height:64px;flex:none}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mode{background:#ffffff0d;border:1.5px solid #ffffff2e;border-radius:16px;padding:12px 14px;text-align:left;color:#fff}
+.mode strong{display:block}
+.mode span{font-size:14.5px;color:#d8cfdb;line-height:1.4;display:block;margin-top:2px}
+.mode:hover{border-color:#ff8a6a}
+.mode[aria-pressed="true"]{background:#ff5a3c26;border-color:var(--color-accent);box-shadow:0 0 0 3px #ff5a3c40}
+.ai-options{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;font-size:16px}
+.ai-options select{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:6px 12px}
+.ai-options select option{color:#22192f}
+.prompt-box{background:#14111c;border:1px solid #ffffff24;border-radius:16px;padding:14px 16px;font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#e6dde8;white-space:pre-wrap;max-height:300px;overflow:auto}
+.ai .button{background:var(--color-accent);color:#22192f}
+.ai .button:hover{background:#ff8a6a;color:#22192f}
+.ai .secondary{background:transparent;color:#fff;border-color:#ffffff55}
+.ai .secondary:hover{border-color:#fff}
+.ai .feedback{color:#ffb8a3}
+.ai details summary{cursor:pointer;font-weight:700}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;counter-reset:h}
+.how li{counter-increment:h;display:flex;gap:8px;align-items:center;background:#ffffff10;border-radius:999px;padding:5px 13px 5px 6px;font-size:15px}
+.how li::before{content:counter(h);width:22px;height:22px;border-radius:50%;background:var(--color-accent);color:#22192f;font-weight:800;display:grid;place-items:center;font-size:13px}
+
+.wgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+/* Footer */
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+
+@media(max-width:980px){.anatomy,.wgrid{grid-template-columns:1fr}.mail{position:static}.modes{grid-template-columns:1fr}}
+@media(max-width:700px){.tabrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}}
+@media(max-width:620px){.topic-choices{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.ba svg{transform:rotate(90deg);justify-self:center}.bignum{flex-basis:auto;font-size:40px}.hero p{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.tabs,.hero svg,.player,.toolbar,.controls,.ai,.foot button{display:none!important}.page-sec[hidden]{display:block!important}body{background:#fff}}
+
+/* ---- Pros & cons extras ---- */
+.hl mark[data-k="l1"]{background:var(--color-accent-200)}
+.hl mark[data-k="pro"]{background:var(--color-text);color:var(--color-bg)}
+.hl mark[data-k="con"]{background:var(--hl-request)}
+.hl mark[data-k="add"]{padding:0;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.hl mark[data-k="explain"]{background:var(--color-neutral-300)}
+.hl mark[data-k="conclude"]{background:var(--color-surface);box-shadow:inset 0 -3px var(--color-accent)}
+.sw-l1{background:var(--color-accent-200)}.sw-pro{background:var(--color-text)}.sw-con{background:var(--hl-request)}
+.sw-add{height:0;border-bottom:3px solid var(--color-text);border-radius:0}.sw-explain{background:var(--color-neutral-300)}
+.sw-conclude{background:var(--color-surface);box-shadow:inset 0 -3px var(--color-accent)}
+.essay-title{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dos ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.dos li{display:flex;gap:10px;align-items:flex-start}
+.dos li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:3px}
+.do li::before{content:"✓";background:var(--color-text);color:var(--color-bg)}
+.dont li::before{content:"✗";background:var(--color-accent);color:#22192f}
+.do{border-top:5px solid var(--color-text)}
+.dont{border-top:5px solid var(--color-accent)}
+.intro-ex{margin-top:12px;border-radius:14px;padding:12px 14px;font-size:17px;font-style:italic}
+.intro-ex.good{background:var(--color-surface)}
+.intro-ex.bad{background:var(--color-accent-100)}
+.intro-ex small{display:block;font-style:normal;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;color:var(--color-accent-700)}
+.pee{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pee div{position:relative;border-radius:16px;padding:14px;font-size:16px;font-style:italic}
+.pee div b{display:block;font-style:normal;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.pee div span{display:block;font-style:normal;font-size:14px;color:var(--color-neutral-700);margin-bottom:6px}
+.pee div:nth-child(1){background:var(--color-accent-200)}.pee div:nth-child(2){background:var(--color-accent-100)}
+.pee div:nth-child(3){background:var(--color-surface)}.pee div:nth-child(4){background:var(--color-neutral-100);border:1px solid var(--line)}
+.pee div:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--color-text);color:var(--color-bg);display:grid;place-items:center;font-size:12px;font-style:normal;z-index:1}
+.template{font-size:18px;line-height:1.9}
+.template p{margin:0 0 14px}
+.slot{background:var(--color-bg);border:1.5px dashed var(--color-accent-300);border-radius:8px;padding:1px 8px;color:var(--color-accent-700);font-size:15.5px;font-style:italic}
+.tp{background:var(--color-accent-100);border-radius:5px;padding:0 4px;font-weight:600}
+.syn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:780px){.pee{grid-template-columns:1fr 1fr}.pee div:nth-child(2)::after{display:none}}
+@media(max-width:620px){.dos,.syn,.pee{grid-template-columns:1fr}.pee div::after{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="5" width="4.5" height="14" rx="1.3"/><rect fill="currentColor" x="13.5" y="5" width="4.5" height="14" rx="1.3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="M4 20h7M14.5 4.5l5 5L10 19H5v-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z M15 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="page">
+<header class="hero">
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="220" fill="url(#sky)"/>
+    <circle cx="1060" cy="150" r="58" fill="#ffe3a3"/>
+    <path d="M0 170 L120 118 L210 150 L330 92 L450 148 L560 110 L700 160 L820 105 L930 150 L1050 96 L1200 150 L1200 220 L0 220Z" fill="#e8705f"/>
+    <path d="M0 190 L160 140 L300 178 L470 128 L620 182 L760 140 L900 186 L1060 136 L1200 176 L1200 220 L0 220Z" fill="#a94a63"/>
+    <path d="M0 220 L0 196 C 200 182, 420 200, 640 192 S 1000 182, 1200 198 L1200 220Z" fill="#3a2440"/>
+    <g transform="translate(560 0)">
+      <rect x="0" y="152" width="130" height="54" fill="#22192f"/>
+      <polygon points="-10,154 65,124 140,154" fill="#22192f"/>
+      <g fill="#ffb02e"><rect x="14" y="164" width="12" height="12" rx="2"/><rect x="38" y="164" width="12" height="12" rx="2"/><rect x="80" y="164" width="12" height="12" rx="2"/><rect x="104" y="164" width="12" height="12" rx="2"/><rect x="14" y="184" width="12" height="12" rx="2"/><rect x="104" y="184" width="12" height="12" rx="2"/></g>
+      <rect x="56" y="180" width="18" height="26" rx="2" fill="#ff5a3c"/>
+      <line x1="65" y1="124" x2="65" y2="94" stroke="#22192f" stroke-width="3"/>
+      <path class="flag" d="M66 95 h24 l-6 6 l6 6 h-24z" fill="#ff5a3c"/>
+    </g>
+    <g transform="translate(860 0)">
+      <path d="M-34 206 h68 l-12 -14 h-44z" fill="#22192f"/>
+      <rect x="-4" y="98" width="8" height="96" rx="4" fill="#22192f"/>
+      <g transform="rotate(-7 0 104)">
+        <rect x="-92" y="100" width="184" height="7" rx="3.5" fill="#22192f"/>
+        <g class="float">
+          <path d="M-80 106 L-102 150 M-80 106 L-58 150" stroke="#22192f" stroke-width="2.5"/>
+          <path d="M-112 150 h64 a32 13 0 0 1 -64 0z" fill="#fff8f4"/>
+          <circle cx="-80" cy="132" r="12" fill="#22192f"/><path d="M-80 125v14M-87 132h14" stroke="#fff8f4" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <g class="float2">
+          <path d="M80 106 L58 142 M80 106 L102 142" stroke="#22192f" stroke-width="2.5"/>
+          <path d="M48 142 h64 a32 13 0 0 1 -64 0z" fill="#fff8f4"/>
+          <circle cx="80" cy="124" r="12" fill="#ff5a3c"/><path d="M73 124h14" stroke="#22192f" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+      </g>
+      <circle cx="0" cy="94" r="9" fill="#ff5a3c"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div><h1>Pros and cons essay</h1><p>Writing · SLP 1–2 · ACING</p></div>
+    <div class="hscore" aria-live="polite"><div class="bars" id="bars"></div><span id="progress-text" style="white-space:nowrap">0 / 4 activities done</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow" id="tabs"></div></nav>
+
+<main class="wrap" style="flex:1;width:100%">
+
+<!-- ================= STRUCTURE ================= -->
+<section class="page-sec" id="sec-structure" data-page>
+  <div class="shead"><span class="bignum">A</span><div><h2 class="h2">Structure</h2><p class="intro">Four paragraphs: an introduction, one body paragraph for the advantages, one for the disadvantages, and a conclusion. Hover over a step to see where it goes.</p></div></div>
+  <div class="anatomy">
+    <div class="mail" aria-hidden="true">
+      <div class="mail-top"><i></i><i></i><i></i><span>My essay</span></div>
+      <div class="mail-body" id="skeleton"></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+
+  <h3 style="font-size:clamp(22px,2.4vw,28px);margin-top:32px">The introduction: DOs and DON’Ts</h3>
+  <p class="hint" style="margin:0 0 14px">Catch the reader’s attention and include the Level 1 information.</p>
+  <div class="dos">
+    <div class="card do"><h3>DO</h3><ul><li>Start with a rhetorical question.</li><li>Start with some interesting information about the topic.</li><li>Make it interesting and inviting.</li></ul>
+      <div class="intro-ex good"><small>Good start</small>Would you like to feel an adrenaline rush? If your answer is “yes”, why not try one of the popular adventure sports?</div></div>
+    <div class="card dont"><h3>DON’T</h3><ul><li>Start with “This is a controversial topic” (unless it really is).</li><li>Start with “In this essay I am going to discuss…”.</li><li>Make it boring and obvious.</li></ul>
+      <div class="intro-ex bad"><small>Weak start</small>Doing adventure sports is a very controversial issue nowadays. Some people believe it is really good but some others think it is dangerous.</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Inside a body paragraph</h3>
+    <p class="hint" style="margin:0">Make a point. Explain it. Give an example. Then add another idea. Start with the strongest point and write 2–3 ideas per paragraph.</p>
+    <div class="pee">
+      <div><b>Main idea</b><span>What is the advantage?</span>One advantage of smartphones is that they make language practice convenient.</div>
+      <div><b>Explanation</b><span>Why or how does it help?</span>This is because learners can practise almost anywhere.</div>
+      <div><b>Example</b><span>What specific situation shows this?</span>For example, they can revise vocabulary while travelling on the bus.</div>
+      <div><b>Another idea</b><span>Optional: add another benefit.</span>Furthermore, they can improve their listening by using podcasts.</div>
+    </div>
+  </div>
+
+  <details class="card" style="margin-top:16px"><summary>The magic template: a safe frame for any pros and cons essay</summary>
+    <div class="template">
+      <p><span class="tp">Nowadays,</span> <span class="slot">general sentence about the topic</span>. <span class="tp">For many people,</span> <span class="slot">second sentence: the L1 information</span>. <span class="tp">However, there are both pros and cons to</span> <span class="slot">the topic</span>. <span class="tp">In this essay, I will discuss some of the reasons why</span> <span class="slot">the topic in other words</span> <span class="tp">and some of the challenges to be overcome.</span></p>
+      <p><span class="tp">Let’s begin by looking at the advantages. One of the main positives is that</span> <span class="slot">first advantage, the most important</span>. <span class="tp">This can make you</span> <span class="slot">result</span>. <span class="tp">Secondly,</span> <span class="slot">second advantage</span>. <span class="tp">In addition,</span> <span class="slot">third advantage</span>.</p>
+      <p><span class="tp">Turning to the other side of the argument,</span> <span class="slot">first disadvantage</span>. <span class="tp">To be more precise,</span> <span class="slot">more details about it</span>. <span class="tp">Moreover,</span> <span class="slot">second disadvantage</span>.</p>
+      <p><span class="tp">All things considered,</span> <span class="slot">one-sentence summary</span>. <span class="tp">You need to weigh up the pros and the cons. Personally, I believe the benefits in terms of</span> <span class="slot">the advantages in other words</span> <span class="tp">eventually outweigh any negatives.</span></p>
+    </div>
+    <p class="hint">The internships model in <a href="#model">Model essays</a> follows this template. In <a href="#writing">Your turn</a> you can insert it into your draft with one click.</p>
+  </details>
+</section>
+
+<!-- ================= LANGUAGE ================= -->
+<section class="page-sec" id="sec-language" data-page hidden>
+  <div class="shead"><span class="bignum">B</span><div><h2 class="h2">Useful language</h2><p class="intro">The colours match the highlighting in the model essays. Tap the speaker to hear each phrase.</p></div></div>
+  <div class="grid" id="lang-grid"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>Don’t repeat “advantage” and “disadvantage”</h3>
+    <p class="hint" style="margin:0">Use different words to refer to each side.</p>
+    <div class="syn">
+      <div><span class="kicker">Advantages</span><div class="vocab"><span>pros</span><span>benefits</span><span>strengths</span><span>positives</span><span>the plus side</span></div></div>
+      <div><span class="kicker" style="color:var(--color-accent-700)">Disadvantages</span><div class="vocab"><span>cons</span><span>drawbacks</span><span>limitations</span><span>negatives</span><span>the downside</span><span>the negative side</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section class="page-sec" id="sec-model" data-page hidden>
+  <div class="shead"><span class="bignum">C</span><div><h2 class="h2">Model essays</h2><p class="intro">Choose a model. Listen, then switch on the highlighting to see the useful expressions. Tap any sentence to hear it again.</p></div></div>
+  <div class="topic-choices" id="model-choices" aria-label="Choose a model"></div>
+  <div class="task" id="model-task"></div>
+  <div class="no-audio" id="no-audio" hidden>Audio isn’t available in this browser. Try Chrome, Edge or Safari.</div>
+  <div class="player" id="player">
+    <button class="play" id="play" aria-label="Play model"><svg><use href="#i-play"/></svg></button>
+    <div class="meta"><strong id="player-title">Adventure sports</strong><span id="player-status">Press play to listen</span></div>
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="ghost" id="stop" aria-label="Stop"><svg><use href="#i-stop"/></svg></button>
+    <select id="speed" aria-label="Speed"><option value="0.75">Slow</option><option value="0.9" selected>Normal</option><option value="1.05">Fast</option></select>
+    <select id="voice" aria-label="Voice"><option value="">Default voice</option></select>
+  </div>
+  <div class="toolbar">
+    <button class="secondary" id="highlight" aria-pressed="false"><svg><use href="#i-marker"/></svg><span>Highlight expressions</span></button>
+    <button class="secondary" id="toggle" aria-pressed="true"><svg><use href="#i-note"/></svg><span>Hide annotations</span></button>
+  </div>
+  <div class="legend" id="legend" hidden></div>
+  <article class="email" id="essay" aria-label="Model essay"></article>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="page-sec" id="sec-practice" data-page hidden>
+  <div class="shead"><span class="bignum">D</span><div><h2 class="h2">Practice</h2><p class="intro">Try each activity and select <strong>Check answers</strong>. You can change your answers and try again.</p></div></div>
+  <div id="exercises"></div>
+</section>
+
+<!-- ================= YOUR TURN ================= -->
+<section class="page-sec" id="sec-writing" data-page hidden>
+  <div class="shead"><span class="bignum">E</span><div><h2 class="h2">Your turn</h2><p class="intro">Pick a task or roll the dice. Plan, write, check, and then get feedback from an AI assistant.</p></div></div>
+  <div class="task-picker">
+    <div class="task-dots" id="task-dots" role="group" aria-label="Choose a writing task"></div>
+    <button class="secondary" id="random-task"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></svg>Random task</button>
+  </div>
+  <div class="task" id="write-task-box">
+    <div id="write-icon"></div>
+    <div lang="es"><small id="write-label">Writing task 1 of 6</small><span id="write-task"></span></div>
+  </div>
+  <details class="card" style="margin-bottom:16px"><summary>Planning prompts</summary>
+    <div class="grid3">
+      <div><div class="icon-badge"><svg viewBox="0 0 32 32"><rect x="6" y="6" width="20" height="20" rx="5" fill="#ff5a3c"/><path d="M11 13h10M11 18h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div><strong>Level 1 information</strong><p id="plan-0"></p></div>
+      <div><div class="icon-badge"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#22192f"/><path d="M16 10v12M10 16h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><strong>Advantages</strong><p id="plan-1"></p></div>
+      <div><div class="icon-badge"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11" fill="#a94a63"/><path d="M10 16h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div><strong>Disadvantages</strong><p id="plan-2"></p></div>
+    </div>
+    <p class="hint" style="margin-top:12px">For each idea: make the point, explain it, give an example. Then decide your opinion for the conclusion.</p>
+  </details>
+
+  <div class="wgrid">
+    <div class="card" style="min-width:0">
+      <label for="draft"><h3 style="margin:0">Write your essay</h3></label>
+      <p class="hint" style="font-size:15.5px;margin:2px 0 6px">Aim for 150–200 words in four paragraphs. Each task keeps its own draft in this browser.</p>
+      <textarea id="draft" spellcheck="false" aria-describedby="words"></textarea>
+      <div class="counter"><span id="words"><b>0</b> words</span><div class="track" aria-hidden="true"><em></em><span id="word-bar"></span></div><span id="word-hint">Target: 150–200</span></div>
+      <div class="controls">
+        <button type="button" class="secondary" id="use-template"><svg><use href="#i-note"/></svg>Use the magic template</button>
+        <button type="button" class="secondary" id="download"><svg><use href="#i-down"/></svg>Download draft</button>
+        <span class="feedback" id="draft-status" role="status"></span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="kicker">Check your essay</span>
+      <div class="checklist" id="checklist">
+        <label class="check"><input type="checkbox"> My introduction catches the reader’s attention and includes the Level 1 information.</label>
+        <label class="check"><input type="checkbox"> I wrote one paragraph for the advantages and a different one for the disadvantages.</label>
+        <label class="check"><input type="checkbox"> I developed my ideas: point, explanation and example.</label>
+        <label class="check"><input type="checkbox"> I used linkers to add ideas and to contrast, and I didn’t repeat “advantage” every time.</label>
+        <label class="check"><input type="checkbox"> My conclusion sums up both sides, gives my opinion and adds no new ideas.</label>
+      </div>
+      <div class="celebrate" id="celebrate" hidden>Well done! Now get feedback from an AI or compare with the sample answer.</div>
+    </div>
+  </div>
+
+  <div class="card ai" style="margin-top:16px">
+    <div class="ai-head">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#ffffff14"/><rect x="14" y="20" width="36" height="28" rx="10" fill="#ff8a6a"/><circle cx="25" cy="34" r="4" fill="#22192f"/><circle cx="39" cy="34" r="4" fill="#22192f"/><path d="M32 20v-7" stroke="#ff8a6a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="11" r="4" fill="#ffe3a3"/><path d="M27 42h10" stroke="#22192f" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div><h3 style="margin:0 0 4px">Get feedback from an AI</h3><p class="hint" style="margin:0">Choose the kind of help you want. Your essay and the task are added to the prompt automatically. Copy it and paste it into any AI chat.</p></div>
+    </div>
+    <div class="modes" id="modes" role="group" aria-label="Type of feedback">
+      <button class="mode" data-mode="correct" aria-pressed="true"><strong>Correct &amp; explain</strong><span>A table of mistakes, short explanations and a corrected version.</span></button>
+      <button class="mode" data-mode="hints" aria-pressed="false"><strong>Hints only</strong><span>The AI points out problems but you fix them yourself.</span></button>
+      <button class="mode" data-mode="check" aria-pressed="false"><strong>Check the task</strong><span>Did you cover every point of the task? What should you improve first?</span></button>
+    </div>
+    <div class="ai-options"><label style="margin:0">Explanations in <select id="ai-lang"><option value="English" selected>English</option><option value="Spanish">Spanish</option></select></label></div>
+    <div class="prompt-box" id="prompt-box" tabindex="0" aria-label="Prompt to copy"></div>
+    <div class="controls">
+      <button class="button" id="copy-prompt"><svg><use href="#i-copy"/></svg>Copy prompt</button>
+      <a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <svg><use href="#i-ext"/></svg></a>
+      <a class="secondary" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <svg><use href="#i-ext"/></svg></a>
+      <a class="secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini <svg><use href="#i-ext"/></svg></a>
+      <span class="feedback" id="copy-status" role="status"></span>
+    </div>
+    <ol class="how"><li>Write your essay</li><li>Copy the prompt</li><li>Paste it into an AI chat</li><li>Rewrite your essay with the feedback</li></ol>
+    <details style="margin-top:16px"><summary>Want more practice? Copy a prompt for a new task</summary>
+      <div class="prompt-box" id="new-task-box" style="margin-top:10px"></div>
+      <div class="controls"><button class="button" id="copy-new"><svg><use href="#i-copy"/></svg>Copy prompt</button><span class="feedback" id="copy-new-status" role="status"></span></div>
+    </details>
+  </div>
+
+  <details class="card" style="margin-top:16px"><summary>Compare with a sample answer after writing</summary>
+    <article class="email hl" id="sample"></article>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap" style="padding-top:14px;padding-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <button type="button" class="secondary" id="prev"></button>
+    <span id="page-count" style="font-size:15px;font-weight:700;color:var(--color-neutral-700)"></span>
+    <button type="button" class="button" id="next"></button>
+  </div>
+  <div class="wrap" style="padding-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:13px;color:var(--color-neutral-700)"><span>Your drafts are saved in this browser, so you can close the page and continue later.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong> · ACING</span></div>
+</footer>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const STEP_COLORS = ['#22192f','#b8321a','#ff5a3c','#7a6e77'];
+const steps = [
+  {t:'Introduction', d:'Catch the reader’s attention, give the Level 1 information and say that the topic has pros and cons.', lv:'L1', lines:[94,88,70]},
+  {t:'Body paragraph 1: advantages', d:'2–3 advantages, strongest first. Point, explanation, example.', lv:'L2', lines:[96,92,90,60]},
+  {t:'Body paragraph 2: disadvantages', d:'Start with a contrast linker. 2–3 disadvantages, developed in the same way.', lv:'L2', lines:[96,90,88,50]},
+  {t:'Conclusion', d:'Sum up both sides and give your opinion. No new ideas.', lines:[92,74]}
+];
+
+const CATS = {
+  open:{name:'Introduction & hook'},
+  l1:{name:'Level 1 information'},
+  pro:{name:'Introduce advantages'},
+  con:{name:'Contrast & disadvantages'},
+  add:{name:'Add ideas'},
+  explain:{name:'Explain & give examples'},
+  conclude:{name:'Conclude & give your opinion'}
+};
+
+const language = [
+  {k:'open', items:['Would you like to feel an adrenaline rush?','Nowadays, internships are a very common way to get practical experience.','However, there are both pros and cons to doing this.','In this essay, I will discuss the most important ones.']},
+  {k:'pro', items:['The main advantage of working from home is that…','One of the main positives is that…','Let’s begin by looking at the advantages.','Many people argue that…']},
+  {k:'add', items:['In addition, …','Moreover, …','Furthermore, …','Besides, …','What is more, …','On top of that, …']},
+  {k:'con', items:['On the other hand, …','However, there are also some drawbacks.','Turning to the other side of the argument, …','The main drawback of this is that…']},
+  {k:'explain', items:['This is because…','For example, … / For instance, …','To be more precise, …','As a result, …']},
+  {k:'conclude', items:['All things considered, …','Taking everything into account, …','To sum up, … / All in all, …','Personally, I believe the benefits outweigh the drawbacks.']}
+];
+
+const ICONS = {
+  mountain:'<svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="16" fill="#ffd9cc"/><path d="M6 40l14-20 8 11 5-6 13 15z" fill="#22192f"/><path d="M20 20l4 6-4-2-3 3z" fill="#fff"/><circle cx="38" cy="14" r="5" fill="#ff5a3c"/></svg>',
+  briefcase:'<svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="16" fill="#efe7e2"/><rect x="10" y="18" width="32" height="22" rx="4" fill="#22192f"/><path d="M20 18v-4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" fill="none" stroke="#22192f" stroke-width="3"/><rect x="22" y="26" width="8" height="5" rx="1.5" fill="#ff5a3c"/></svg>'
+};
+const DOC_ICON = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffd9cc"/><path d="M12 11h12l5 5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 11 29V12.5A1.5 1.5 0 0 1 12.5 11z" fill="#fff" stroke="#ff5a3c" stroke-width="2"/><path d="M15 19h10M15 23h10M15 27h6" stroke="#ff5a3c" stroke-width="2" stroke-linecap="round"/></svg>';
+const L1 = ' <span class="lvl">L1</span>', L2 = ' <span class="lvl l2">L2</span>';
+const M = (k, t) => '<mark data-k="' + k + '">' + t + '</mark>';
+
+const models = [
+  { label:'Adventure sports', sub:'Opens with a question', icon:'mountain', title:'Adventure sports: pros and cons',
+    task:'Escribe un ensayo sobre deportes de aventura. Menciona al menos 3 deportes extremos' + L1 + ' y explica las ventajas y desventajas que puede tener la práctica de este tipo de actividades' + L2 + '.',
+    paras:[
+      [1, M('open','Would you like to feel an adrenaline rush?') + ' If your answer is “yes”, why not try one of the popular adventure sports? Some of the most common are ' + M('l1','parachuting, bungee jumping, mountain biking and parkour') + '. ' + M('con','However') + ', practising these sports also has a negative side. ' + M('open','In this essay, we will analyse') + ' the most important pros and cons of these activities.', 'Introduction · A rhetorical question as a hook, the L1 information (four sports) and the plan of the essay.'],
+      [2, M('pro','To begin with') + ', fans of adventure sports usually enjoy the rush of adrenaline and the feeling of being alive that comes with it. ' + M('explain','This is because') + ' these activities take them far from their daily routine, so they help them de-stress after a hard week. ' + M('add','In addition') + ', they are fun and give people the opportunity to visit incredible places, ' + M('explain','such as') + ' mountains, rivers or the coast.', 'Advantages · Main point, explanation, then a second advantage with examples.'],
+      [3, M('con','On the other hand, the main drawback of') + ' these sports is that they are dangerous. All of them involve serious risks that can even result in death, ' + M('explain','for example') + ', if a parachute fails to open or a harness breaks. ' + M('add','Moreover') + ', they are expensive: you need special equipment, training courses and insurance, and sometimes you have to travel to faraway places.', 'Disadvantages · Contrast linker, the strongest drawback first, an example and a second drawback.'],
+      [4, M('conclude','All things considered') + ', adventure sports have both advantages and disadvantages, and the right choice depends on your personality and your budget. If you are adventurous and courageous – and you have the money – you may want to try one of the sports we mentioned. If, on the contrary, you are calm and cautious, it is better to consider other kinds of activities.', 'Conclusion · Sums up both sides and speaks directly to the reader. No new ideas.']
+    ]},
+  { label:'Internships', sub:'Follows the magic template', icon:'briefcase', title:'Internships: pros and cons',
+    task:'Escribe un ensayo sobre las ventajas y desventajas de las prácticas en empresas' + L2 + '. Menciona tres sectores en los que las prácticas son habituales' + L1 + '.',
+    paras:[
+      [1, M('open','Nowadays') + ', internships are a very common way to get practical experience. For many people, especially in ' + M('l1','the fashion, education and publishing industries') + ', an internship is a requirement to get a job. ' + M('con','However') + ', there are both pros and cons to doing one. ' + M('open','In this essay, I will discuss') + ' some of the reasons why internships can be useful and some of the challenges to be overcome.', 'Introduction · General sentence, L1 information (three fields of work) and the plan of the essay.'],
+      [2, M('pro','Let’s begin by looking at the advantages.') + ' ' + M('pro','One of the main positives is that') + ' interns have their first contact with real companies. ' + M('explain','This can help them') + ' improve their CV. ' + M('add','Secondly') + ', they can develop a lot of practical skills. ' + M('add','In addition') + ', they may meet new and interesting people who can help them in their careers.', 'Advantages · The most important advantage first, its result, then two more ideas.'],
+      [3, M('con','Turning to the other side of the argument') + ', internships pay very little. ' + M('explain','To be more precise') + ', many interns need a part-time job to support themselves. ' + M('add','Moreover') + ', in some cases they work long hours, so the whole experience can be exhausting.', 'Disadvantages · Contrast phrase, first drawback with more detail, second drawback with a consequence.'],
+      [4, M('conclude','All things considered') + ', internships can be a great opportunity, but they can also be a very demanding time, both financially and personally. ' + M('conclude','You need to weigh up the pros and the cons.') + ' ' + M('conclude','Personally, I believe') + ' the benefits in terms of experience and contacts ' + M('conclude','eventually outweigh any negatives') + '.', 'Conclusion · Summary, the “weigh up” sentence and a clear personal opinion.']
+    ]}
+];
+
+const writeTasks = [
+  { id:'home', short:'Working from home',
+    es:'Escribe un ensayo sobre el teletrabajo. Menciona tres profesiones en las que es habitual trabajar desde casa' + L1 + '. Explica las ventajas y desventajas de trabajar desde casa' + L2 + '.',
+    en:'Write an essay about working from home. Mention three jobs where working from home is common (Level 1). Explain the advantages and disadvantages of working from home (Level 2).',
+    plan:['Which three jobs? For example: programmer, translator, customer service agent.','No commuting, more flexible hours, a quiet place to concentrate…','Loneliness, difficult to switch off, less contact with colleagues…'],
+    sample:{ title:'Working from home: pros and cons', paras:[
+      [1, M('open','Can you imagine starting work without leaving your house?') + ' For many people, this is already normal, especially for ' + M('l1','programmers, translators and customer service agents') + '. ' + M('con','However') + ', working from home has both pros and cons. ' + M('open','In this essay, I will look at') + ' the most important ones.'],
+      [2, M('pro','The main advantage of') + ' working from home is that people do not have to commute. ' + M('explain','This is because') + ' their office is just a few steps away, so they save time and money every day. ' + M('explain','For example') + ', someone who used to spend an hour in traffic can use that time to exercise or cook. ' + M('add','In addition') + ', many remote workers can organise their own timetable.'],
+      [3, M('con','On the other hand, one important drawback is that') + ' remote workers can feel lonely. They spend most of the day alone and have less contact with their colleagues. ' + M('add','Moreover') + ', it can be difficult to switch off, because home and work happen in the same place.'],
+      [4, M('conclude','All things considered') + ', working from home has clear benefits, but it is not for everyone. ' + M('conclude','Personally, I believe') + ' that a mix of office days and home days is the best option for most people.']]}},
+  { id:'social', short:'Social media',
+    es:'Escribe un ensayo sobre las redes sociales. Menciona tres redes sociales populares' + L1 + '. Explica las ventajas y desventajas de usarlas para los jóvenes' + L2 + '.',
+    en:'Write an essay about social media. Mention three popular social networks (Level 1). Explain the advantages and disadvantages of using them for young people (Level 2).',
+    plan:['Which networks? For example: Instagram, TikTok, WhatsApp.','Stay in touch with friends and family, learn new things, find information quickly…','Addiction, less time to study or sleep, fake news, privacy…'],
+    sample:{ title:'Social media and young people', paras:[
+      [1, M('open','Nowadays') + ', it is hard to find a teenager without a smartphone. Most young people use social networks such as ' + M('l1','Instagram, TikTok and WhatsApp') + ' every day. ' + M('con','However') + ', these apps have a positive and a negative side. ' + M('open','In this essay, I will discuss') + ' both.'],
+      [2, M('pro','Let’s begin by looking at the advantages.') + ' ' + M('pro','One of the main positives is that') + ' social media helps young people stay in touch with friends and family. ' + M('explain','For example') + ', a student who moves to another city can still talk to old friends every day. ' + M('add','Furthermore') + ', social networks can be a good way to learn new things, from cooking to languages.'],
+      [3, M('con','Turning to the other side of the argument') + ', social media can be addictive. ' + M('explain','To be more precise') + ', many teenagers spend hours scrolling, so they have less time to study or sleep. ' + M('add','What is more') + ', not everything they read online is true, and fake news spreads very quickly.'],
+      [4, M('conclude','To sum up') + ', social media is a useful tool, but young people need to use it with care. ' + M('conclude','In my opinion') + ', the benefits outweigh the drawbacks if users set limits on their screen time.']]}},
+  { id:'electric', short:'Electric vehicles',
+    es:'Escribe un ensayo sobre los vehículos eléctricos. Menciona tres tipos de vehículos eléctricos' + L1 + '. Explica las ventajas y desventajas de usarlos en la ciudad' + L2 + '.',
+    en:'Write an essay about electric vehicles. Mention three types of electric vehicles (Level 1). Explain the advantages and disadvantages of using them in the city (Level 2).',
+    plan:['Which types? For example: cars, scooters, bikes.','Less pollution, cheaper to run, quiet…','High price, few charging points, short range…'],
+    sample:{ title:'Electric vehicles in the city', paras:[
+      [1, M('open','Have you noticed how many electric vehicles there are in our streets?') + ' ' + M('l1','Electric cars, scooters and bikes') + ' are becoming more popular every year. ' + M('con','Nevertheless') + ', they are not perfect. ' + M('open','This essay will consider') + ' their main pros and cons in the city.'],
+      [2, M('pro','The most important benefit of') + ' electric vehicles is that they are better for the environment. ' + M('explain','This is because') + ' they do not produce smoke, so the air in cities becomes cleaner. ' + M('add','Moreover') + ', they are cheaper to run than petrol vehicles, and they are much quieter.'],
+      [3, M('con','However, there are also some drawbacks.') + ' ' + M('con','The main one is') + ' the price, as an electric car is still more expensive than a traditional one. ' + M('add','In addition') + ', there are not enough charging points in many towns. ' + M('explain','For example') + ', drivers who live in flats often have nowhere to charge their car at night.'],
+      [4, M('conclude','Taking everything into account') + ', electric vehicles have clear benefits for the environment and, in the long term, for our wallets. ' + M('conclude','Personally, I believe') + ' they will be the norm in a few years, once prices fall and there are more charging points.']]}},
+  { id:'abroad', short:'Studying abroad',
+    es:'Escribe un ensayo sobre estudiar idiomas en el extranjero. Menciona tres países a los que suelen ir los estudiantes' + L1 + '. Explica las ventajas y desventajas de esta experiencia' + L2 + '.',
+    en:'Write an essay about studying a language abroad. Mention three countries where students often go (Level 1). Explain the advantages and disadvantages of this experience (Level 2).',
+    plan:['Which countries? For example: the UK, Ireland, Malta.','Real practice every day, a new culture, more independence…','Expensive, homesickness, some students only speak their own language…'],
+    sample:{ title:'Studying a language abroad', paras:[
+      [1, M('open','Nowadays') + ', many students decide to spend a summer abroad to improve their English. Popular destinations include ' + M('l1','the United Kingdom, Ireland and Malta') + '. ' + M('con','However') + ', there are both pros and cons to this decision. ' + M('open','In this essay, I will discuss') + ' the most important ones.'],
+      [2, M('pro','Let’s begin by looking at the advantages.') + ' ' + M('pro','One of the main positives is that') + ' students have to use the language every day. ' + M('explain','For example') + ', they need English to buy food, take the bus or make friends. ' + M('explain','This can make them') + ' more confident speakers. ' + M('add','In addition') + ', they discover a new culture and become more independent.'],
+      [3, M('con','Turning to the other side of the argument') + ', studying abroad is expensive. ' + M('explain','To be more precise') + ', students have to pay for the course, the flights and the accommodation. ' + M('add','Moreover') + ', some of them feel homesick, especially during the first weeks.'],
+      [4, M('conclude','All things considered') + ', a language course abroad is demanding, both financially and emotionally. ' + M('conclude','You need to weigh up the pros and the cons.') + ' ' + M('conclude','Personally, I believe') + ' the benefits in terms of confidence and independence ' + M('conclude','eventually outweigh any negatives') + '.']]}},
+  { id:'shopping', short:'Online shopping',
+    es:'Escribe un ensayo sobre las compras por internet. Menciona tres productos que la gente compra a menudo online' + L1 + '. Explica las ventajas y desventajas de comprar por internet' + L2 + '.',
+    en:'Write an essay about online shopping. Mention three products that people often buy online (Level 1). Explain the advantages and disadvantages of shopping online (Level 2).',
+    plan:['Which products? For example: clothes, books, electronics.','Convenient, open 24 hours a day, easy to compare prices…','You cannot try things on, delivery problems, local shops lose customers…'],
+    sample:{ title:'Online shopping: pros and cons', paras:[
+      [1, M('open','Why go to a shop when you can buy almost anything from your sofa?') + ' Today, many people buy ' + M('l1','clothes, books and electronics') + ' online. ' + M('con','On the other hand') + ', shopping online also has some disadvantages. ' + M('open','In this essay, I will analyse') + ' both sides.'],
+      [2, M('pro','The first advantage of') + ' online shopping is convenience. Customers can buy what they need at any time of the day, without leaving home. ' + M('add','Furthermore') + ', it is easy to compare prices. ' + M('explain','For instance') + ', in a few minutes you can check several websites and find the best offer.'],
+      [3, M('con','The main drawback is that') + ' you cannot see or try on the product before you buy it. ' + M('explain','As a result') + ', many clothes have to be sent back because they are the wrong size. ' + M('add','In addition') + ', local shops are losing customers, and some of them have had to close.'],
+      [4, M('conclude','To conclude') + ', online shopping saves time and money, but it can also cause problems. ' + M('conclude','In my view') + ', the best solution is to buy online only when it is really useful and to support local shops whenever possible.']]}},
+  { id:'city', short:'Living in a big city',
+    es:'Escribe un ensayo sobre vivir en una gran ciudad. Menciona tres servicios o lugares que ofrecen las grandes ciudades' + L1 + '. Explica las ventajas y desventajas de vivir en ellas' + L2 + '.',
+    en:'Write an essay about living in a big city. Mention three services or places that big cities offer (Level 1). Explain the advantages and disadvantages of living in one (Level 2).',
+    plan:['Which services or places? For example: hospitals, universities, museums.','More jobs, good public transport, lots of things to do…','Expensive housing, noise and pollution, stress…'],
+    sample:{ title:'Living in a big city', paras:[
+      [1, M('open','Would you prefer to live in a big city or in a small town?') + ' Big cities offer services and places that small towns often lack, such as ' + M('l1','large hospitals, universities and museums') + '. ' + M('con','However') + ', city life is not always easy. ' + M('open','This essay will look at') + ' its main pros and cons.'],
+      [2, M('pro','One of the main advantages of') + ' living in a big city is that there are more job opportunities. ' + M('explain','This is because') + ' most large companies have their offices there. ' + M('add','Moreover') + ', public transport is usually good, so you do not need a car. ' + M('add','On top of that') + ', there is always something to do, from concerts to sports events.'],
+      [3, M('con','Nevertheless, there are some important drawbacks.') + ' Housing is very expensive, and many young people cannot afford to rent a flat on their own. ' + M('add','Besides') + ', big cities are often noisy and polluted, which can make people feel stressed.'],
+      [4, M('conclude','All in all') + ', big cities offer many opportunities, but they also have a high cost. ' + M('conclude','Personally, I think') + ' they are ideal for young people who are starting their careers, while families may prefer a quieter place.']]}}
+];
+
+const roles = ['1 · Main point','2 · Explanation','3 · Example','4 · Another advantage'];
+const exercises = [
+  {type:'choice', title:'Paragraph puzzle', hint:'Four sentences, one paragraph. Give each sentence its position and its role.', items:[
+    ['A. For example, completing a difficult climb can make people feel more confident about their abilities.', roles, '3 · Example', 'A specific situation that shows the main point.'],
+    ['B. Moreover, outdoor activities give people a break from their daily routine and help them relax.', roles, '4 · Another advantage', '“Moreover” adds a new advantage.'],
+    ['C. One important advantage of adventure sports is that they can help people develop confidence.', roles, '1 · Main point', 'It says clearly what the advantage is.'],
+    ['D. This is because they encourage participants to face their fears and deal with challenging situations.', roles, '2 · Explanation', '“This is because” explains why the main point is true.']
+  ], done:'Correct order: C – D – A – B.'},
+  {type:'choice', title:'Choose the best option', hint:'Think about structure and linkers.', items:[
+    ['Which is the best way to start the essay?', ['Doing adventure sports is a very controversial issue nowadays.','Would you like to feel an adrenaline rush? If so, why not try an adventure sport?','In this essay I am going to discuss adventure sports.'], 'Would you like to feel an adrenaline rush? If so, why not try an adventure sport?', 'Start with a rhetorical question or interesting information. Avoid “controversial issue” and “In this essay I am going to…” as your first sentence.'],
+    ['To add another advantage in the same paragraph', ['However,','Furthermore,','All in all,'], 'Furthermore,', '“Furthermore” adds an idea. “However” contrasts and “All in all” concludes.'],
+    ['To start the paragraph about disadvantages', ['On the other hand,','Moreover,','For example,'], 'On the other hand,', 'Use a contrast linker to move to the other side of the argument.'],
+    ['To start the conclusion', ['Secondly,','Taking everything into account,','This is because'], 'Taking everything into account,', 'This phrase introduces a conclusion.'],
+    ['Which sentence should NOT go in the conclusion?', ['Adventure sports have both advantages and disadvantages.','Personally, I believe the benefits outweigh the drawbacks.','Another advantage is that adventure sports are good for your heart.'], 'Another advantage is that adventure sports are good for your heart.', 'Do not add new ideas in the conclusion.']
+  ]},
+  {type:'gap', title:'Complete the phrases', hint:'Type one word in each gap.', items:[
+    ['This is ___ they encourage people to face their fears.', null, ['because'], '“This is because” introduces an explanation.'],
+    ['___ example, a difficult climb can build confidence.', null, ['for'], '“For example” introduces a specific situation.'],
+    ['Turning to the other ___ of the argument, internships pay very little.', null, ['side'], 'A set phrase to move to the disadvantages.'],
+    ['Taking everything into ___, the benefits are greater than the drawbacks.', null, ['account','consideration'], '“Taking everything into account / consideration” introduces a conclusion.'],
+    ['Personally, I believe the benefits eventually ___ any negatives.', null, ['outweigh'], '“Outweigh” means “are more important than”.']
+  ]}
+];
+
+const TEMPLATE =
+`Nowadays, [general sentence about the topic]. For many people, [second sentence with the Level 1 information]. However, there are both pros and cons to [the topic]. In this essay, I will discuss some of the reasons why [the topic in other words] and some of the challenges to be overcome.
+
+Let’s begin by looking at the advantages. One of the main positives is that [first advantage, the most important one]. This can make you [result]. Secondly, [second advantage]. In addition, [third advantage].
+
+Turning to the other side of the argument, [first disadvantage]. To be more precise, [more details about it]. Moreover, [second disadvantage].
+
+All things considered, [one-sentence summary of the topic]. You need to weigh up the pros and the cons. Personally, I believe the benefits in terms of [the advantages in other words] eventually outweigh any negatives.`;
+
+
+
+/* ================= NAVIGATION ================= */
+const TABS = [
+  {id:'structure', label:'A Structure', name:'Structure'},
+  {id:'language', label:'B Useful language', name:'Useful language'},
+  {id:'model', label:'C Model essays', name:'Model essays'},
+  {id:'practice', label:'D Practice', name:'Practice'},
+  {id:'writing', label:'E Your turn', name:'Your turn'}
+];
+const pages = [...document.querySelectorAll('[data-page]')];
+const tabsEl = document.querySelector('#tabs');
+const prevBtn = document.querySelector('#prev');
+const nextBtn = document.querySelector('#next');
+let activeId = TABS[0].id;
+function showPage() {
+  const id = location.hash.slice(1);
+  const active = pages.find(p => p.id === 'sec-' + id) || pages[0];
+  activeId = active.id.slice(4);
+  pages.forEach(p => p.hidden = p !== active);
+  tabsEl.innerHTML = TABS.map(t => '<a class="tab' + (t.id === activeId ? ' on' : '') + '" href="#' + t.id + '"' + (t.id === activeId ? ' aria-current="page"' : '') + '>' + t.label + '</a>').join('');
+  const ti = TABS.findIndex(t => t.id === activeId), p = TABS[ti - 1], n = TABS[ti + 1];
+  prevBtn.disabled = !p; prevBtn.textContent = '← ' + (p ? p.name : 'Back');
+  nextBtn.disabled = !n; nextBtn.textContent = (n ? n.name : 'Done') + ' →';
+  document.querySelector('#page-count').textContent = (ti + 1) + ' / ' + TABS.length;
+  stopAll();
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+  const on = tabsEl.querySelector('.tab.on');
+  if (on && tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollLeft = on.offsetLeft - tabsEl.clientWidth / 2 + on.offsetWidth / 2;
+}
+window.addEventListener('hashchange', showPage);
+prevBtn.addEventListener('click', () => { const ti = TABS.findIndex(t => t.id === activeId); if (ti > 0) location.hash = TABS[ti - 1].id; });
+nextBtn.addEventListener('click', () => { const ti = TABS.findIndex(t => t.id === activeId); if (ti < TABS.length - 1) location.hash = TABS[ti + 1].id; });
+
+
+
+/* ================= SPEECH ================= */
+const synth = window.speechSynthesis;
+const hasTTS = !!(synth && window.SpeechSynthesisUtterance);
+const voiceSelect = document.querySelector('#voice');
+const speedSelect = document.querySelector('#speed');
+let voices = [], runId = 0, activeSay = null;
+function loadVoices() {
+  if (!hasTTS) return;
+  const all = synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+  if (!all.length) return;
+  const rank = v => (/en[-_]GB/i.test(v.lang) ? 0 : /en[-_]US/i.test(v.lang) ? 1 : 2) + (/natural|online|google|neural|premium|enhanced/i.test(v.name) ? -0.5 : 0);
+  voices = all.sort((a,b) => rank(a) - rank(b));
+  const prev = voiceSelect.value;
+  voiceSelect.innerHTML = voices.map((v,i) => {
+    const accent = /GB/i.test(v.lang) ? '🇬🇧 British' : /US/i.test(v.lang) ? '🇺🇸 American' : v.lang;
+    return '<option value="' + i + '">' + accent + ' · ' + v.name.replace(/Microsoft |Google |\(.*?\)/g,'').trim() + '</option>';
+  }).join('');
+  if (prev && voices[prev]) voiceSelect.value = prev;
+}
+if (hasTTS) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+else { document.querySelector('#no-audio').hidden = false; document.querySelector('#player').hidden = true; }
+
+function speak(text, onend) {
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g, '').replace(/ – /g, ', '));
+  const v = voices[voiceSelect.value];
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+  u.rate = Number(speedSelect.value) || 0.9;
+  u.onend = onend || null; u.onerror = onend || null;
+  synth.speak(u);
+}
+function sayOnce(text, el) {
+  if (!hasTTS) return;
+  const myRun = ++runId;
+  synth.cancel(); stopPlayerUI();
+  if (activeSay) activeSay.classList.remove('speaking');
+  if (activeSay === el) { activeSay = null; return; }
+  activeSay = el; el.classList.add('speaking');
+  setTimeout(() => speak(text, () => { if (myRun === runId) { el.classList.remove('speaking'); activeSay = null; } }), 60);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) sayOnce(b.dataset.say, b); });
+function stopAll() {
+  runId++; if (hasTTS) synth.cancel(); stopPlayerUI();
+  if (activeSay) { activeSay.classList.remove('speaking'); activeSay = null; }
+}
+const sayBtn = text => hasTTS ? '<button class="say" data-say="' + text.replace(/"/g,'&quot;') + '" aria-label="Listen"><svg><use href="#i-speaker"/></svg></button>' : '';
+
+/* ================= STRUCTURE ================= */
+const skeleton = document.querySelector('#skeleton');
+const stepsList = document.querySelector('#steps');
+skeleton.innerHTML = '<div class="sk" style="padding-left:44px"><div class="lines"><i class="subj" style="width:55%"></i></div></div>' +
+  steps.map((s,i) => '<div class="sk" data-i="' + i + '"><b style="background:' + STEP_COLORS[i] + '">' + (i+1) + '</b><div class="lines">' + s.lines.map(w => '<i style="width:' + w + '%"></i>').join('') + '</div></div>').join('');
+stepsList.innerHTML = steps.map((s,i) => '<li class="step" data-i="' + i + '" tabindex="0"><b class="n" style="background:' + STEP_COLORS[i] + '">' + (i+1) + '</b><div><strong>' + s.t + (s.lv ? ' <span class="lvl' + (s.lv==='L2'?' l2':'') + '">' + s.lv + '</span>' : '') + '</strong><span class="d">' + s.d + '</span></div></li>').join('');
+function lightStep(i) { document.querySelectorAll('.sk[data-i], .step').forEach(el => el.classList.toggle('on', el.dataset.i === String(i))); }
+stepsList.querySelectorAll('.step').forEach(li => ['mouseenter','focus','click'].forEach(ev => li.addEventListener(ev, () => lightStep(li.dataset.i))));
+stepsList.addEventListener('mouseleave', () => lightStep(-1));
+
+/* ================= LANGUAGE ================= */
+document.querySelector('#lang-grid').innerHTML = language.map(g =>
+  '<article class="card lang-card"><h3><i class="sw sw-' + g.k + '"></i>' + CATS[g.k].name + '</h3>' +
+  g.items.map(t => '<div class="phrase"><span>' + t + '</span>' + sayBtn(t) + '</div>').join('') + '</article>').join('');
+
+/* ================= ESSAY RENDERING ================= */
+function essayHTML(m, withNotes) {
+  return '<div class="email-head"><div class="essay-title">' + m.title + '</div></div>' +
+    '<div class="email-content">' + m.paras.map(([n, html, note]) => {
+      const split = html.split(/(?<=[.!?](?:<\/mark>)?)\s+/);
+      return '<div class="para">' + (withNotes ? '<div class="tagline"><b style="background:' + STEP_COLORS[n-1] + '">' + n + '</b>' + steps[n-1].t + '</div>' : '') +
+        '<p style="margin:0">' + split.map(s => '<span class="s" tabindex="0">' + s + '</span>').join(' ') + '</p>' +
+        (withNotes && note ? '<span class="note">' + note + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+}
+
+const essayEl = document.querySelector('#essay');
+const playBtn = document.querySelector('#play');
+const player = document.querySelector('#player');
+const playerTitle = document.querySelector('#player-title');
+const playerStatus = document.querySelector('#player-status');
+const highlightBtn = document.querySelector('#highlight');
+const toggleBtn = document.querySelector('#toggle');
+const legend = document.querySelector('#legend');
+let sentences = [], current = 0, playing = false;
+legend.innerHTML = Object.entries(CATS).map(([k, c]) => '<span><i class="sw sw-' + k + '"></i>' + c.name + '</span>').join('');
+
+function renderModel(m) {
+  stopAll();
+  essayEl.innerHTML = essayHTML(m, true);
+  document.querySelector('#model-task').innerHTML = DOC_ICON + '<div lang="es"><small>Task</small>' + m.task + '</div>';
+  sentences = [...essayEl.querySelectorAll('.s')];
+  sentences.unshift({textContent: m.title + '.', classList:{toggle(){}, remove(){}}});
+  essayEl.querySelectorAll('.s').forEach((s, i) => {
+    s.addEventListener('click', () => playFrom(i + 1));
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playFrom(i + 1); } });
+  });
+  current = 0;
+  playerTitle.textContent = m.label;
+  playerStatus.textContent = 'Press play to listen';
+  essayEl.classList.toggle('hl', highlightBtn.getAttribute('aria-pressed') === 'true');
+  essayEl.classList.toggle('annotations-off', toggleBtn.getAttribute('aria-pressed') !== 'true');
+}
+function setPlayIcon(on) {
+  playBtn.innerHTML = '<svg><use href="#i-' + (on ? 'pause' : 'play') + '"/></svg>';
+  playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play model');
+  player.classList.toggle('is-playing', on);
+}
+function stopPlayerUI() { playing = false; setPlayIcon(false); sentences.forEach(s => s.classList.remove('active')); }
+function playFrom(i) {
+  if (!hasTTS) return;
+  const myRun = ++runId;
+  synth.cancel();
+  if (activeSay) { activeSay.classList.remove('speaking'); activeSay = null; }
+  playing = true; current = i; setPlayIcon(true);
+  const step = () => {
+    if (myRun !== runId) return;
+    if (current >= sentences.length) { stopPlayerUI(); current = 0; playerStatus.textContent = 'Finished · press play to listen again'; return; }
+    sentences.forEach((s, n) => s.classList.toggle('active', n === current));
+    playerStatus.textContent = current === 0 ? 'Title' : 'Sentence ' + current + ' of ' + (sentences.length - 1);
+    speak(sentences[current].textContent, () => { if (myRun !== runId) return; current++; step(); });
+  };
+  setTimeout(step, 60);
+}
+playBtn.addEventListener('click', () => {
+  if (playing) { runId++; synth.cancel(); stopPlayerUI(); playerStatus.textContent = 'Paused'; }
+  else playFrom(current);
+});
+document.querySelector('#stop').addEventListener('click', () => { stopAll(); current = 0; playerStatus.textContent = 'Press play to listen'; });
+speedSelect.addEventListener('change', () => { if (playing) playFrom(current); });
+voiceSelect.addEventListener('change', () => { if (playing) playFrom(current); });
+highlightBtn.addEventListener('click', () => {
+  const on = highlightBtn.getAttribute('aria-pressed') !== 'true';
+  highlightBtn.setAttribute('aria-pressed', String(on));
+  highlightBtn.querySelector('span').textContent = on ? 'Hide highlighting' : 'Highlight expressions';
+  essayEl.classList.toggle('hl', on);
+  legend.hidden = !on;
+});
+toggleBtn.addEventListener('click', () => {
+  const on = toggleBtn.getAttribute('aria-pressed') !== 'true';
+  toggleBtn.setAttribute('aria-pressed', String(on));
+  toggleBtn.querySelector('span').textContent = on ? 'Hide annotations' : 'Show annotations';
+  essayEl.classList.toggle('annotations-off', !on);
+});
+const choiceWrap = document.querySelector('#model-choices');
+const modelButtons = models.map(m => {
+  const b = document.createElement('button');
+  b.className = 'topic';
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = ICONS[m.icon] + '<span>' + m.label + '<small>' + m.sub + '</small></span>';
+  b.addEventListener('click', () => { modelButtons.forEach(c => c.setAttribute('aria-pressed', String(c === b))); renderModel(m); });
+  choiceWrap.append(b);
+  return b;
+});
+modelButtons[0].click();
+
+/* ================= PRACTICE ================= */
+const completed = new Set();
+function updateProgress() {
+  document.querySelector('#bars').innerHTML = [0, 1, 2, 'writing'].map(k => '<div class="bar"><div style="width:100%;height:' + (completed.has(k) ? 100 : 0) + '%"></div></div>').join('');
+  document.querySelector('#progress-text').textContent = completed.size + ' / 4 activities done';
+}
+exercises.forEach((ex, index) => {
+  const box = document.createElement('section');
+  box.className = 'card activity';
+  box.setAttribute('aria-labelledby', 'ex-' + index);
+  box.innerHTML = '<div class="activity-head"><span class="num">' + String(index + 1).padStart(2, '0') + '</span><h3 id="ex-' + index + '">' + ex.title + '</h3><span class="ascore" hidden></span></div><p class="hint" style="margin:0 0 6px">' + ex.hint + '</p>';
+  const pill = box.querySelector('.ascore');
+  const status = document.createElement('p');
+  status.className = 'feedback'; status.setAttribute('role','status');
+  const rows = ex.items.map(([prompt, options], item) => {
+    const row = document.createElement('div');
+    row.className = 'question';
+    const qid = 'q-' + index + '-' + item;
+    const state = {value:'', feedback:null, buttons:[], input:null};
+    if (ex.type === 'gap') {
+      const [a, b] = prompt.split('___');
+      row.innerHTML = '<p class="q-text" style="font-weight:500">' + a + '<input class="gap-input" id="' + qid + '" autocomplete="off" spellcheck="false" aria-label="Gap ' + (item + 1) + '">' + b + '</p><span class="feedback" aria-live="polite"></span>';
+      state.input = row.querySelector('input');
+      state.input.addEventListener('input', () => { state.value = state.input.value.trim().toLowerCase(); state.input.classList.remove('ok','ko'); state.feedback.textContent = ''; status.textContent = ''; });
+      state.input.addEventListener('keydown', e => { if (e.key === 'Enter') check.click(); });
+    } else {
+      row.innerHTML = '<p class="q-text" id="' + qid + '">' + prompt + '</p><div class="opts" role="group" aria-labelledby="' + qid + '">' +
+        options.map(o => '<button class="opt" aria-pressed="false" data-v="' + o.replace(/"/g,'&quot;') + '">' + o + '</button>').join('') + '</div><span class="feedback" aria-live="polite"></span>';
+      state.buttons = [...row.querySelectorAll('.opt')];
+      state.buttons.forEach(btn => btn.addEventListener('click', () => {
+        state.value = btn.dataset.v;
+        state.buttons.forEach(o => { o.setAttribute('aria-pressed', String(o === btn)); o.classList.remove('is-right','is-wrong'); });
+        state.feedback.textContent = ''; status.textContent = '';
+      }));
+    }
+    state.feedback = row.querySelector('.feedback');
+    box.append(row);
+    return state;
+  });
+  const controls = document.createElement('div');
+  controls.className = 'controls';
+  const check = document.createElement('button');
+  check.className = 'button'; check.textContent = 'Check answers';
+  const reset = document.createElement('button');
+  reset.className = 'secondary'; reset.textContent = 'Reset';
+  controls.append(check, reset, status);
+  box.append(controls);
+  check.addEventListener('click', () => {
+    let correct = 0, blank = 0;
+    rows.forEach((r, item) => {
+      const [, , answer, explanation] = ex.items[item];
+      const v = (r.value || '').toLowerCase();
+      const match = [].concat(answer).some(a => a.toLowerCase() === v);
+      if (!v) blank++; if (match) correct++;
+      if (r.input) { r.input.classList.toggle('ok', match); r.input.classList.toggle('ko', !!v && !match); }
+      r.buttons.forEach(b => { const chosen = b.getAttribute('aria-pressed') === 'true'; b.classList.toggle('is-right', chosen && match); b.classList.toggle('is-wrong', chosen && !match); });
+      r.feedback.className = 'feedback ' + (!v ? '' : match ? 'right' : 'wrong');
+      r.feedback.textContent = !v ? 'Try this one first.' : (match ? '✓ Correct. ' : '✗ Try again. ') + explanation;
+    });
+    pill.hidden = false;
+    pill.textContent = correct + ' / ' + rows.length;
+    status.textContent = blank ? blank + ' unanswered' : (correct === rows.length ? (ex.done ? ex.done + ' ' : '') + 'Perfect score! 🎉' : 'Change your answers and check again.');
+    if (!blank) { completed.add(index); updateProgress(); }
+  });
+  reset.addEventListener('click', () => {
+    rows.forEach(r => {
+      r.value = ''; r.feedback.textContent = '';
+      if (r.input) { r.input.value = ''; r.input.classList.remove('ok','ko'); }
+      r.buttons.forEach(b => { b.setAttribute('aria-pressed','false'); b.classList.remove('is-right','is-wrong'); });
+    });
+    pill.hidden = true; status.textContent = '';
+  });
+  document.querySelector('#exercises').append(box);
+});
+
+/* ================= YOUR TURN ================= */
+const WMIN = 150, WMAX = 200;
+const draft = document.querySelector('#draft');
+const draftStatus = document.querySelector('#draft-status');
+const wordBar = document.querySelector('#word-bar');
+const sampleEl = document.querySelector('#sample');
+const checklist = [...document.querySelectorAll('#checklist input')];
+const taskBox = document.querySelector('#write-task-box');
+let task = writeTasks[0];
+const storeKey = t => 'pros-cons-essay-draft-' + (t || task).id;
+
+const dotsWrap = document.querySelector('#task-dots');
+const taskDots = writeTasks.map((t, i) => {
+  const b = document.createElement('button');
+  b.className = 'task-dot';
+  b.innerHTML = '<b>' + (i + 1) + '</b>' + t.short;
+  b.addEventListener('click', () => setTask(i));
+  dotsWrap.append(b);
+  return b;
+});
+function markDone() {
+  writeTasks.forEach((t, i) => {
+    let words = 0;
+    try { words = ((localStorage.getItem(storeKey(t)) || '').replace(/\[[^\]]*\]/g, '').match(/\S+/g) || []).length; } catch (e) {}
+    taskDots[i].classList.toggle('done', words >= 100);
+  });
+}
+function setTask(i, animate) {
+  task = writeTasks[i];
+  taskDots.forEach((d, n) => d.setAttribute('aria-pressed', String(n === i)));
+  document.querySelector('#write-icon').innerHTML = DOC_ICON;
+  document.querySelector('#write-label').textContent = 'Writing task ' + (i + 1) + ' of ' + writeTasks.length;
+  document.querySelector('#write-task').innerHTML = task.es;
+  task.plan.forEach((p, n) => document.querySelector('#plan-' + n).textContent = p);
+  draft.placeholder = 'Start with a question or some interesting information…\n\nParagraph 2: advantages\n\nParagraph 3: disadvantages\n\nConclusion';
+  try { draft.value = localStorage.getItem(storeKey()) || ''; } catch (e) { draft.value = ''; }
+  draftStatus.textContent = '';
+  templateArmed = false;
+  checklist.forEach(c => c.checked = false);
+  document.querySelector('#celebrate').hidden = true;
+  stopAll();
+  sampleEl.innerHTML = essayHTML(task.sample, false);
+  sampleEl.classList.add('hl');
+  if (hasTTS) {
+    const listen = document.createElement('div');
+    listen.style.cssText = 'padding:0 22px 18px';
+    const text = task.sample.title + '. ' + [...sampleEl.querySelectorAll('.s')].map(s => s.textContent).join(' ');
+    listen.innerHTML = '<button class="secondary" data-say="' + text.replace(/"/g,'&quot;') + '"><svg><use href="#i-speaker"/></svg>Listen to the sample</button>';
+    sampleEl.append(listen);
+  }
+  sampleEl.closest('details').open = false;
+  updateCount();
+  if (animate) { taskBox.classList.remove('flash'); void taskBox.offsetWidth; taskBox.classList.add('flash'); }
+}
+document.querySelector('#random-task').addEventListener('click', () => {
+  const now = writeTasks.indexOf(task);
+  let n = now;
+  while (n === now) n = Math.floor(Math.random() * writeTasks.length);
+  setTask(n, true);
+});
+
+function countWords() { return (draft.value.replace(/\[[^\]]*\]/g, '').match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || []).length; }
+function updateCount() {
+  const n = countWords();
+  document.querySelector('#words').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'word' : 'words');
+  wordBar.style.width = Math.min(100, n / WMAX * 100) + '%';
+  const good = n >= WMIN && n <= WMAX;
+  wordBar.classList.toggle('good', good);
+  document.querySelector('#word-hint').textContent = n < WMIN ? 'Target: ' + WMIN + '–' + WMAX : good ? 'Great length ✓' : 'A bit long: try to cut';
+  buildPrompt();
+}
+function saveDraft() {
+  try { localStorage.setItem(storeKey(), draft.value); } catch (e) {}
+  updateCount(); markDone();
+}
+draft.addEventListener('input', () => { draftStatus.textContent = ''; templateArmed = false; saveDraft(); });
+
+let templateArmed = false;
+document.querySelector('#use-template').addEventListener('click', () => {
+  if (draft.value.trim() && !templateArmed) {
+    templateArmed = true;
+    draftStatus.textContent = 'This will replace your draft. Click again to confirm.';
+    return;
+  }
+  templateArmed = false;
+  draft.value = TEMPLATE;
+  saveDraft();
+  draftStatus.textContent = 'Replace every [bracket] with your own ideas.';
+  draft.focus();
+  const first = draft.value.indexOf('[');
+  draft.setSelectionRange(first, draft.value.indexOf(']') + 1);
+});
+document.querySelector('#download').addEventListener('click', () => {
+  if (!draft.value.trim()) { draftStatus.textContent = 'Write something before downloading your draft.'; draft.focus(); return; }
+  const url = URL.createObjectURL(new Blob([draft.value], {type:'text/plain;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Pros_and_cons_essay_' + (writeTasks.indexOf(task) + 1) + '_' + task.id + '.txt';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+document.querySelector('#checklist').addEventListener('change', () => {
+  const all = checklist.every(i => i.checked);
+  if (all) completed.add('writing');
+  document.querySelector('#celebrate').hidden = !all;
+  updateProgress();
+});
+
+/* ================= AI PROMPTS ================= */
+let mode = 'correct';
+const modeButtons = [...document.querySelectorAll('.mode')];
+modeButtons.forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  modeButtons.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  buildPrompt();
+}));
+const aiLang = document.querySelector('#ai-lang');
+aiLang.addEventListener('change', buildPrompt);
+const promptBox = document.querySelector('#prompt-box');
+
+const MODES = {
+  correct:
+`WHAT I WANT:
+1. Tell me in 2–3 short sentences what I did well.
+2. Make a table of my mistakes with three columns: My text | Correction | Why (one short sentence). Include grammar, vocabulary, spelling, linkers and register.
+3. Check each requirement of the task with ✓ (done), ~ (partly) or ✗ (missing).
+4. Write a corrected version of my essay. Change as little as possible and keep my ideas.
+5. Give me ONE thing to focus on next time.`,
+  hints:
+`WHAT I WANT:
+Do NOT correct my essay and do NOT write a new version.
+1. Quote each phrase that has a problem and give me a short hint so I can fix it myself. Say the type of problem: grammar, vocabulary, spelling, linkers, register or structure.
+2. Tell me if any requirement of the task is missing, but don't write it for me.
+3. Tell me if any idea needs an explanation or an example.
+4. Then wait. When I send you my new version, check it again in the same way.`,
+  check:
+`WHAT I WANT:
+1. For each requirement, write ✓ (done), ~ (partly) or ✗ (missing), with one short sentence of explanation.
+2. Tell me whether each body paragraph develops its ideas with explanations and examples.
+3. Tell me the TWO most important things I should improve, with one example for each.
+Do not rewrite my whole essay.`
+};
+
+function buildPrompt() {
+  const text = draft.value.trim();
+  const n = countWords();
+  promptBox.textContent =
+`You are an English teacher. I am a Spanish military trainee preparing for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). Please help me with my pros and cons essay.
+
+THE TASK:
+${task.en}
+
+REQUIREMENTS:
+- An introduction that catches the reader's attention (for example, a rhetorical question or interesting information) and includes the Level 1 information
+- One body paragraph for the advantages and a different one for the disadvantages, with 2–3 ideas each (Level 2)
+- Each idea developed with an explanation and, if possible, an example
+- Linkers to add ideas (In addition, Moreover…) and to contrast (However, On the other hand…)
+- Synonyms instead of repeating "advantage" and "disadvantage" (benefits, drawbacks…)
+- A conclusion that sums up both sides and gives my opinion, without new ideas
+- Neutral or formal register: avoid contractions such as don't or it's
+- About ${WMIN}–${WMAX} words in four paragraphs
+
+MY ESSAY (${n} words):
+"""
+${text || '[Paste your essay here]'}
+"""
+
+${MODES[mode]}
+
+RULES: Be encouraging but honest. Use simple language (B1 level). Write your explanations in ${aiLang.value}. Do not add new ideas that I did not write.`;
+}
+
+async function copyText(text, statusEl) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); } catch (err) { statusEl.textContent = 'Select the text and copy it manually.'; ta.remove(); return; }
+    ta.remove();
+  }
+  statusEl.textContent = '✓ Copied! Now paste it into an AI chat.';
+  setTimeout(() => { statusEl.textContent = ''; }, 4000);
+}
+document.querySelector('#copy-prompt').addEventListener('click', () => {
+  const st = document.querySelector('#copy-status');
+  if (!draft.value.trim()) { st.textContent = 'Write your essay first. It will be added to the prompt.'; draft.focus(); return; }
+  if (/\[[^\]]*\]/.test(draft.value)) { st.textContent = 'Replace all the [brackets] from the template before asking for feedback.'; return; }
+  copyText(promptBox.textContent, st);
+});
+
+const newTask =
+`You are an English teacher preparing me for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). I am a Spanish military trainee.
+
+Give me ONE new task to write a pros and cons essay, in the same style as this one:
+"Escribe un ensayo sobre deportes de aventura. Menciona al menos 3 deportes extremos (L1) y explica las ventajas y desventajas que puede tener la práctica de este tipo de actividades (L2)."
+
+Rules:
+- Write the task in Spanish, like the example, with the (L1) and (L2) parts.
+- Choose an everyday topic (for example: technology, travel, work, sport, health, the environment, city life).
+- Do not write the essay for me. Wait for my answer.
+- When I send my essay (150–200 words, four paragraphs), give me feedback in English: what I did well, a table of mistakes (My text | Correction | Why), a check of each task requirement and of the structure (introduction, advantages, disadvantages, conclusion), and a corrected version that keeps my ideas.`;
+document.querySelector('#new-task-box').textContent = newTask;
+document.querySelector('#copy-new').addEventListener('click', () => copyText(newTask, document.querySelector('#copy-new-status')));
+
+setTask(0);
+markDone();
+updateProgress();
+showPage();
+
+</script>
+</body>
+</html>

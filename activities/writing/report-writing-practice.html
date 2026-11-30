@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing a report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-100:light-dark(#fcf8f6,#241f30);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-500:light-dark(#a3979e,#7d7387);
+--color-neutral-600:light-dark(#7a6e77,#a99fb1);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--color-divider:light-dark(#efe2da,#3b3348);
+--line:light-dark(#ecdcd3,#3d3449);
+--hl-request:light-dark(#f6d3de,#5a2a3a);
+--font-body:"Lexend",system-ui,sans-serif;--font-heading:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-heading)}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* Hero */
+.hero{position:relative;height:clamp(150px,19vw,220px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:6px 0 0;font-weight:500;font-size:15px}
+.hscore{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;background:rgb(255 255 255 / .82);padding:8px 14px;border-radius:999px;color:#22192f}
+.bars{display:flex;gap:3px;align-items:flex-end;height:20px}
+.bar{width:9px;height:20px;background:#ffd9cc;border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
+.bar>div{background:#22192f;transition:height .4s}
+.float{animation:float 6s ease-in-out infinite}
+.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.8s ease-in-out infinite}
+@keyframes flag{50%{transform:scaleX(.8)}}
+
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}
+.tab{flex:none;display:inline-flex;align-items:center;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+
+/* Generic */
+.page-sec{padding:28px 0 32px}
+.shead{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 480px}
+.bignum{flex:0 0 72px;font-size:56px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:19px}
+h3{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.15}
+.kicker{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;font-size:15px;font-weight:700;background:var(--color-text);color:var(--color-bg);text-decoration:none}
+.button:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.button:disabled{opacity:.45;cursor:not-allowed}
+.button svg{width:18px;height:18px}
+.secondary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);font-size:15px;font-weight:700;text-decoration:none}
+.secondary:hover:not(:disabled){border-color:var(--color-text)}
+.secondary:disabled{opacity:.45;cursor:not-allowed}
+.secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.secondary svg{width:17px;height:17px}
+.hint{color:var(--color-neutral-700)}
+.feedback{font-size:16px;margin:6px 0 0;display:block;color:var(--color-neutral-700)}
+.wrong{color:var(--color-accent-700)!important}
+.right{color:var(--color-text)!important;font-weight:600}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking,.secondary.speaking{background:var(--color-accent);color:#22192f;border-color:var(--color-accent)}
+.task{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:18px;padding:16px 18px;margin-bottom:18px;font-size:18px}
+.task svg{width:40px;height:40px;flex:none}
+.task small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:13px;margin-bottom:2px}
+.lvl{display:inline-block;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);padding:0 9px;font-size:13px;font-weight:800;vertical-align:middle;line-height:1.7}
+.lvl.l2{background:var(--color-text);color:var(--color-bg)}
+details.card summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:10px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::before{content:"+";width:28px;height:28px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;font-weight:800;flex:none}
+details.card[open] summary::before{content:"–"}
+details.card[open] summary{margin-bottom:14px}
+.sw{flex:none;width:22px;height:14px;display:inline-block;border-radius:4px}
+.sw-open{background:var(--color-accent)}.sw-time{background:var(--color-accent-200)}.sw-problem{background:var(--color-text)}
+.sw-link{height:0;border-bottom:3px solid var(--color-text);border-radius:0}.sw-request{background:var(--hl-request)}.sw-close{background:var(--color-neutral-300)}
+
+/* Structure */
+.anatomy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.mail{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:sticky;top:80px}
+.mail-top{background:var(--color-surface);padding:10px 14px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.mail-top i{width:11px;height:11px;border-radius:50%;display:block;background:var(--color-neutral-400)}
+.mail-top i:first-child{background:var(--color-accent)}.mail-top i:nth-child(2){background:var(--color-accent-300)}
+.mail-top span{margin-left:10px;font-size:14px;color:var(--color-neutral-700)}
+.mail-body{padding:16px 18px;display:grid;gap:9px}
+.sk{display:flex;gap:10px;align-items:center;border-radius:12px;padding:6px 8px;transition:background .2s}
+.sk b{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.sk .lines{flex:1;display:grid;gap:5px}
+.sk .lines i{display:block;height:8px;border-radius:5px;background:var(--color-neutral-300)}
+.sk .lines i.subj{height:10px;background:var(--color-accent-200)}
+.sk.on{background:var(--color-accent-100)}
+.steps{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.step{display:flex;gap:13px;align-items:flex-start;background:var(--color-bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.step b.n{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.step strong{display:block;font-weight:800}
+.step span.d{color:var(--color-neutral-700);font-size:16px}
+.step.on{border-color:var(--color-accent);box-shadow:0 0 0 3px var(--color-accent-200)}
+.pair{display:flex;flex-direction:column;gap:8px}
+.pair .arrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.pair .arrow em{font-style:italic;background:var(--color-surface);border-radius:999px;padding:4px 12px}
+.pair .arrow svg{width:18px;height:18px;color:var(--color-accent)}
+
+/* Language */
+.lang-card h3{display:flex;align-items:center;gap:10px;font-size:20px}
+.phrase{display:flex;gap:6px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--color-divider)}
+.phrase:first-of-type{border-top:0}
+.phrase span{flex:1;font-style:italic;font-size:18px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--color-divider)}
+.ba:first-of-type{border-top:0}
+.ba .before{background:var(--color-accent-100);border-radius:12px;padding:9px 12px;text-decoration:line-through;text-decoration-color:var(--color-accent)}
+.ba .after{background:var(--color-surface);border-radius:12px;padding:9px 12px;font-weight:600}
+.ba svg{width:22px;height:22px;color:var(--color-accent)}
+.ba-label{grid-column:1/-1;color:var(--color-accent-700)}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vocab span{border:1px solid var(--line);border-radius:18px;padding:4px 12px;font-size:16px;font-weight:600}
+.vocab span b{color:var(--color-accent-700)}
+
+/* Models */
+.topic-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.topic{display:flex;align-items:center;gap:12px;text-align:left;background:var(--color-bg);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:800;font-size:18px}
+.topic svg{width:52px;height:52px;flex:none}
+.topic small{display:block;font-weight:400;color:var(--color-neutral-700);font-size:14px}
+.topic:hover{border-color:var(--color-accent)}
+.topic[aria-pressed="true"]{border-color:var(--color-text);box-shadow:0 0 0 3px var(--color-accent-200)}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#22192f;color:#f5eee9;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.play{width:50px;height:50px;border-radius:50%;border:0;background:var(--color-accent);color:#22192f;display:grid;place-items:center;flex:none}
+.play:hover{background:#ff8a6a}
+.play svg{width:22px;height:22px}
+.player .meta{flex:1;min-width:150px;line-height:1.3}
+.player .meta strong{display:block}
+.player .meta span{font-size:14px;color:#ffb8a3}
+.player select{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:7px 12px;max-width:220px}
+.player select option{color:#22192f}
+.player .ghost{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px}
+.player .ghost svg{width:16px;height:16px}
+.wave{display:flex;gap:3px;align-items:flex-end;height:22px}
+.wave i{width:4px;height:6px;background:#ffb8a3;border-radius:3px}
+.player.is-playing .wave i{animation:eq .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s!important}.wave i:nth-child(3){animation-delay:.3s!important}.wave i:nth-child(4){animation-delay:.45s!important}.wave i:nth-child(5){animation-delay:.6s!important}
+@keyframes eq{50%{height:22px}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--color-bg)}
+.legend span{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.email{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.email-head{background:var(--color-surface);border-bottom:1px solid var(--line);padding:14px 20px;display:grid;gap:4px;font-size:16px}
+.email-head .row{display:flex;gap:10px}
+.email-head .row b{width:70px;color:var(--color-neutral-700);font-weight:600;flex:none}
+.email-content{padding:22px clamp(18px,3vw,30px);font-size:19px;line-height:1.8}
+.para{position:relative;margin:0 0 16px}
+.para:last-child{margin:0}
+.para .tagline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--color-accent-700);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.para .tagline b{width:22px;height:22px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:12px}
+.para .note{display:block;font-size:15.5px;line-height:1.5;color:var(--color-neutral-700);background:var(--color-neutral-100);border-left:3px solid var(--color-accent-300);border-radius:6px;padding:6px 11px;margin-top:6px}
+.annotations-off .note,.annotations-off .tagline{display:none}
+.email-content .s{border-radius:6px;padding:1px 2px;cursor:pointer;transition:background .2s}
+.email-content .s:hover{background:var(--color-surface)}
+.email-content .s.active{background:var(--color-accent-100);box-shadow:0 0 0 2px var(--color-accent-300)}
+.email-content mark{background:transparent;color:inherit;border-radius:5px}
+.hl mark{padding:1px 5px;font-weight:700}
+.hl mark[data-k="open"]{background:var(--color-accent);color:#22192f}
+.hl mark[data-k="time"]{background:var(--color-accent-200)}
+.hl mark[data-k="problem"]{background:var(--color-text);color:var(--color-bg)}
+.hl mark[data-k="link"]{padding:0;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.hl mark[data-k="request"]{background:var(--hl-request)}
+.hl mark[data-k="close"]{background:var(--color-neutral-300)}
+.no-audio{background:var(--color-accent-100);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+
+/* Practice */
+.activity{margin-bottom:18px}
+.activity-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.num{font-size:40px;font-weight:800;line-height:1;color:var(--color-accent);flex:none}
+.activity-head h3{margin:0;flex:1;font-size:clamp(22px,2.4vw,28px)}
+.ascore{font-size:14px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:4px 12px}
+.question{padding:14px 0;border-top:1px solid var(--color-divider)}
+.q-text{font-weight:600;margin-bottom:8px;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-size:16px;font-weight:700;padding:8px 16px;min-height:42px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);border-radius:999px;text-align:left}
+.opt.round{width:44px;height:44px;padding:0;text-align:center;border-radius:50%}
+.opt:hover{border-color:var(--color-accent)}
+.opt[aria-pressed="true"]{border-color:var(--color-text);background:var(--color-text);color:var(--color-bg)}
+.opt.is-right{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.opt.is-wrong{background:var(--color-accent-100);color:var(--color-text);border-color:var(--color-accent)}
+.gap-input{width:9.5em;max-width:100%;font-weight:700;padding:0 8px;border:0;border-bottom:3px solid var(--color-text);background:var(--color-neutral-100);border-radius:6px 6px 0 0;text-align:center;font-size:17px}
+.gap-input:focus{outline:none;background:var(--color-accent-100)}
+.gap-input.ok{background:var(--color-surface);border-color:var(--color-text)}
+.gap-input.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.controls>.feedback{margin:0 0 0 8px;font-weight:800;color:var(--color-accent-700)}
+
+/* Your turn */
+.task-picker{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.task-dots{display:flex;flex-wrap:wrap;gap:6px}
+.task-dot{display:flex;align-items:center;gap:8px;background:var(--color-bg);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;min-height:40px}
+.task-dot b{width:28px;height:28px;border-radius:50%;background:var(--color-surface);display:grid;place-items:center;font-size:13px}
+.task-dot:hover{border-color:var(--color-accent)}
+.task-dot[aria-pressed="true"]{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+.task-dot[aria-pressed="true"] b{background:var(--color-bg);color:var(--color-text)}
+.task-dot.done b{background:var(--color-accent);color:#22192f}
+#write-icon{flex:none}#write-icon svg{width:40px;height:40px}
+.task.flash{animation:flash .6s ease}
+@keyframes flash{30%{transform:scale(1.012);box-shadow:0 0 0 4px var(--color-accent-300)}}
+.icon-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px;background:var(--color-surface)}
+.icon-badge svg{width:26px;height:26px}
+textarea{display:block;width:100%;padding:16px;border:1.5px solid var(--color-neutral-400);border-radius:16px;background:var(--color-bg);margin:6px 0;min-height:280px;resize:vertical;font-size:17px;line-height:1.6}
+textarea:focus{border-color:var(--color-text);outline:none}
+.counter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--color-neutral-700)}
+.counter .track{flex:1;min-width:160px;height:12px;background:var(--color-neutral-300);position:relative;overflow:hidden}
+.counter .track span{position:absolute;inset:0 auto 0 0;width:0;background:var(--color-text);transition:width .3s,background .3s}
+.counter .track span.good{background:var(--color-accent)}
+.counter .track em{position:absolute;top:0;bottom:0;left:75%;width:25%;background:var(--color-accent-300)}
+.counter b{color:var(--color-text)}
+.checklist{display:flex;flex-direction:column;margin-top:6px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-divider);font-size:16px;cursor:pointer;margin:0}
+.check input{appearance:none;width:24px;height:24px;border:2px solid var(--color-text);border-radius:7px;flex:none;display:grid;place-items:center;margin:0;background:var(--color-bg);cursor:pointer}
+.check input:checked{background:var(--color-text)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--color-bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.celebrate{margin-top:12px;background:var(--color-accent);color:#22192f;border-radius:14px;padding:12px 16px;font-weight:700}
+.ai{background:#22192f;color:#f5eee9;border:0}
+.ai h3{color:#fff;font-size:26px}
+.ai .hint{color:#c6bdc9}
+.ai-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.ai-head svg{width:64px;height:64px;flex:none}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mode{background:#ffffff0d;border:1.5px solid #ffffff2e;border-radius:16px;padding:12px 14px;text-align:left;color:#fff}
+.mode strong{display:block}
+.mode span{font-size:14.5px;color:#d8cfdb;line-height:1.4;display:block;margin-top:2px}
+.mode:hover{border-color:#ff8a6a}
+.mode[aria-pressed="true"]{background:#ff5a3c26;border-color:var(--color-accent);box-shadow:0 0 0 3px #ff5a3c40}
+.ai-options{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;font-size:16px}
+.ai-options select{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:6px 12px}
+.ai-options select option{color:#22192f}
+.prompt-box{background:#14111c;border:1px solid #ffffff24;border-radius:16px;padding:14px 16px;font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#e6dde8;white-space:pre-wrap;max-height:300px;overflow:auto}
+.ai .button{background:var(--color-accent);color:#22192f}
+.ai .button:hover{background:#ff8a6a;color:#22192f}
+.ai .secondary{background:transparent;color:#fff;border-color:#ffffff55}
+.ai .secondary:hover{border-color:#fff}
+.ai .feedback{color:#ffb8a3}
+.ai details summary{cursor:pointer;font-weight:700}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;counter-reset:h}
+.how li{counter-increment:h;display:flex;gap:8px;align-items:center;background:#ffffff10;border-radius:999px;padding:5px 13px 5px 6px;font-size:15px}
+.how li::before{content:counter(h);width:22px;height:22px;border-radius:50%;background:var(--color-accent);color:#22192f;font-weight:800;display:grid;place-items:center;font-size:13px}
+
+.wgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+/* Footer */
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+
+@media(max-width:980px){.anatomy,.wgrid{grid-template-columns:1fr}.mail{position:static}.modes{grid-template-columns:1fr}}
+@media(max-width:700px){.tabrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}}
+@media(max-width:620px){.topic-choices{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.ba svg{transform:rotate(90deg);justify-self:center}.bignum{flex-basis:auto;font-size:40px}.hero p{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.tabs,.hero svg,.player,.toolbar,.controls,.ai,.foot button{display:none!important}.page-sec[hidden]{display:block!important}body{background:#fff}}
+
+/* ---- Report extras ---- */
+.shead .ascore{align-self:center}
+.ascore.full{background:var(--color-accent);color:#22192f}
+.items{border-top:1px solid var(--line)}
+.item{border-bottom:1px solid var(--color-divider);padding:16px 0}
+.q{margin:0 0 10px;font-size:19px;line-height:1.55}
+.qnum{display:inline-block;min-width:34px;font-weight:800;font-size:18px;color:var(--color-neutral-600);margin-right:6px}
+.opt.right{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.opt.wrong{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-text);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{font-size:16px;margin:8px 0 0}
+.fb.ok{font-weight:600}.fb.no{color:var(--color-accent-700)}
+input.gap,select.gap{font-weight:700;font-size:17px;border:0;border-bottom:3px solid var(--color-text);background:var(--color-neutral-100);padding:2px 8px;border-radius:6px 6px 0 0;min-width:130px;color:var(--color-text)}
+input.gap:focus,select.gap:focus{outline:none;background:var(--color-accent-100)}
+input.gap.right,select.gap.right{background:var(--color-surface)}
+input.gap.right::after{content:"✓"}
+input.gap.wrong,select.gap.wrong{border-bottom-color:var(--color-accent);background:var(--color-accent-100)}
+select.gap option{color:#22192f}
+input.long{width:100%;margin-top:6px;text-align:left}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:14px 16px;background:var(--color-surface);border-radius:16px}
+.bank span{background:var(--color-bg);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:16px}
+.rpara{background:var(--color-neutral-100);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:8px 0 0;font-size:17px}
+.ans{display:none;color:var(--color-accent-700);font-weight:600;font-size:16px;margin-top:6px}
+.ans.show{display:block}
+.ltabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.ltabs button{font-weight:700;font-size:15px;border-radius:999px;padding:8px 16px;min-height:42px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text)}
+.ltabs button:hover{border-color:var(--color-accent)}
+.ltabs button.on{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+#draft{min-height:340px}
+.rmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px;font-weight:700;color:var(--color-neutral-700);margin-top:4px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:16px}
+.ck{display:flex;gap:12px;align-items:flex-start;font-size:16px;padding:8px 0;border-bottom:1px solid var(--color-divider)}
+.dot{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--color-text);background:var(--color-bg);position:relative}
+.ck.pass .dot{background:var(--color-text)}
+.ck.pass .dot::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid var(--color-bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ck.warn .dot{background:var(--color-accent);border-color:var(--color-accent)}
+.rnote{font-size:15px;color:var(--color-neutral-700);margin-top:12px}
+.model{display:none;background:var(--color-bg);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:18px 22px;margin-top:16px;font-size:17px}
+.model.show{display:block}
+.model p{margin:0 0 10px}
+.model .h{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--color-accent-700);margin-top:16px}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ref ul{margin:0;padding:0;list-style:none}
+.ref li{padding:8px 0;border-bottom:1px solid var(--color-divider);font-style:italic;font-size:17px}
+.ref li:last-child{border-bottom:0}
+@media (max-width:720px){.checks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="5" width="4.5" height="14" rx="1.3"/><rect fill="currentColor" x="13.5" y="5" width="4.5" height="14" rx="1.3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="M4 20h7M14.5 4.5l5 5L10 19H5v-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z M15 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="page">
+<header class="hero">
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="220" fill="url(#sky)"/>
+    <circle cx="1060" cy="150" r="58" fill="#ffe3a3"/>
+    <path d="M0 170 L120 118 L210 150 L330 92 L450 148 L560 110 L700 160 L820 105 L930 150 L1050 96 L1200 150 L1200 220 L0 220Z" fill="#e8705f"/>
+    <path d="M0 190 L160 140 L300 178 L470 128 L620 182 L760 140 L900 186 L1060 136 L1200 176 L1200 220 L0 220Z" fill="#a94a63"/>
+    <path d="M0 220 L0 196 C 200 182, 420 200, 640 192 S 1000 182, 1200 198 L1200 220Z" fill="#3a2440"/>
+    <g transform="translate(580 0)">
+      <rect x="0" y="152" width="130" height="54" fill="#22192f"/>
+      <polygon points="-10,154 65,124 140,154" fill="#22192f"/>
+      <g fill="#ffb02e"><rect x="14" y="164" width="12" height="12" rx="2"/><rect x="38" y="164" width="12" height="12" rx="2"/><rect x="80" y="164" width="12" height="12" rx="2"/><rect x="104" y="164" width="12" height="12" rx="2"/><rect x="14" y="184" width="12" height="12" rx="2"/><rect x="104" y="184" width="12" height="12" rx="2"/></g>
+      <rect x="56" y="180" width="18" height="26" rx="2" fill="#ff5a3c"/>
+      <line x1="65" y1="124" x2="65" y2="94" stroke="#22192f" stroke-width="3"/>
+      <path class="flag" d="M66 95 h24 l-6 6 l6 6 h-24z" fill="#ff5a3c"/>
+    </g>
+    <g class="float"><g transform="translate(820 0) rotate(7 62 140)">
+      <rect x="20" y="82" width="84" height="112" rx="8" fill="#fff8f4" stroke="#22192f" stroke-width="3"/>
+      <rect x="42" y="74" width="40" height="16" rx="5" fill="#22192f"/>
+      <rect x="34" y="102" width="44" height="6" rx="3" fill="#22192f"/>
+      <rect x="34" y="116" width="56" height="4" rx="2" fill="#d6ccc6"/>
+      <rect x="36" y="160" width="12" height="22" fill="#ff5a3c"/><rect x="54" y="146" width="12" height="36" fill="#22192f"/><rect x="72" y="132" width="12" height="50" fill="#ff5a3c"/>
+    </g></g>
+    <g class="float2"><g transform="translate(985 150) rotate(-30)">
+      <rect width="78" height="12" rx="6" fill="#22192f"/><path d="M78 0 l16 6 -16 6z" fill="#ffe3d6"/><rect x="10" width="7" height="12" fill="#ff5a3c"/>
+    </g></g>
+  </svg>
+  <div class="wrap">
+    <div><h1>Writing a report</h1><p>Writing · SLP 2 · ACING</p></div>
+    <div class="hscore" aria-live="polite"><div class="bars" id="bars"></div><span id="progress-text" style="white-space:nowrap">Not checked yet</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow" id="tabs"></div></nav>
+
+<main class="wrap" style="flex:1;width:100%">
+
+<!-- REF -->
+<section class="page-sec" id="sec-ref" data-page>
+  <div class="shead"><span class="bignum">A</span><div><h2 class="h2">Useful language</h2><p class="intro">Practise the structure, the language and the style of a formal report. Keep these expressions handy: every exercise corrects itself, and you finish by writing your own report.</p></div></div>
+  <div class="ref">
+    <div class="card"><h3>Introduction</h3><ul>
+      <li>The objective / purpose of this report is to…</li>
+      <li>This report aims to examine / evaluate / explain / describe / analyse / present / outline…</li></ul></div>
+    <div class="card"><h3>Development</h3><ul>
+      <li>The first / next observation to make concerns…</li>
+      <li>It has to be stressed that…</li>
+      <li>According to / With reference to…</li>
+      <li>In fact / As a matter of fact / Indeed…</li>
+      <li>This seems (un)likely in the near future.</li></ul></div>
+    <div class="card" style="background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)"><h3>Conclusion</h3><ul>
+      <li>To conclude / To sum up / On the whole…</li>
+      <li>The obvious conclusion to be drawn is that…</li>
+      <li>I (strongly) recommend that…</li>
+      <li>It would be advisable to…</li>
+      <li>Any additional information can be provided upon request.</li></ul></div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="page-sec" id="sec-ex1" data-page hidden>
+  <div class="shead"><span class="bignum">01</span><div><div class="kicker">Exercise</div><h2 class="h2">Report or email?</h2><p class="intro">Is each feature typical of a <b>report</b>, a <b>formal email</b>, or <b>both</b>?</p></div><span class="ascore"></span></div>
+  <div class="items"></div>
+</section>
+
+<!-- 2 -->
+<section class="page-sec" id="sec-ex2" data-page hidden>
+  <div class="shead"><span class="bignum">02</span><div><div class="kicker">Exercise</div><h2 class="h2">Choose the heading</h2><p class="intro">A swimming coach has written a report about a sports centre. Choose the best heading for each paragraph.</p></div><span class="ascore"></span></div>
+  <div class="items"></div>
+  <div class="controls"><button class="button do-check">Check answers</button><button class="secondary reset">Try again</button></div>
+</section>
+
+<!-- 3 -->
+<section class="page-sec" id="sec-ex3" data-page hidden>
+  <div class="shead"><span class="bignum">03</span><div><div class="kicker">Exercise</div><h2 class="h2">Put the report in order</h2><p class="intro">These are the parts of a report about obesity in the ACING, but they are mixed up. Number them from 1 to 5.</p></div><span class="ascore"></span></div>
+  <div class="items"></div>
+  <div class="controls"><button class="button do-check">Check answers</button><button class="secondary reset">Try again</button></div>
+</section>
+
+<!-- 4 -->
+<section class="page-sec" id="sec-ex4" data-page hidden>
+  <div class="shead"><span class="bignum">04</span><div><div class="kicker">Exercise</div><h2 class="h2">Useful expressions</h2><p class="intro">Complete each sentence with one word from the box.</p></div><span class="ascore"></span></div>
+  <div class="bank"></div>
+  <div class="items"></div>
+  <div class="controls"><button class="button do-check">Check answers</button><button class="secondary show">Show answers</button><button class="secondary reset">Try again</button></div>
+</section>
+
+<!-- 5 -->
+<section class="page-sec" id="sec-ex5" data-page hidden>
+  <div class="shead"><span class="bignum">05</span><div><div class="kicker">Exercise</div><h2 class="h2">Make it impersonal</h2><p class="intro">Which sentence is better for a report? Remember: no “you”, no direct questions, no contractions, passive voice.</p></div><span class="ascore"></span></div>
+  <div class="items"></div>
+</section>
+
+<!-- 6 -->
+<section class="page-sec" id="sec-ex6" data-page hidden>
+  <div class="shead"><span class="bignum">06</span><div><div class="kicker">Exercise</div><h2 class="h2">Expressing purpose</h2><p class="intro">Choose the correct option.</p></div><span class="ascore"></span></div>
+  <div class="items"></div>
+</section>
+
+<!-- 7 -->
+<section class="page-sec" id="sec-ex7" data-page hidden>
+  <div class="shead"><span class="bignum">07</span><div><div class="kicker">Exercise</div><h2 class="h2">Rephrase</h2><p class="intro">Join the two sentences using the words in brackets. Write the full sentence.</p></div><span class="ascore"></span></div>
+  <div class="items"></div>
+  <div class="controls"><button class="button do-check">Check answers</button><button class="secondary show">Show answers</button><button class="secondary reset">Try again</button></div>
+</section>
+
+<!-- 8 -->
+<section class="page-sec" id="sec-ex8" data-page hidden>
+  <div class="shead"><span class="bignum">08</span><div><div class="kicker">Exercise</div><h2 class="h2">Narrating the maneuvers</h2><p class="intro">Put the verb in brackets into the <b>past simple passive</b> (was / were + past participle).</p></div><span class="ascore"></span></div>
+  <div class="items"></div>
+  <div class="controls"><button class="button do-check">Check answers</button><button class="secondary show">Show answers</button><button class="secondary reset">Try again</button></div>
+</section>
+
+<!-- LAB -->
+<section class="page-sec" id="sec-lab" data-page hidden>
+  <div class="shead"><span class="bignum">09</span><div><div class="kicker">Writing lab</div><h2 class="h2">Write your report</h2><p class="intro">Choose a task and write your report. The checklist updates as you write.</p></div></div>
+  <div class="ltabs">
+    <button class="on" data-task="man">Task A · Maneuvers</button>
+    <button data-task="ob">Task B · Obesity</button>
+  </div>
+  <div class="task"><div lang="es"><small>Task</small><span id="taskText"></span></div></div>
+  <div class="card">
+    <label for="draft"><h3 style="margin:0">Your report</h3></label>
+    <textarea id="draft" spellcheck="true"></textarea>
+    <div class="rmeta"><span id="wc">0 words</span><span>Your text is not saved: copy or download it before you leave.</span></div>
+    <div class="checks" id="checks"></div>
+    <p class="rnote">The checklist only looks at the form of your report. Your teacher will check the content and the language.</p>
+    <div class="controls">
+      <button class="button" id="frame">Insert the frame</button>
+      <button class="secondary" id="copy">Copy text</button>
+      <button class="secondary" id="dl"><svg><use href="#i-down"/></svg>Download .txt</button>
+      <button class="secondary" id="showModel">Show model answer</button>
+    </div>
+  </div>
+  <div class="model" id="model"></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap" style="padding-top:14px;padding-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <button type="button" class="secondary" id="prev"></button>
+    <span id="page-count" style="font-size:15px;font-weight:700;color:var(--color-neutral-700)"></span>
+    <button type="button" class="button" id="next"></button>
+  </div>
+  <div class="wrap" style="padding-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:13px;color:var(--color-neutral-700)"><span>Your answers are not saved: copy or download your report before you leave.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong> · ACING</span></div>
+</footer>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const EX1 = [
+  ["Starts with To: / From: / Subject: / Date:", "Report"],
+  ["Starts with “Dear Captain López,”", "Email"],
+  ["Has a heading for each section", "Report"],
+  ["Ends with “Yours sincerely,” and your name", "Email"],
+  ["Formal language, no contractions", "Both"],
+  ["“The purpose of this report is to…”", "Report"],
+  ["“I look forward to hearing from you.”", "Email"],
+  ["Uses connectors like furthermore and however", "Both"]
+];
+const EX2_HEADS = ["Introduction","Location and access","Facilities","Availability and cost","Recommendation"];
+const EX2 = [
+  ["The Rotheroe Centre offers an excellent range of facilities. The swimming pool is of Olympic size and is fully heated. In addition, the Centre has a large, well-equipped gym. On the other hand, there is no cafeteria.", "Facilities"],
+  ["The purpose of this report is to assess the suitability of Rotheroe Sports Centre as a possible future training base for the Dersley Swimming Club.", "Introduction"],
+  ["To sum up, Rotheroe Sports Centre would be able to provide the facilities necessary for the club to train. The slight increase in the cost of hiring the pool is acceptable.", "Recommendation"],
+  ["Rotheroe Sports Centre is conveniently located just off the Ring Road. It is therefore easily accessible by private transport and has ample free parking. Buses run to the city centre every 15 minutes.", "Location and access"],
+  ["The pool could be available for sole use by the club on weekday mornings from 7 to 8 am. The cost of hiring the pool would be £40 per hour, compared to the £30 currently paid for the City Baths.", "Availability and cost"]
+];
+const EX3 = [
+  ["ACTION PLAN — Our proposal is to change the menus in the mess hall to include more vegetables and less fried food. Moreover, all departments should include one hour of compulsory sport in the mornings.", 4],
+  ["To: Lt Col Martínez · From: Sgt Pérez · Subject: Obesity in the ACING · Date: 9th January 2026", 1],
+  ["CONCLUSION — All in all, being fit and healthy is a key part of being a soldier. Therefore, action needs to be taken to improve nutrition in the unit.", 5],
+  ["CONTEXT — The objective of this report is to explain some of the possible causes of the recent increase in obesity cases in the ACING and to propose solutions.", 2],
+  ["POSSIBLE CAUSES OF OBESITY — It has been noticed that vegetables are served only one day a week and fried food is served every day. Furthermore, fewer people do sport in the mornings.", 3]
+];
+const EX4 = [
+  ["The ", ["purpose","objective"], " of this report is to evaluate the new training plan."],
+  ["This report ", ["aims"], " to describe how the maneuvers were carried out."],
+  ["It has to be ", ["stressed"], " that the vehicles arrived two hours late."],
+  ["", ["According"], " to the latest research, sleep improves physical performance."],
+  ["The first ", ["observation"], " to make concerns the state of the equipment."],
+  ["To ", ["sum"], " up, the facilities are suitable for the unit."],
+  ["The obvious conclusion to be ", ["drawn"], " from these facts is that more staff are needed."],
+  ["It would be ", ["advisable"], " to start the exercise earlier in the day."],
+  ["I strongly ", ["recommend"], " that the menus be changed."],
+  ["Unfortunately, a number of difficulties have been ", ["encountered"], " during the exercise."]
+];
+const EX4_BANK = ["advisable","aims","According","drawn","encountered","observation","purpose","recommend","stressed","sum"];
+const EX5 = [
+  [["You should change the menus.","The menus should be changed."],1],
+  [["Why don’t we offer more fruit in the canteen?","It is recommended that more fruit be offered in the canteen."],1],
+  [["It has been noticed that fewer people do sport in the mornings.","We’ve noticed that people don’t do sport in the mornings."],0],
+  [["The equipment was checked twice before the exercise.","We checked the stuff twice before the exercise."],0],
+  [["I think the plan is gonna work.","It is believed that the plan will be effective."],1],
+  [["As you can see, the results are really bad.","The results are clearly unsatisfactory."],1]
+];
+const EX6 = [
+  ["The pilot turned back ___ avoid the storm.", ["so as to","so as","for to"], 0],
+  ["He put his keys in his briefcase ___ lose them.", ["to not","in order not to","for not"], 1],
+  ["The sergeant spoke slowly ___ everyone could understand him.", ["so that","in order to","so as to"], 0],
+  ["They bought the old house with the purpose ___ it into a hotel.", ["to convert","of converting","for converting"], 1],
+  ["We checked the vehicles twice ___ have problems on the march.", ["so as not to","so that not","not to so as"], 0],
+  ["I’ve taken out a loan ___ a car.", ["for buy","to buy","for buying to"], 1]
+];
+const EX7 = [
+  ["The doctor examined the patient. He wanted to find out what was wrong with him.", "so as to",
+   ["the doctor examined the patient so as to find out what was wrong with him","the doctor examined the patient so as to know what was wrong with him"]],
+  ["I’ve taken out a loan. I want to buy a car.", "to",
+   ["i have taken out a loan to buy a car"]],
+  ["He put his keys in his briefcase. He didn’t want to lose them.", "in order not to",
+   ["he put his keys in his briefcase in order not to lose them"]],
+  ["The soldiers trained every morning. They wanted to pass the physical test.", "in order to",
+   ["the soldiers trained every morning in order to pass the physical test"]],
+  ["The sergeant spoke slowly. He wanted everyone to understand him.", "so that",
+   ["the sergeant spoke slowly so that everyone could understand him","the sergeant spoke slowly so that everyone would understand him","the sergeant spoke slowly so that everybody could understand him","the sergeant spoke slowly so that everyone understood him"]],
+  ["We checked the vehicles twice. We didn’t want to have problems on the march.", "so as not to",
+   ["we checked the vehicles twice so as not to have problems on the march","we checked the vehicles twice so as not to have any problems on the march"]]
+];
+const EX8 = [
+  ["The equipment ", ["was unloaded"], " (unload) on the first day."],
+  ["The camp ", ["was set up"], " (set up) next to the allied units."],
+  ["Two reconnaissance patrols ", ["were sent"], " (send) on the third day."],
+  ["A temporary bridge ", ["was built"], " (build) over the river."],
+  ["Joint exercises ", ["were carried out"], " (carry out) from day four to day eight."],
+  ["The vehicles ", ["were checked"], " (check) before the return journey."]
+];
+
+
+
+/* ---------- NAVIGATION ---------- */
+const TABS = [
+  {id:'ref', label:'A Useful language', name:'Useful language'},
+  {id:'ex1', label:'01 Report or email?', name:'Exercise 1'},
+  {id:'ex2', label:'02 Headings', name:'Exercise 2'},
+  {id:'ex3', label:'03 Order', name:'Exercise 3'},
+  {id:'ex4', label:'04 Expressions', name:'Exercise 4'},
+  {id:'ex5', label:'05 Impersonal', name:'Exercise 5'},
+  {id:'ex6', label:'06 Purpose', name:'Exercise 6'},
+  {id:'ex7', label:'07 Rephrase', name:'Exercise 7'},
+  {id:'ex8', label:'08 Passive', name:'Exercise 8'},
+  {id:'lab', label:'09 Write', name:'Writing lab'}
+];
+function stopAll() {}
+const pages = [...document.querySelectorAll('[data-page]')];
+const tabsEl = document.querySelector('#tabs');
+const prevBtn = document.querySelector('#prev');
+const nextBtn = document.querySelector('#next');
+let activeId = TABS[0].id;
+function showPage() {
+  const id = location.hash.slice(1);
+  const active = pages.find(p => p.id === 'sec-' + id) || pages[0];
+  activeId = active.id.slice(4);
+  pages.forEach(p => p.hidden = p !== active);
+  tabsEl.innerHTML = TABS.map(t => '<a class="tab' + (t.id === activeId ? ' on' : '') + '" href="#' + t.id + '"' + (t.id === activeId ? ' aria-current="page"' : '') + '>' + t.label + '</a>').join('');
+  const ti = TABS.findIndex(t => t.id === activeId), p = TABS[ti - 1], n = TABS[ti + 1];
+  prevBtn.disabled = !p; prevBtn.textContent = '← ' + (p ? p.name : 'Back');
+  nextBtn.disabled = !n; nextBtn.textContent = (n ? n.name : 'Done') + ' →';
+  document.querySelector('#page-count').textContent = (ti + 1) + ' / ' + TABS.length;
+  stopAll();
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+  const on = tabsEl.querySelector('.tab.on');
+  if (on && tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollLeft = on.offsetLeft - tabsEl.clientWidth / 2 + on.offsetWidth / 2;
+}
+window.addEventListener('hashchange', showPage);
+prevBtn.addEventListener('click', () => { const ti = TABS.findIndex(t => t.id === activeId); if (ti > 0) location.hash = TABS[ti - 1].id; });
+nextBtn.addEventListener('click', () => { const ti = TABS.findIndex(t => t.id === activeId); if (ti < TABS.length - 1) location.hash = TABS[ti + 1].id; });
+
+
+
+/* ---------- HELPERS ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const sec$ = id => document.getElementById('sec-' + id);
+const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
+const norm = s => s.toLowerCase().replace(/[’‘`]/g,"'")
+  .replace(/\bi've\b/g,"i have").replace(/\bdidn't\b/g,"did not").replace(/\bdon't\b/g,"do not")
+  .replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim();
+const SCORES = {};
+const EX_IDS = ['ex1','ex2','ex3','ex4','ex5','ex6','ex7','ex8'];
+function paintHeader(){
+  $('#bars').innerHTML = EX_IDS.map(id => { const s = SCORES[id]; return '<div class="bar" title="' + id.slice(2) + ': ' + (s && s.checked ? s.got + '/' + s.total : 'not checked') + '"><div style="width:100%;height:' + (s && s.checked ? Math.max(4, s.got / s.total * 100) : 0) + '%"></div></div>'; }).join('');
+  const done = EX_IDS.filter(id => SCORES[id] && SCORES[id].checked);
+  const got = done.reduce((a, id) => a + SCORES[id].got, 0), tot = done.reduce((a, id) => a + SCORES[id].total, 0);
+  $('#progress-text').textContent = done.length ? got + ' / ' + tot + ' · ' + done.length + ' of 8 checked' : 'Not checked yet';
+}
+function setScore(sec, got, total, checked = true){
+  const s = $(".ascore", sec); s.textContent = got + ' / ' + total; s.classList.toggle("full", checked && got === total);
+  SCORES[sec.id.slice(4)] = {got, total, checked};
+  paintHeader();
+}
+
+/* ---------- MULTIPLE CHOICE ---------- */
+function buildMC(id, items){
+  const sec=sec$(id), box=$(".items",sec); let got=0, done=0;
+  items.forEach((it,i)=>{
+    const [q,opts,correct]=it;
+    const d=el("div","item"); d.appendChild(el("p","q",`<span class="qnum">${String(i+1).padStart(2,'0')}</span>${q}`));
+    const o=el("div","opts"), fb=el("p","fb");
+    opts.forEach((t,j)=>{
+      const b=el("button","opt",t); b.type="button";
+      b.onclick=()=>{
+        o.querySelectorAll("button").forEach(x=>x.disabled=true);
+        if(j===correct){ b.classList.add("right"); fb.className="fb ok"; fb.textContent="✓ Correct!"; got++; }
+        else { b.classList.add("wrong"); o.children[correct].classList.add("right"); fb.className="fb no"; fb.textContent="Not quite: the correct answer is highlighted."; }
+        done++; setScore(sec,got,items.length);
+      };
+      o.appendChild(b);
+    });
+    d.append(o,fb); box.appendChild(d);
+  });
+  setScore(sec,0,items.length,false);
+}
+buildMC("ex1", EX1.map(([q,a])=>[q,["Report","Email","Both"],["Report","Email","Both"].indexOf(a)]));
+buildMC("ex5", EX5.map(([o,c])=>["Choose the sentence for a report.",o,c]));
+buildMC("ex6", EX6);
+
+/* ---------- SELECTS ---------- */
+function buildSelect(id, items, choices, labelFn){
+  const sec=sec$(id), box=$(".items",sec);
+  items.forEach((it,i)=>{
+    const d=el("div","item");
+    const s=el("select","gap"); s.appendChild(el("option","","— choose —")); s.firstChild.value="";
+    s.setAttribute("aria-label","Paragraph "+labelFn(i));
+    choices.forEach(c=>{ const op=el("option","",String(c)); op.value=String(c); s.appendChild(op); });
+    s.dataset.answer=String(it[1]);
+    const head=el("p","q"); head.appendChild(el("span","qnum",labelFn(i))); head.appendChild(s);
+    d.append(head, el("p","rpara",it[0])); box.appendChild(d);
+  });
+  $(".do-check",sec).onclick=()=>{ let g=0; sec.querySelectorAll("select").forEach(s=>{ const ok=s.value===s.dataset.answer; s.classList.toggle("right",ok); s.classList.toggle("wrong",!ok); if(ok)g++; }); setScore(sec,g,items.length); };
+  $(".reset",sec).onclick=()=>{ sec.querySelectorAll("select").forEach(s=>{s.value="";s.className="gap";}); setScore(sec,0,items.length,false); };
+  setScore(sec,0,items.length,false);
+}
+buildSelect("ex2", EX2, EX2_HEADS, i=>String.fromCharCode(65+i));
+buildSelect("ex3", EX3, [1,2,3,4,5], i=>String.fromCharCode(65+i));
+
+/* ---------- GAPS ---------- */
+function buildGap(id, items, bank){
+  const sec=sec$(id), box=$(".items",sec);
+  if(bank){ const b=$(".bank",sec); bank.forEach(w=>b.appendChild(el("span","",w))); }
+  items.forEach((it,i)=>{
+    const [a,ans,c]=it, d=el("div","item"), p=el("p","q");
+    p.appendChild(el("span","qnum",String(i+1).padStart(2,'0')));
+    p.appendChild(document.createTextNode(a));
+    const inp=el("input","gap"); inp.type="text"; inp.autocomplete="off"; inp.spellcheck=false; inp.dataset.answers=JSON.stringify(ans);
+    inp.setAttribute("aria-label",`Gap ${i+1}`);
+    p.appendChild(inp); p.appendChild(document.createTextNode(c));
+    const an=el("p","ans","Answer: "+ans.join(" / "));
+    d.append(p,an); box.appendChild(d);
+  });
+  const check=()=>{ let g=0; sec.querySelectorAll("input.gap").forEach(inp=>{ const ok=JSON.parse(inp.dataset.answers).some(x=>norm(x)===norm(inp.value)); inp.classList.toggle("right",ok); inp.classList.toggle("wrong",!ok); if(ok)g++; }); setScore(sec,g,items.length); };
+  $(".do-check",sec).onclick=check;
+  $(".show",sec).onclick=()=>sec.querySelectorAll(".ans").forEach(a=>a.classList.add("show"));
+  $(".reset",sec).onclick=()=>{ sec.querySelectorAll("input.gap").forEach(i=>{i.value="";i.className="gap";}); sec.querySelectorAll(".ans").forEach(a=>a.classList.remove("show")); setScore(sec,0,items.length,false); };
+  setScore(sec,0,items.length,false);
+}
+buildGap("ex4", EX4, EX4_BANK);
+buildGap("ex8", EX8);
+
+/* ---------- REPHRASE ---------- */
+(function(){
+  const sec=sec$("ex7"), box=$(".items",sec);
+  EX7.forEach(([q,w,ans],i)=>{
+    const d=el("div","item");
+    d.appendChild(el("p","q",`<span class="qnum">${String(i+1).padStart(2,'0')}</span>${q} <b style="color:var(--color-accent-700)">(${w})</b>`));
+    const inp=el("input","gap long"); inp.type="text"; inp.autocomplete="off"; inp.dataset.answers=JSON.stringify(ans); inp.setAttribute("aria-label",`Sentence ${i+1}`);
+    const model=ans[0].charAt(0).toUpperCase()+ans[0].slice(1)+".";
+    d.append(inp, el("p","ans","Model answer: "+model.replace(/\bi have\b/,"I’ve"))); box.appendChild(d);
+  });
+  $(".do-check",sec).onclick=()=>{ let g=0; sec.querySelectorAll("input").forEach(inp=>{ const ok=JSON.parse(inp.dataset.answers).some(x=>norm(x)===norm(inp.value)); inp.classList.toggle("right",ok); inp.classList.toggle("wrong",!ok); if(ok)g++; }); setScore(sec,g,EX7.length); };
+  $(".show",sec).onclick=()=>sec.querySelectorAll(".ans").forEach(a=>a.classList.add("show"));
+  $(".reset",sec).onclick=()=>{ sec.querySelectorAll("input").forEach(i=>{i.value="";i.className="gap long";}); sec.querySelectorAll(".ans").forEach(a=>a.classList.remove("show")); setScore(sec,0,EX7.length,false); };
+  setScore(sec,0,EX7.length,false);
+})();
+
+/* ---------- WRITING LAB ---------- */
+const TASKS = {
+  man:{
+    text:`Vd acaba de llegar a su alojamiento en un país indeterminado en el extranjero donde está de misión tras realizar unas maniobras dentro de la unidad multinacional a la que pertenece. Escriba un informe a su superior en la unidad en el que le detalle lo siguiente:<br>• Presentación de vd mismo (nombre y apellidos, nacionalidad, empleo, arma a la que pertenece, puesto que ocupa en esa misión) <b>(L1)</b><br>• Narración detallada de cómo se desarrollaron las maniobras <b>(L2)</b>`,
+    frame:`To: \nFrom: \nSubject: Maneuvers Report\nDate: \n\nINTRODUCTION\nThe objective of this report is to \n\nEXECUTION OF MANEUVERS\nThe maneuvers lasted a total of ... days.\nThe first two days ...\nOn the third day ...\nFrom days four to eight ...\nFinally, the last two days ...\n\nCONCLUSION\n`,
+    model:`<p><b>To:</b> [Superior’s rank and surname]<br><b>From:</b> [Writer’s rank and surname]<br><b>Subject:</b> Maneuvers Report<br><b>Date:</b> [Date]</p>
+<p class="h">Introduction</p><p>The objective of this report is to provide an overview of the recent arrival at the accommodation in Lebanon and the execution of maneuvers within the multinational unit. My name is [Name and Surname]. I am a Spanish [rank] from the Engineers, holding the position of Chief of Logistics in the mission.</p>
+<p class="h">Execution of maneuvers: a detailed account</p><p>The maneuvers lasted a total of ten days. The first two days were spent unloading and checking the equipment and setting up the camp together with the allied units. On the third day, a reconnaissance of the area was carried out so as to plan the main exercise.</p><p>From days four to eight, joint exercises were conducted, including a river crossing and the construction of a temporary bridge. As Chief of Logistics, I was responsible for making sure that fuel, food and spare parts arrived on time. Finally, the last two days were dedicated to clearing the area and preparing the vehicles for the return journey.</p>
+<p class="h">Conclusion</p><p>Although the unit faced many tactical challenges, it was able to show resilience and exceptional collaborative skills, which contributed to the success of the mission. Moreover, it managed to work cohesively under varying circumstances. Any necessary additional information or clarifications can be provided upon request.</p>`
+  },
+  ob:{
+    text:`Recientemente se ha producido un aumento de casos de obesidad en su unidad. Como responsable del departamento de educación física, su superior le ha pedido que escriba un informe mencionando algunas de las posibles causas de esa situación <b>(L1)</b> y proponiendo un plan para mejorar la salud del personal de la unidad <b>(L2)</b>.`,
+    frame:`To: \nFrom: \nSubject: Obesity in the ACING\nDate: \n\nCONTEXT\nThe objective of this report is to \n\nPOSSIBLE CAUSES OF OBESITY\n\nACTION PLAN\nOur proposal is to \n\nCONCLUSION\n`,
+    model:`<p><b>To:</b> Lt Col Martínez<br><b>From:</b> Sgt Pérez<br><b>Subject:</b> Obesity in the ACING<br><b>Date:</b> 9th January 2026</p>
+<p class="h">Context</p><p>The objective of this report is to explain some of the possible causes of the recent increase in obesity cases in the ACING and to propose solutions to improve the physical health of all the staff.</p>
+<p class="h">Possible causes of obesity</p><p>One of the possible causes of this situation is the food in the mess hall and the canteen. It has been noticed that vegetables are served only one day a week and fried food (like potatoes, meat or eggs) is served every day. Moreover, in the canteen, the options are just cakes, pizzas or sandwiches.</p><p>Furthermore, our department has seen a sharp decrease in the number of people who do sport in the mornings, probably due to maneuvers or classes.</p>
+<p class="h">Action plan</p><p>Our proposal is to change the menus in the mess hall to include more vegetables, less fried food and food that helps with recovery from exercise, such as fresh food with protein, carbohydrates and vitamins. In the canteen, healthy options should also be on offer, such as fruit and vegetable sandwiches.</p><p>Moreover, the different departments should include one hour of compulsory sport for all staff in the mornings, alternating between cardio and strength sessions.</p>
+<p class="h">Conclusion</p><p>All in all, being fit and healthy is a key part of being a soldier. Therefore, action needs to be taken by the management to improve nutrition in the unit and ensure all the staff do enough sport.</p>`
+  }
+};
+let cur="man";
+const draft=$("#draft"), checks=$("#checks"), model=$("#model");
+const CHECKS=[
+  ["head","Heading: To / From / Subject / Date", t=>["to","from","subject","date"].every(k=>new RegExp("^\\s*"+k+"\\s*:","im").test(t))],
+  ["purpose","Purpose stated in the introduction", t=>/\b(purpose|objective|aim)s?\b[^.]*\bof this report\b|\bthis report aims\b|\b(purpose|objective|aim) of this report\b/i.test(t)],
+  ["sections","At least three section headings", t=>t.split("\n").filter(l=>{const s=l.trim(); return s.length>2 && s.length<60 && !/[.:,]$/.test(s) && !/^(to|from|subject|date)\s*:/i.test(s) && s.split(/\s+/).length<=7 && (s===s.toUpperCase() || /^[A-Z][^.]*$/.test(s));}).length>=3],
+  ["conn","Connectors (e.g. moreover, however, finally)", t=>(t.match(/\b(moreover|furthermore|however|therefore|in addition|firstly|finally|although|as a result|on the other hand|all in all|to sum up|in conclusion)\b/gi)||[]).length>=3],
+  ["passive","Passive voice", t=>/\b(is|are|was|were|be|been|being)\s+(\w+ly\s+)?(\w+ed|built|sent|set|done|made|given|taken|seen|carried|held|found|known|spent|kept|brought|put|shown|written)\b/i.test(t)],
+  ["concl","A conclusion section", t=>/\b(conclusion|recommendation|to sum up|all in all|to conclude|in conclusion)\b/i.test(t)],
+  ["nocontr","No contractions", t=>!/(n['’]t\b|['’](re|ve|ll|m|d)\b|\b(it|that|there|he|she|what|let|here|who)['’]s\b)/i.test(t)],
+  ["noyou","No “you” or direct questions", t=>!/\byou(r|rs)?\b/i.test(t) && !/\?/.test(t)]
+];
+function runChecks(){
+  const t=draft.value, words=(t.trim().match(/\S+/g)||[]).length;
+  $("#wc").textContent=words+(words===1?" word":" words");
+  checks.innerHTML="";
+  CHECKS.forEach(([k,label,fn])=>{
+    const pass = t.trim().length>0 && fn(t);
+    const negative = (k==="nocontr"||k==="noyou");
+    const d=el("div","ck "+(pass?"pass":(negative && t.trim().length>0?"warn":"")));
+    d.append(el("span","dot"), el("span","",label));
+    checks.appendChild(d);
+  });
+}
+function setTask(k){
+  cur=k;
+  document.querySelectorAll(".ltabs button").forEach(b=>b.classList.toggle("on",b.dataset.task===k));
+  $("#taskText").innerHTML=TASKS[k].text; model.innerHTML=TASKS[k].model; model.classList.remove("show");
+  $("#showModel").textContent="Show model answer";
+}
+document.querySelectorAll(".ltabs button").forEach(b=>b.onclick=()=>setTask(b.dataset.task));
+draft.addEventListener("input",runChecks);
+$("#frame").onclick=()=>{ if(draft.value.trim() && !confirm("Replace your text with the frame?")) return; draft.value=TASKS[cur].frame; runChecks(); draft.focus(); };
+$("#copy").onclick=async()=>{ try{ await navigator.clipboard.writeText(draft.value); $("#copy").textContent="Copied!"; }catch(e){ draft.select(); document.execCommand("copy"); $("#copy").textContent="Copied!"; } setTimeout(()=>$("#copy").textContent="Copy text",1500); };
+$("#dl").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([draft.value],{type:"text/plain"})); a.download=(cur==="man"?"Maneuvers_Report":"Obesity_Report")+".txt"; a.click(); };
+$("#showModel").onclick=()=>{ const on=model.classList.toggle("show"); $("#showModel").textContent=on?"Hide model answer":"Show model answer"; };
+setTask("man"); runChecks();
+
+showPage();
+</script>
+</body>
+</html>
