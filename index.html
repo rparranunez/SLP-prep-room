@@ -50,6 +50,10 @@ header p{margin:6px 0 0;color:var(--soft);max-width:60ch}
 .kind{font-weight:600;color:var(--c)}
 .card p{margin:0;color:var(--soft);font-size:16px}
 .pin{position:absolute;top:10px;right:12px;font-size:13px;color:var(--soft)}
+.card.feat{background:color-mix(in srgb,var(--c) 13%,var(--bg));border-color:color-mix(in srgb,var(--c) 35%,var(--line));border-top-color:var(--c)}
+.card.feat .badge{position:absolute;top:10px;right:12px;font-size:12px;font-weight:600;color:#fff;background:var(--c);border-radius:999px;padding:2px 9px}
+.gridhead{grid-column:1/-1;margin:4px 0 -4px;font-size:20px}
+.gridhead span{font-family:'Source Sans 3',system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--soft);margin-left:8px}
 .empty{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:12px}
 .note{font-size:14px;color:var(--soft);margin:0 0 12px}
 /* reader */
@@ -140,6 +144,9 @@ const SKILLS=[
  {id:"exam",name:"Exam info",c:"var(--E)",d:"Format, levels, tips",ic:'<rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><path d="M8 9h8M8 13h8M8 17h5" stroke="#555" stroke-width="1.6"/>'}
 ];
 const KINDS={material:"My material",activity:"Activity",link:"Link",blog:"Blog post"};
+/* Posts with this tag are highlighted and shown first in their skill */
+const FEATURED_TAG="types-of-writing";
+const isFeat=p=>p.tags.includes(FEATURED_TAG);
 const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -186,7 +193,8 @@ function renderTags(){
 }
 function card(p){
   const s=SK[p.skill];
-  return `<article class="card" tabindex="0" data-open="${esc(p.id)}" style="--c:${s.c}">${p.pinned?'<span class="pin">Pinned</span>':""}
+  const f=isFeat(p);
+  return `<article class="card${f?" feat":""}" tabindex="0" data-open="${esc(p.id)}" style="--c:${s.c}">${p.pinned?'<span class="pin">Pinned</span>':f?'<span class="badge">Text type</span>':""}
   <div class="meta"><span class="kind">${KINDS[p.kind]}</span><span>${s.name}</span>${p.level?`<span>${esc(p.level)}</span>`:""}</div>
   <h3>${esc(p.title)}</h3>${p.summary?`<p>${esc(p.summary)}</p>`:""}
   <div class="meta">${p.tags.slice(0,4).map(t=>"#"+esc(t)).join(" ")}</div></article>`;
@@ -195,7 +203,9 @@ function render(){
   renderTabs();renderTags();
   const list=filtered(false);
   $("#countNote").textContent=`${posts.length} resources`;
-  $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${posts.length?"Nothing matches these filters yet.":"No resources yet — check back soon."}</div>`;
+  const split=(st.skill!=="all"||st.tag===FEATURED_TAG)&&list.some(isFeat);
+  const feat=list.filter(isFeat).sort((a,b)=>a.title.localeCompare(b.title)),rest=list.filter(p=>!isFeat(p));
+  $("#grid").innerHTML=split?`<h2 class="gridhead">Types of writing<span>Model texts and practice for each type</span></h2>`+feat.map(card).join("")+(rest.length?`<h2 class="gridhead" style="margin-top:18px">More resources</h2>`+rest.map(card).join(""):""):list.length?list.map(card).join(""):`<div class="empty">${posts.length?"Nothing matches these filters yet.":"No resources yet — check back soon."}</div>`;
 }
 function related(p){
   return posts.filter(o=>o.id!==p.id).map(o=>({o,s:o.tags.filter(t=>p.tags.includes(t)).length*2+(o.skill===p.skill?1:0)})).filter(x=>x.s>1).sort((a,b)=>b.s-a.s).slice(0,4).map(x=>x.o);
