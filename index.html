@@ -44,6 +44,7 @@ header p{margin:6px 0 0;color:var(--soft);max-width:60ch}
 .tag[aria-pressed=true]{background:var(--acc);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:40px}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;background:var(--bg);display:flex;flex-direction:column;gap:8px;cursor:pointer;position:relative;border-top:6px solid var(--c)}
+a.card,a.relbtn{color:inherit;text-decoration:none}
 .card:hover{box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .card h3{font-size:19px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:14px;color:var(--soft);align-items:center}
@@ -68,7 +69,7 @@ header p{margin:6px 0 0;color:var(--soft);max-width:60ch}
 .close{float:right}
 .rel{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
 .rel h3{font-size:17px;margin-bottom:10px}
-.rel button{display:block;width:100%;text-align:left;margin-bottom:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;border-left:5px solid var(--c)}
+.rel button,.rel .relbtn{display:block;width:100%;text-align:left;margin-bottom:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;border-left:5px solid var(--c)}
 .btn{font:inherit;font-size:16px;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.danger{color:#c23a28;border-color:#e9b3aa}
@@ -196,13 +197,15 @@ function renderTags(){
   if(st.tag&&!tags.includes(st.tag))tags.unshift(st.tag);
   $("#tagrow").innerHTML=tags.map(t=>`<button class="tag" type="button" data-tag="${esc(t)}" aria-pressed="${st.tag===t}">#${esc(t)}</button>`).join("");
 }
+const linkAttrs=u=>`href="${esc(u)}"`+(/^https:\/\//i.test(u)?' target="_blank" rel="noopener"':"");
 function card(p){
   const s=SK[p.skill];
   const f=isFeat(p);
-  return `<article class="card${f?" feat":""}" tabindex="0" data-open="${esc(p.id)}" style="--c:${s.c}">${p.pinned?'<span class="pin">Pinned</span>':f?`<span class="badge">${esc(featOf(p).badge)}</span>`:""}
+  const tag=p.url?"a":"article";
+  return `<${tag} class="card${f?" feat":""}" ${p.url?linkAttrs(p.url):`tabindex="0" data-open="${esc(p.id)}"`} style="--c:${s.c}">${p.pinned?'<span class="pin">Pinned</span>':f?`<span class="badge">${esc(featOf(p).badge)}</span>`:""}
   <div class="meta"><span class="kind">${KINDS[p.kind]}</span><span>${s.name}</span>${p.level?`<span>${esc(p.level)}</span>`:""}</div>
   <h3>${esc(p.title)}</h3>${p.summary?`<p>${esc(p.summary)}</p>`:""}
-  <div class="meta">${p.tags.slice(0,4).map(t=>"#"+esc(t)).join(" ")}</div></article>`;
+  <div class="meta">${p.tags.slice(0,4).map(t=>"#"+esc(t)).join(" ")}</div></${tag}>`;
 }
 function render(){
   renderTabs();renderTags();
@@ -227,7 +230,7 @@ function openPost(id){
   ${p.url?`<a class="go" href="${esc(p.url)}" target="_blank" rel="noopener">Open resource ↗</a>`:""}
   <div class="body">${md(p.body)}</div>
   <div class="tagrow" style="margin:16px 0 0">${p.tags.map(t=>`<button class="tag" type="button" data-tagjump="${esc(t)}">#${esc(t)}</button>`).join("")}</div>
-  ${rel.length?`<div class="rel"><h3>Related</h3>${rel.map(o=>`<button type="button" data-open="${esc(o.id)}" style="--c:${SK[o.skill].c}"><strong>${esc(o.title)}</strong><br><span class="meta">${KINDS[o.kind]} · ${SK[o.skill].name}</span></button>`).join("")}</div>`:""}`;
+  ${rel.length?`<div class="rel"><h3>Related</h3>${rel.map(o=>{const tg=o.url?"a":"button";return `<${tg} ${o.url?`class="relbtn" ${linkAttrs(o.url)}`:`type="button" data-open="${esc(o.id)}"`} style="--c:${SK[o.skill].c}"><strong>${esc(o.title)}</strong><br><span class="meta">${KINDS[o.kind]} · ${SK[o.skill].name}</span></${tg}>`}).join("")}</div>`:""}`;
   $("#veil").classList.add("on");pan.classList.add("on");pan.scrollTop=0;
   history.replaceState(null,"","#post-"+p.id);
 }
@@ -256,7 +259,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")hide();
-  if(e.key==="Enter"&&e.target.matches(".card"))openPost(e.target.dataset.open);
+  if(e.key==="Enter"&&e.target.matches("article.card"))openPost(e.target.dataset.open);
 });
 $("#veil").addEventListener("click",hide);
 $("#q").addEventListener("input",e=>{st.q=e.target.value;render()});
