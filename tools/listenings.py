@@ -5,7 +5,7 @@ css = (B/'common.css').read_text(); js = (B/'common.js').read_text()
 # script: list of (speaker 'p'|'r', [sentences]). Vocabulary: [[word|id]]
 LS = [
 dict(n=1, slug='world-cheese-awards', em='🧀', topic='Food & culture', title="The world's best cheese",
- fmt='Radio news · presenter and reporter', date='19 November 2026', audio='',
+ fmt='Radio news · presenter and reporter', date='19 November 2026', audio='/audio/listening-1-world-cheese-awards.mp3',
  names={'p':'Presenter','r':'Reporter'},
  sources=[('Euronews','https://www.euronews.com/2026/11/19/french-comte-crowned-worlds-best-at-the-2026-world-cheese-awards')],
  script=[
@@ -41,6 +41,10 @@ def esc(s): return s
 TPL=(B/'listening_tpl.html').read_text()
 for l in LS:
     html_script, plain = build(l); wc=len(plain.split()); secs=round(wc/150*60/5)*5
+    if l['audio']:
+        import subprocess
+        d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(REPO)+l['audio']]).decode())
+        secs=round(d/5)*5
     n=l['n']; prev=LS[n-2] if n>1 else None; nxt=LS[n] if n<len(LS) else None
     nav=(f'<a class="btn btn-secondary" href="listening-{prev["n"]}-{prev["slug"]}.html">← Listening {prev["n"]}</a>' if prev else '<span></span>')+(f'<a class="btn btn-primary" href="listening-{nxt["n"]}-{nxt["slug"]}.html">Listening {nxt["n"]} →</a>' if nxt else '<a class="btn btn-primary" href="/#listening">More listening →</a>')
     data=dict(q=l['q'],vocab=l['vocab'],tip=TIPS[l['q']['type']],audio=l['audio'])
