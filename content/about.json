@@ -1,6 +1,6 @@
 {
   "title": "About me",
-  "photo": "",
-  "intro": "English teacher at the Academia de Ingenieros and doctoral researcher in Linguistics.",
+  "photo": "/images/uploads/raquel-parra.jpg",
+  "intro": "",
   "body": "Hi, I'm Raquel! I teach English at the **Academia de Ingenieros**, where I help trainees from the Sappers and Signals groups get ready for the **STANAG 6001** exam, especially SLP 2.\n\nIn my classes we argue, negotiate, debate, tell stories and write a lot. I believe the best way to prepare for an exam is to use the language for real, so most of my activities ask you to explain, justify and give your opinion.\n\n## My research\nI'm also a doctoral researcher in Linguistics. My research looks at how artificial intelligence can give feedback on writing. I designed **WriteRight**, a custom ChatGPT tool that comments on students' texts, and compared it with traditional teacher feedback.\n\nThat's why many writing activities on this site include a prompt to ask an AI for feedback. Used well, AI can be a great study partner, but it never replaces your own thinking: read the feedback, understand it and rewrite your text yourself.\n\n## About this site\nSLP Prep Room is where I collect materials, activities, links and tips for the four skills. Choose a skill, filter by tag, and open anything that looks useful. The activities correct themselves, so you can practise at your own pace. I add new resources regularly, so check back before each class.\n\n## Get in touch\nQuestions or ideas for new materials? Ask me in class or send me a message on Moodle. If something on the site doesn't work, tell me and I'll fix it."
 }
