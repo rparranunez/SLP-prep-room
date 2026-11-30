@@ -211,7 +211,7 @@ function render(){
   renderTabs();renderTags();
   const list=filtered(false);
   $("#countNote").textContent=`${posts.length} resources`;
-  const groups=FEATURED.map(f=>({f,items:list.filter(p=>featOf(p)===f).sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}))})).filter(g=>g.items.length&&(st.skill!=="all"||st.tag===g.f.tag));
+  const groups=FEATURED.map(f=>({f,items:list.filter(p=>featOf(p)===f).sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}))})).filter(g=>g.items.length&&(st.skill!=="all"||st.tag||st.q));
   const shown=new Set(groups.flatMap(g=>g.items));
   const rest=list.filter(p=>!shown.has(p)).sort((a,b)=>(b.pinned-a.pinned)||b.date.localeCompare(a.date)||a.title.localeCompare(b.title,undefined,{numeric:true}));
   const restHead=groups.length===1?groups[0].f.rest:"More resources";
