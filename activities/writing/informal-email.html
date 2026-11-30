@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informal email</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-100:light-dark(#fcf8f6,#241f30);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-500:light-dark(#a3979e,#7d7387);
+--color-neutral-600:light-dark(#7a6e77,#a99fb1);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--color-divider:light-dark(#efe2da,#3b3348);
+--line:light-dark(#ecdcd3,#3d3449);
+--hl-request:light-dark(#f6d3de,#5a2a3a);
+--font-body:"Lexend",system-ui,sans-serif;--font-heading:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-heading)}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* Hero */
+.hero{position:relative;height:clamp(150px,19vw,220px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:6px 0 0;font-weight:500;font-size:15px}
+.hscore{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;background:rgb(255 255 255 / .82);padding:8px 14px;border-radius:999px;color:#22192f}
+.bars{display:flex;gap:3px;align-items:flex-end;height:20px}
+.bar{width:9px;height:20px;background:#ffd9cc;border-radius:3px;display:flex;align-items:flex-end;overflow:hidden}
+.bar>div{background:#22192f;transition:height .4s}
+.float{animation:float 6s ease-in-out infinite}
+.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.8s ease-in-out infinite}
+@keyframes flag{50%{transform:scaleX(.8)}}
+
+/* Tabs */
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}
+.tab{flex:none;display:inline-flex;align-items:center;text-decoration:none;font-size:14px;font-weight:700;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+
+/* Generic */
+.page-sec{padding:28px 0 32px}
+.shead{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 480px}
+.bignum{flex:0 0 72px;font-size:56px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(30px,3.4vw,44px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:19px}
+h3{margin:0 0 8px;font-size:22px;font-weight:800;line-height:1.15}
+.kicker{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;font-size:15px;font-weight:700;background:var(--color-text);color:var(--color-bg);text-decoration:none}
+.button:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.button:disabled{opacity:.45;cursor:not-allowed}
+.button svg{width:18px;height:18px}
+.secondary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);font-size:15px;font-weight:700;text-decoration:none}
+.secondary:hover:not(:disabled){border-color:var(--color-text)}
+.secondary:disabled{opacity:.45;cursor:not-allowed}
+.secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.secondary svg{width:17px;height:17px}
+.hint{color:var(--color-neutral-700)}
+.feedback{font-size:16px;margin:6px 0 0;display:block;color:var(--color-neutral-700)}
+.wrong{color:var(--color-accent-700)!important}
+.right{color:var(--color-text)!important;font-weight:600}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking,.secondary.speaking{background:var(--color-accent);color:#22192f;border-color:var(--color-accent)}
+.task{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:18px;padding:16px 18px;margin-bottom:18px;font-size:18px}
+.task svg{width:40px;height:40px;flex:none}
+.task small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:13px;margin-bottom:2px}
+.lvl{display:inline-block;border-radius:999px;background:var(--color-accent-200);color:var(--color-accent-800);padding:0 9px;font-size:13px;font-weight:800;vertical-align:middle;line-height:1.7}
+.lvl.l2{background:var(--color-text);color:var(--color-bg)}
+details.card summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:10px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::before{content:"+";width:28px;height:28px;border-radius:50%;background:var(--color-accent-100);color:var(--color-accent-700);display:grid;place-items:center;font-weight:800;flex:none}
+details.card[open] summary::before{content:"–"}
+details.card[open] summary{margin-bottom:14px}
+.sw{flex:none;width:22px;height:14px;display:inline-block;border-radius:4px}
+.sw-open{background:var(--color-accent)}.sw-time{background:var(--color-accent-200)}.sw-problem{background:var(--color-text)}
+.sw-link{height:0;border-bottom:3px solid var(--color-text);border-radius:0}.sw-request{background:var(--hl-request)}.sw-close{background:var(--color-neutral-300)}
+
+/* Structure */
+.anatomy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.mail{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:sticky;top:80px}
+.mail-top{background:var(--color-surface);padding:10px 14px;display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.mail-top i{width:11px;height:11px;border-radius:50%;display:block;background:var(--color-neutral-400)}
+.mail-top i:first-child{background:var(--color-accent)}.mail-top i:nth-child(2){background:var(--color-accent-300)}
+.mail-top span{margin-left:10px;font-size:14px;color:var(--color-neutral-700)}
+.mail-body{padding:16px 18px;display:grid;gap:9px}
+.sk{display:flex;gap:10px;align-items:center;border-radius:12px;padding:6px 8px;transition:background .2s}
+.sk b{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.sk .lines{flex:1;display:grid;gap:5px}
+.sk .lines i{display:block;height:8px;border-radius:5px;background:var(--color-neutral-300)}
+.sk .lines i.subj{height:10px;background:var(--color-accent-200)}
+.sk.on{background:var(--color-accent-100)}
+.steps{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.step{display:flex;gap:13px;align-items:flex-start;background:var(--color-bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.step b.n{width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.step strong{display:block;font-weight:800}
+.step span.d{color:var(--color-neutral-700);font-size:16px}
+.step.on{border-color:var(--color-accent);box-shadow:0 0 0 3px var(--color-accent-200)}
+.pair{display:flex;flex-direction:column;gap:8px}
+.pair .arrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600}
+.pair .arrow em{font-style:italic;background:var(--color-surface);border-radius:999px;padding:4px 12px}
+.pair .arrow svg{width:18px;height:18px;color:var(--color-accent)}
+
+/* Language */
+.lang-card h3{display:flex;align-items:center;gap:10px;font-size:20px}
+.phrase{display:flex;gap:6px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--color-divider)}
+.phrase:first-of-type{border-top:0}
+.phrase span{flex:1;font-style:italic;font-size:18px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--color-divider)}
+.ba:first-of-type{border-top:0}
+.ba .before{background:var(--color-accent-100);border-radius:12px;padding:9px 12px;text-decoration:line-through;text-decoration-color:var(--color-accent)}
+.ba .after{background:var(--color-surface);border-radius:12px;padding:9px 12px;font-weight:600}
+.ba svg{width:22px;height:22px;color:var(--color-accent)}
+.ba-label{grid-column:1/-1;color:var(--color-accent-700)}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vocab span{border:1px solid var(--line);border-radius:18px;padding:4px 12px;font-size:16px;font-weight:600}
+.vocab span b{color:var(--color-accent-700)}
+
+/* Models */
+.topic-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.topic{display:flex;align-items:center;gap:12px;text-align:left;background:var(--color-bg);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:800;font-size:18px}
+.topic svg{width:52px;height:52px;flex:none}
+.topic small{display:block;font-weight:400;color:var(--color-neutral-700);font-size:14px}
+.topic:hover{border-color:var(--color-accent)}
+.topic[aria-pressed="true"]{border-color:var(--color-text);box-shadow:0 0 0 3px var(--color-accent-200)}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#22192f;color:#f5eee9;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.play{width:50px;height:50px;border-radius:50%;border:0;background:var(--color-accent);color:#22192f;display:grid;place-items:center;flex:none}
+.play:hover{background:#ff8a6a}
+.play svg{width:22px;height:22px}
+.player .meta{flex:1;min-width:150px;line-height:1.3}
+.player .meta strong{display:block}
+.player .meta span{font-size:14px;color:#ffb8a3}
+.player select{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:7px 12px;max-width:220px}
+.player select option{color:#22192f}
+.player .ghost{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:7px 14px;display:inline-flex;align-items:center;gap:6px}
+.player .ghost svg{width:16px;height:16px}
+.wave{display:flex;gap:3px;align-items:flex-end;height:22px}
+.wave i{width:4px;height:6px;background:#ffb8a3;border-radius:3px}
+.player.is-playing .wave i{animation:eq .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s!important}.wave i:nth-child(3){animation-delay:.3s!important}.wave i:nth-child(4){animation-delay:.45s!important}.wave i:nth-child(5){animation-delay:.6s!important}
+@keyframes eq{50%{height:22px}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--color-bg)}
+.legend span{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.email{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.email-head{background:var(--color-surface);border-bottom:1px solid var(--line);padding:14px 20px;display:grid;gap:4px;font-size:16px}
+.email-head .row{display:flex;gap:10px}
+.email-head .row b{width:70px;color:var(--color-neutral-700);font-weight:600;flex:none}
+.email-content{padding:22px clamp(18px,3vw,30px);font-size:19px;line-height:1.8}
+.para{position:relative;margin:0 0 16px}
+.para:last-child{margin:0}
+.para .tagline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--color-accent-700);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.para .tagline b{width:22px;height:22px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:12px}
+.para .note{display:block;font-size:15.5px;line-height:1.5;color:var(--color-neutral-700);background:var(--color-neutral-100);border-left:3px solid var(--color-accent-300);border-radius:6px;padding:6px 11px;margin-top:6px}
+.annotations-off .note,.annotations-off .tagline{display:none}
+.email-content .s{border-radius:6px;padding:1px 2px;cursor:pointer;transition:background .2s}
+.email-content .s:hover{background:var(--color-surface)}
+.email-content .s.active{background:var(--color-accent-100);box-shadow:0 0 0 2px var(--color-accent-300)}
+.email-content mark{background:transparent;color:inherit;border-radius:5px}
+.hl mark{padding:1px 5px;font-weight:700}
+.hl mark[data-k="open"]{background:var(--color-accent);color:#22192f}
+.hl mark[data-k="time"]{background:var(--color-accent-200)}
+.hl mark[data-k="problem"]{background:var(--color-text);color:var(--color-bg)}
+.hl mark[data-k="link"]{padding:0;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.hl mark[data-k="request"]{background:var(--hl-request)}
+.hl mark[data-k="close"]{background:var(--color-neutral-300)}
+.no-audio{background:var(--color-accent-100);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:14px}
+
+/* Practice */
+.activity{margin-bottom:18px}
+.activity-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.num{font-size:40px;font-weight:800;line-height:1;color:var(--color-accent);flex:none}
+.activity-head h3{margin:0;flex:1;font-size:clamp(22px,2.4vw,28px)}
+.ascore{font-size:14px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:4px 12px}
+.question{padding:14px 0;border-top:1px solid var(--color-divider)}
+.q-text{font-weight:600;margin-bottom:8px;font-size:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font-size:16px;font-weight:700;padding:8px 16px;min-height:42px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);border-radius:999px;text-align:left}
+.opt.round{width:44px;height:44px;padding:0;text-align:center;border-radius:50%}
+.opt:hover{border-color:var(--color-accent)}
+.opt[aria-pressed="true"]{border-color:var(--color-text);background:var(--color-text);color:var(--color-bg)}
+.opt.is-right{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.opt.is-wrong{background:var(--color-accent-100);color:var(--color-text);border-color:var(--color-accent)}
+.gap-input{width:9.5em;max-width:100%;font-weight:700;padding:0 8px;border:0;border-bottom:3px solid var(--color-text);background:var(--color-neutral-100);border-radius:6px 6px 0 0;text-align:center;font-size:17px}
+.gap-input:focus{outline:none;background:var(--color-accent-100)}
+.gap-input.ok{background:var(--color-surface);border-color:var(--color-text)}
+.gap-input.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.controls>.feedback{margin:0 0 0 8px;font-weight:800;color:var(--color-accent-700)}
+
+/* Your turn */
+.task-picker{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.task-dots{display:flex;flex-wrap:wrap;gap:6px}
+.task-dot{display:flex;align-items:center;gap:8px;background:var(--color-bg);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;font-weight:700;font-size:14px;min-height:40px}
+.task-dot b{width:28px;height:28px;border-radius:50%;background:var(--color-surface);display:grid;place-items:center;font-size:13px}
+.task-dot:hover{border-color:var(--color-accent)}
+.task-dot[aria-pressed="true"]{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+.task-dot[aria-pressed="true"] b{background:var(--color-bg);color:var(--color-text)}
+.task-dot.done b{background:var(--color-accent);color:#22192f}
+#write-icon{flex:none}#write-icon svg{width:40px;height:40px}
+.task.flash{animation:flash .6s ease}
+@keyframes flash{30%{transform:scale(1.012);box-shadow:0 0 0 4px var(--color-accent-300)}}
+.icon-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px;background:var(--color-surface)}
+.icon-badge svg{width:26px;height:26px}
+textarea{display:block;width:100%;padding:16px;border:1.5px solid var(--color-neutral-400);border-radius:16px;background:var(--color-bg);margin:6px 0;min-height:280px;resize:vertical;font-size:17px;line-height:1.6}
+textarea:focus{border-color:var(--color-text);outline:none}
+.counter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--color-neutral-700)}
+.counter .track{flex:1;min-width:160px;height:12px;background:var(--color-neutral-300);position:relative;overflow:hidden}
+.counter .track span{position:absolute;inset:0 auto 0 0;width:0;background:var(--color-text);transition:width .3s,background .3s}
+.counter .track span.good{background:var(--color-accent)}
+.counter .track em{position:absolute;top:0;bottom:0;left:81.8%;width:18.2%;background:var(--color-accent-300)}
+.counter b{color:var(--color-text)}
+.checklist{display:flex;flex-direction:column;margin-top:6px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-divider);font-size:16px;cursor:pointer;margin:0}
+.check input{appearance:none;width:24px;height:24px;border:2px solid var(--color-text);border-radius:7px;flex:none;display:grid;place-items:center;margin:0;background:var(--color-bg);cursor:pointer}
+.check input:checked{background:var(--color-text)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--color-bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.celebrate{margin-top:12px;background:var(--color-accent);color:#22192f;border-radius:14px;padding:12px 16px;font-weight:700}
+.ai{background:#22192f;color:#f5eee9;border:0}
+.ai h3{color:#fff;font-size:26px}
+.ai .hint{color:#c6bdc9}
+.ai-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.ai-head svg{width:64px;height:64px;flex:none}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mode{background:#ffffff0d;border:1.5px solid #ffffff2e;border-radius:16px;padding:12px 14px;text-align:left;color:#fff}
+.mode strong{display:block}
+.mode span{font-size:14.5px;color:#d8cfdb;line-height:1.4;display:block;margin-top:2px}
+.mode:hover{border-color:#ff8a6a}
+.mode[aria-pressed="true"]{background:#ff5a3c26;border-color:var(--color-accent);box-shadow:0 0 0 3px #ff5a3c40}
+.ai-options{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px;font-size:16px}
+.ai-options select{background:#ffffff14;border:1px solid #ffffff40;color:#fff;border-radius:999px;padding:6px 12px}
+.ai-options select option{color:#22192f}
+.prompt-box{background:#14111c;border:1px solid #ffffff24;border-radius:16px;padding:14px 16px;font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,monospace;color:#e6dde8;white-space:pre-wrap;max-height:300px;overflow:auto}
+.ai .button{background:var(--color-accent);color:#22192f}
+.ai .button:hover{background:#ff8a6a;color:#22192f}
+.ai .secondary{background:transparent;color:#fff;border-color:#ffffff55}
+.ai .secondary:hover{border-color:#fff}
+.ai .feedback{color:#ffb8a3}
+.ai details summary{cursor:pointer;font-weight:700}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none;counter-reset:h}
+.how li{counter-increment:h;display:flex;gap:8px;align-items:center;background:#ffffff10;border-radius:999px;padding:5px 13px 5px 6px;font-size:15px}
+.how li::before{content:counter(h);width:22px;height:22px;border-radius:50%;background:var(--color-accent);color:#22192f;font-weight:800;display:grid;place-items:center;font-size:13px}
+
+.wgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:start}
+/* Footer */
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+
+@media(max-width:980px){.anatomy,.wgrid{grid-template-columns:1fr}.mail{position:static}.modes{grid-template-columns:1fr}}
+@media(max-width:700px){.tabrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}}
+@media(max-width:620px){.topic-choices{grid-template-columns:1fr}.ba{grid-template-columns:1fr}.ba svg{transform:rotate(90deg);justify-self:center}.bignum{flex-basis:auto;font-size:40px}.hero p{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.tabs,.hero svg,.player,.toolbar,.controls,.ai,.foot button{display:none!important}.page-sec[hidden]{display:block!important}body{background:#fff}}
+.hl mark[data-k="news"]{background:var(--color-accent-200)}
+.hl mark[data-k="suggest"]{background:var(--color-text);color:var(--color-bg)}
+.sw-news{background:var(--color-accent-200)}.sw-suggest{background:var(--color-text)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="5" width="4.5" height="14" rx="1.3"/><rect fill="currentColor" x="13.5" y="5" width="4.5" height="14" rx="1.3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-marker" viewBox="0 0 24 24"><path d="M4 20h7M14.5 4.5l5 5L10 19H5v-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z M15 20v-4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page">
+<header class="hero">
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="220" fill="url(#sky)"/>
+    <circle cx="1010" cy="150" r="58" fill="#ffe3a3"/>
+    <path d="M0 170 L120 118 L210 150 L330 92 L450 148 L560 110 L700 160 L820 105 L930 150 L1050 96 L1200 150 L1200 220 L0 220Z" fill="#e8705f"/>
+    <path d="M0 190 L160 140 L300 178 L470 128 L620 182 L760 140 L900 186 L1060 136 L1200 176 L1200 220 L0 220Z" fill="#a94a63"/>
+    <path d="M0 220 L0 196 C 200 182, 420 200, 640 192 S 1000 182, 1200 198 L1200 220Z" fill="#3a2440"/>
+    <!-- academy building -->
+    <g transform="translate(590 0)">
+      <rect x="0" y="152" width="130" height="54" fill="#22192f"/>
+      <polygon points="-10,154 65,124 140,154" fill="#22192f"/>
+      <g fill="#ffb02e"><rect x="14" y="164" width="12" height="12" rx="2"/><rect x="38" y="164" width="12" height="12" rx="2"/><rect x="80" y="164" width="12" height="12" rx="2"/><rect x="104" y="164" width="12" height="12" rx="2"/><rect x="14" y="184" width="12" height="12" rx="2"/><rect x="104" y="184" width="12" height="12" rx="2"/></g>
+      <rect x="56" y="180" width="18" height="26" rx="2" fill="#ff5a3c"/>
+      <line x1="65" y1="124" x2="65" y2="94" stroke="#22192f" stroke-width="3"/>
+      <path class="flag" d="M66 95 h24 l-6 6 l6 6 h-24z" fill="#ff5a3c"/>
+    </g>
+    <!-- mailbox -->
+    <g transform="translate(790 0)">
+      <rect x="18" y="172" width="6" height="34" fill="#22192f"/>
+      <path d="M0 174 V154 a21 21 0 0 1 42 0 V174 Z" fill="#ff5a3c"/>
+      <rect x="10" y="152" width="22" height="4" rx="2" fill="#22192f"/>
+      <line x1="46" y1="172" x2="46" y2="142" stroke="#22192f" stroke-width="3"/>
+      <rect x="46" y="142" width="14" height="10" fill="#ffe3d6"/>
+    </g>
+    <path d="M840 140 C 870 120, 890 120, 920 112 S 1000 96, 1050 90" fill="none" stroke="#22192f" stroke-width="2" stroke-dasharray="5 6" opacity=".35"/>
+    <g class="float"><g transform="translate(905 96) rotate(-10)">
+      <rect width="46" height="32" rx="3" fill="#fff8f4" stroke="#22192f" stroke-width="2.5"/>
+      <path d="M3 4 L23 19 L43 4" fill="none" stroke="#22192f" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="46" cy="0" r="10" fill="#22192f"/><path d="M46 5 l-5 -5 a3 3 0 0 1 5 -4 a3 3 0 0 1 5 4z" fill="#ff8a6a"/>
+    </g></g>
+    <g class="float2"><g transform="translate(1040 80) rotate(12)">
+      <rect width="32" height="22" rx="2.5" fill="#fff8f4" stroke="#22192f" stroke-width="2"/>
+      <path d="M2 3 L16 13 L30 3" fill="none" stroke="#22192f" stroke-width="2" stroke-linejoin="round"/>
+    </g></g>
+  </svg>
+  <div class="wrap">
+    <div><h1>Informal email</h1><p>Writing · SLP 1–2 · ACING</p></div>
+    <div class="hscore" aria-live="polite"><div class="bars" id="bars"></div><span id="progress-text" style="white-space:nowrap">0 / 4 activities done</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow" id="tabs"></div></nav>
+
+<main class="wrap" style="flex:1;width:100%">
+
+<!-- ================= STRUCTURE ================= -->
+<section class="page-sec" id="sec-structure" data-page>
+  <div class="shead"><span class="bignum">A</span><div><h2 class="h2">Structure</h2><p class="intro">An informal email has three parts: a greeting, a body of 2–3 paragraphs and a closing. In the exam, the body answers the L1 and the L2 parts of the task. Hover over a step to see where it goes.</p></div></div>
+  <div class="anatomy">
+    <div class="mail" aria-hidden="true">
+      <div class="mail-top"><i></i><i></i><i></i><span>New message</span></div>
+      <div class="mail-body" id="skeleton"></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <div style="margin-top:32px">
+    <h3 style="font-size:clamp(22px,2.4vw,28px)">Greetings and sign-offs</h3>
+    <p class="hint" style="margin:0 0 14px">Use only the first name. If you put a comma after the greeting, put one after the sign-off too, and write your first name on a new line.</p>
+    <div class="grid3">
+      <div class="card pair"><span class="kicker" style="color:var(--color-accent-700)">A close friend or family</span><div class="arrow"><em>Dear Ben,</em><svg><use href="#i-arrow"/></svg><em>Love, / Lots of love,</em></div></div>
+      <div class="card pair"><span class="kicker" style="color:var(--color-accent-700)">A friend</span><div class="arrow"><em>Hi Ben,</em><svg><use href="#i-arrow"/></svg><em>Best wishes, / Take care,</em></div></div>
+      <div class="card pair"><span class="kicker" style="color:var(--color-accent-700)">A colleague you know well</span><div class="arrow"><em>Hello Ben,</em><svg><use href="#i-arrow"/></svg><em>All the best, / See you soon,</em></div></div>
+    </div>
+    <div class="card" style="margin-top:16px;background:var(--color-surface);border-color:var(--color-surface)">
+      <h3>Telling a story in the L2 part?</h3>
+      <p style="margin:0">Many informal emails ask you to tell what happened: on holiday, at a party, during manoeuvres. Revise narrative tenses, sequencers and the story arc in <a href="https://slp-prep-room.netlify.app/activities/speaking-writing/narrating-in-the-past.html" target="_blank" rel="noopener">Story time</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LANGUAGE ================= -->
+<section class="page-sec" id="sec-language" data-page hidden>
+  <div class="shead"><span class="bignum">B</span><div><h2 class="h2">Useful language</h2><p class="intro">The colours match the highlighting in the model emails. Tap the speaker to hear each phrase.</p></div></div>
+  <div class="grid" id="lang-grid"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>Too formal for a friend: before and after</h3>
+    <div class="ba"><span class="ba-label kicker">Giving news</span><div class="before">I am writing to inform you that I will be in Madrid next month.</div><svg><use href="#i-arrow"/></svg><div class="after">Guess what? I’ll be in Madrid next month!</div></div>
+    <div class="ba"><span class="ba-label kicker">Asking for a reply</span><div class="before">I would be grateful if you could reply at your earliest convenience.</div><svg><use href="#i-arrow"/></svg><div class="after">Write back soon and tell me all your news!</div></div>
+    <div class="ba"><span class="ba-label kicker">Signing off</span><div class="before">Yours sincerely, Raquel López</div><svg><use href="#i-arrow"/></svg><div class="after">Love, Raquel</div></div>
+    <p class="hint" style="margin-top:8px">Informal does not mean careless: contractions, questions and exclamations are fine, but avoid text-message spelling such as <em>u</em>, <em>gonna</em> or <em>thx</em>.</p>
+    <h3 style="margin-top:20px">Apologies and replies to invitations</h3>
+    <div class="vocab"><span>I’m really sorry that I forgot your birthday, but…</span><span>I’m writing to apologise for missing your party.</span><span>Thank you very much for your invitation. I’d love to come!</span><span>Thanks for asking, but I’m afraid I won’t be able to come.</span></div>
+  </div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section class="page-sec" id="sec-model" data-page hidden>
+  <div class="shead"><span class="bignum">C</span><div><h2 class="h2">Model emails</h2><p class="intro">Choose a model. Listen, then switch on the highlighting to see the useful expressions. Tap any sentence to hear it again.</p></div></div>
+  <div class="topic-choices" id="model-choices" aria-label="Choose a model"></div>
+  <div class="task" id="model-task"></div>
+  <div class="no-audio" id="no-audio" hidden>Audio isn’t available in this browser. Try Chrome, Edge or Safari.</div>
+  <div class="player" id="player">
+    <button class="play" id="play" aria-label="Play model"><svg><use href="#i-play"/></svg></button>
+    <div class="meta"><strong id="player-title">Birthday party</strong><span id="player-status">Press play to listen</span></div>
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <button class="ghost" id="stop" aria-label="Stop"><svg><use href="#i-stop"/></svg></button>
+    <select id="speed" aria-label="Speed"><option value="0.75">Slow</option><option value="0.9" selected>Normal</option><option value="1.05">Fast</option></select>
+    <select id="voice" aria-label="Voice"><option value="">Default voice</option></select>
+  </div>
+  <div class="toolbar">
+    <button class="secondary" id="highlight" aria-pressed="false"><svg><use href="#i-marker"/></svg><span>Highlight expressions</span></button>
+    <button class="secondary" id="toggle" aria-pressed="true"><svg><use href="#i-note"/></svg><span>Hide annotations</span></button>
+  </div>
+  <div class="legend" id="legend" hidden></div>
+  <article class="email" id="email" aria-label="Model email"></article>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="page-sec" id="sec-practice" data-page hidden>
+  <div class="shead"><span class="bignum">D</span><div><h2 class="h2">Practice</h2><p class="intro">Try each activity and select <strong>Check answers</strong>. You can change your answers and try again.</p></div></div>
+  <div id="exercises"></div>
+</section>
+
+<!-- ================= YOUR TURN ================= -->
+<section class="page-sec" id="sec-writing" data-page hidden>
+  <div class="shead"><span class="bignum">E</span><div><h2 class="h2">Your turn</h2><p class="intro">Plan, write, check, and then get feedback from an AI assistant.</p></div></div>
+  <div class="task-picker">
+    <div class="task-dots" id="task-dots" role="group" aria-label="Choose a writing task"></div>
+    <button class="secondary" id="random-task"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></svg>Random task</button>
+  </div>
+  <div class="task" id="write-task-box">
+    <div id="write-icon"></div>
+    <div lang="es"><small id="write-label">Writing task 1 of 6</small><span id="write-task"></span></div>
+  </div>
+  <details class="card" style="margin-bottom:16px"><summary>Planning prompts</summary>
+    <div class="grid3">
+      <div><div class="icon-badge"><svg viewBox="0 0 32 32"><path d="M16 4a9 9 0 0 1 9 9c0 7-9 15-9 15S7 20 7 13a9 9 0 0 1 9-9z" fill="#ff5a3c"/><circle cx="16" cy="13" r="3.5" fill="#fff"/></svg></div><strong>Level 1 information</strong><p id="plan-0"></p></div>
+      <div><div class="icon-badge"><svg viewBox="0 0 32 32"><path d="M16 4l13 23H3z" fill="#b8321a"/><rect x="14.5" y="12" width="3" height="8" rx="1.5" fill="#fff"/><circle cx="16" cy="23" r="1.8" fill="#fff"/></svg></div><strong>Level 2 ideas</strong><p id="plan-1"></p></div>
+      <div><div class="icon-badge"><svg viewBox="0 0 32 32"><path d="M19 6a5 5 0 0 0 6 6l-11 11a3 3 0 0 1-4-4z" fill="#a94a63"/></svg></div><strong>Closing</strong><p id="plan-2"></p></div>
+    </div>
+  </details>
+
+  <div class="wgrid">
+    <div class="card" style="min-width:0" id="draft-card">
+      <label for="draft"><h3 style="margin:0">Write your email</h3></label>
+      <p class="hint" style="font-size:15.5px;margin:2px 0 6px">Aim for about 200 words (180–220). Each task keeps its own draft in this browser.</p>
+      <textarea id="draft" spellcheck="false" aria-describedby="words"></textarea>
+      <div class="counter"><span id="words"><b>0</b> words</span><div class="track" aria-hidden="true"><em></em><span id="word-bar"></span></div><span id="word-hint">Target: 180–220</span></div>
+      <div class="controls"><button type="button" class="secondary" id="download"><svg><use href="#i-down"/></svg>Download draft</button><span class="feedback" id="draft-status" role="status"></span></div>
+    </div>
+    <div class="card">
+      <span class="kicker">Check your email</span>
+      <div class="checklist" id="checklist">
+        <label class="check"><input type="checkbox"> I started with Hi or Dear + first name and a friendly opening.</label>
+        <label class="check"><input type="checkbox"> I answered the L1 part: the two or three things the task asks for.</label>
+        <label class="check"><input type="checkbox"> I developed the L2 part: a story, a plan or advice, with details.</label>
+        <label class="check"><input type="checkbox"> I used informal language: contractions, questions, Anyway, By the way…</label>
+        <label class="check"><input type="checkbox"> I closed with a reason for ending, future contact, a sign-off and my first name.</label>
+      </div>
+      <div class="celebrate" id="celebrate" hidden>Well done! Now get feedback from an AI or compare with the sample answer.</div>
+    </div>
+  </div>
+
+  <div class="card ai" style="margin-top:16px">
+    <div class="ai-head">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="20" fill="#ffffff14"/><rect x="14" y="20" width="36" height="28" rx="10" fill="#ff8a6a"/><circle cx="25" cy="34" r="4" fill="#22192f"/><circle cx="39" cy="34" r="4" fill="#22192f"/><path d="M32 20v-7" stroke="#ff8a6a" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="11" r="4" fill="#ffe3a3"/><path d="M27 42h10" stroke="#22192f" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <div><h3 style="margin:0 0 4px">Get feedback from an AI</h3><p class="hint" style="margin:0">Choose the kind of help you want. Your email is added to the prompt automatically. Copy it and paste it into any AI chat.</p></div>
+    </div>
+    <div class="modes" id="modes" role="group" aria-label="Type of feedback">
+      <button class="mode" data-mode="correct" aria-pressed="true"><strong>Correct &amp; explain</strong><span>A table of mistakes, short explanations and a corrected version.</span></button>
+      <button class="mode" data-mode="hints" aria-pressed="false"><strong>Hints only</strong><span>The AI points out problems but you fix them yourself.</span></button>
+      <button class="mode" data-mode="check" aria-pressed="false"><strong>Check the task</strong><span>Did you cover every point of the task? What should you improve first?</span></button>
+    </div>
+    <div class="ai-options"><label style="margin:0">Explanations in <select id="ai-lang"><option value="English" selected>English</option><option value="Spanish">Spanish</option></select></label></div>
+    <div class="prompt-box" id="prompt-box" tabindex="0" aria-label="Prompt to copy"></div>
+    <div class="controls">
+      <button class="button" id="copy-prompt"><svg><use href="#i-copy"/></svg>Copy prompt</button>
+      <a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <svg><use href="#i-ext"/></svg></a>
+      <a class="secondary" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <svg><use href="#i-ext"/></svg></a>
+      <a class="secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini <svg><use href="#i-ext"/></svg></a>
+      <span class="feedback" id="copy-status" role="status"></span>
+    </div>
+    <ol class="how"><li>Write your email</li><li>Copy the prompt</li><li>Paste it into an AI chat</li><li>Rewrite your email with the feedback</li></ol>
+    <details style="margin-top:16px"><summary>Want more practice? Copy a prompt for a new task</summary>
+      <div class="prompt-box" id="new-task-box" style="margin-top:10px"></div>
+      <div class="controls"><button class="button" id="copy-new"><svg><use href="#i-copy"/></svg>Copy prompt</button><span class="feedback" id="copy-new-status" role="status"></span></div>
+    </details>
+  </div>
+
+  <details class="card" style="margin-top:16px"><summary>Compare with a sample answer after writing</summary>
+    <article class="email hl" id="sample"></article>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap" style="padding-top:14px;padding-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <button type="button" class="secondary" id="prev"></button>
+    <span id="page-count" style="font-size:15px;font-weight:700;color:var(--color-neutral-700)"></span>
+    <button type="button" class="button" id="next"></button>
+  </div>
+  <div class="wrap" style="padding-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:13px;color:var(--color-neutral-700)"><span>Your drafts are saved in this browser, so you can close the page and continue later.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong> · ACING</span></div>
+</footer>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const STEP_COLORS = ['#22192f','#b8321a','#e0603f','#ff5a3c','#a94a63','#7a6e77','#5c5160'];
+const steps = [
+  {t:'Greeting', d:'Dear or Hi + first name only, followed by a comma.', lines:[30]},
+  {t:'Opening', d:'Ask how they are, thank them for their last email or apologise for not writing.', lines:[92,60]},
+  {t:'Main paragraph 1', d:'Answer the first part of the task.', lv:'L1', lines:[96,88,50]},
+  {t:'Main paragraph 2', d:'Develop the second part: tell a story, explain a plan or give advice.', lv:'L2', lines:[96,92,90,60]},
+  {t:'Reason for ending', d:'Say why you are finishing: Anyway, I must go…', lines:[66]},
+  {t:'Future contact', d:'Ask for a reply, send greetings or suggest meeting up.', lines:[80]},
+  {t:'Sign-off and name', d:'Love, / Best wishes, / Take care, and your first name on a new line.', lines:[24,20]}
+];
+
+const CATS = {
+  open:{name:'Greeting & opening'},
+  news:{name:'Giving news'},
+  request:{name:'Requests & invitations'},
+  suggest:{name:'Suggestions & advice'},
+  link:{name:'Informal linkers'},
+  close:{name:'Closing & future contact'}
+};
+
+const language = [
+  {k:'open', items:['How are things? How’s it going?','Thanks so much for your email. It was great to hear from you again.','I’m sorry I haven’t been in touch for such a long time.','It’s ages since I heard from you. I hope you and your family are well.']},
+  {k:'news', items:['Listen, did I tell you about my new job?','You’ll never believe what happened last weekend!','I thought you might be interested to know that I’m moving to Madrid.','This is just to let you know that the party is on Friday.']},
+  {k:'request', items:['I’m writing to ask if you could do me a favour.','I was wondering if you could help me with the shopping.','Would you like to come to my party on Friday?','Could you let me know if you can come?']},
+  {k:'suggest', items:['Why don’t you come in spring? How about meeting on Sunday?','You can’t leave Madrid without visiting the Prado.','I’m sure you’ll enjoy it. If you like, we can go together.','Don’t forget to bring warm clothes!']},
+  {k:'link', items:['By the way, have you heard about Ana’s new job?','Oh, and another thing: Tom says hello.','On top of that, it started to rain.']},
+  {k:'close', items:['Anyway, I must go and get on with my work.','Give my love to your parents. Say hello to Ana from me.','We must try and meet up soon. Write soon!','Love, Lots of love, Best wishes, Take care,']}
+];
+
+const ICONS = {
+  party:'<svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="16" fill="#ffd9cc"/><rect x="12" y="24" width="28" height="16" rx="3" fill="#22192f"/><rect x="12" y="24" width="28" height="5" fill="#ff5a3c"/><path d="M19 24v-6M26 24v-6M33 24v-6" stroke="#22192f" stroke-width="2.5" stroke-linecap="round"/><path d="M19 13c-2 2 0 4 0 4s2-2 0-4zM26 13c-2 2 0 4 0 4s2-2 0-4zM33 13c-2 2 0 4 0 4s2-2 0-4z" fill="#ff5a3c"/></svg>',
+  map:'<svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="16" fill="#efe7e2"/><path d="M26 10a10 10 0 0 1 10 10c0 8-10 20-10 20S16 28 16 20a10 10 0 0 1 10-10z" fill="#22192f"/><circle cx="26" cy="20" r="4" fill="#ff5a3c"/></svg>'
+};
+
+const models = [
+  { label:'Birthday party', sub:'Invitation · Dear + Love,', icon:'party',
+    to:'Charlotte', subject:'Party next Saturday!',
+    task:'Escribe un email a un amigo/a para invitarle a una fiesta de cumpleaños. Escribe una lista de las cosas que debe llevar <span class="lvl">L1</span> y cuéntale el plan de la fiesta <span class="lvl l2">L2</span>.',
+    paras:[
+      [1,'Dear Charlotte,','Greeting · Dear or Hi + first name only.'],
+      [2,'<mark data-k="open">How have you been?</mark> <mark data-k="open">It’s been so long since we’ve talked!</mark> I heard you’ve got a new job. That’s great news! We definitely need to meet and catch up.','Opening · Questions and friendly comments before the main topic.'],
+      [3,'<mark data-k="request">I’m writing to invite you to</mark> my husband’s birthday party. Yes, he’s turning 30! Can you believe it? The party is next Saturday, 23rd February, at our flat in Madrid. <mark data-k="request">I was wondering if you could</mark> help me with the shopping, because I’m really busy with classes this week. Here is what I’d like you to bring:<br>• twenty-four bottles of beer<br>• six packets of crisps<br>• two bags of ice','L1 · The invitation and the list the task asks for.'],
+      [4,'<mark data-k="request">Could you also</mark> come at six to help me cook? We’re making a big paella and a chocolate cake. The other guests will start to arrive at about nine. Then we’ll have dinner and drinks on the terrace, and at midnight we’ll give him his present: a weekend in Lisbon! <mark data-k="link">Oh, and another thing:</mark> please don’t tell him about the present. It’s a surprise! I think it’s going to be great.','L2 · The plan for the party, step by step.'],
+      [5,'<mark data-k="close">Anyway, I must go and get on with</mark> my marking.','Reason for ending · A natural way to finish.'],
+      [6,'<mark data-k="close">Let me know</mark> if you can come, and <mark data-k="close">say hello to</mark> your sister from me!','Future contact · Ask for a reply and send greetings.'],
+      [7,'Love,<br>Raquel','Sign-off and name · On separate lines, first name only.']
+    ]},
+  { label:'A visit to Madrid', sub:'Recommendations · Hi + Take care,', icon:'map',
+    to:'Tom', subject:'Your trip to Madrid',
+    task:'Un amigo/a va a visitar tu ciudad. Menciona tres lugares que debe visitar <span class="lvl">L1</span> y recomiéndale un plan para el fin de semana <span class="lvl l2">L2</span>.',
+    paras:[
+      [1,'Hi Tom,','Greeting · Hi + first name is very common in emails.'],
+      [2,'<mark data-k="open">Thanks so much for your email.</mark> <mark data-k="open">It was great to hear from you again!</mark> I’m so happy that you’re finally coming to Madrid next month.','Opening · Thanks and a positive reaction to their news.'],
+      [3,'You asked me what you should see, so here are my top three places: the Prado Museum, the Retiro Park and the Royal Palace. The Prado is one of the best art museums in the world, and the Retiro is perfect for a walk or a boat ride on the lake. The Royal Palace is amazing too, especially at sunset.','L1 · The three places, each with a short comment.'],
+      [4,'<mark data-k="suggest">Why don’t you</mark> start on Saturday morning with the Prado? It’s quite big, so I’d spend at least three hours there. <mark data-k="suggest">You can’t leave Madrid without</mark> trying a calamari sandwich in the Plaza Mayor! In the afternoon, <mark data-k="suggest">how about</mark> a walk in the Retiro? On Sunday I’m free, so <mark data-k="suggest">if you like, we can</mark> visit the Royal Palace together and have lunch in La Latina. <mark data-k="link">Oh, and another thing:</mark> <mark data-k="suggest">don’t forget to</mark> bring comfortable shoes!','L2 · A plan for the weekend with suggestions and recommendations.'],
+      [5,'<mark data-k="close">Anyway, I guess it’s time I got on with</mark> that studying I’ve been avoiding.','Reason for ending · A light, friendly excuse.'],
+      [6,'<mark data-k="close">Let me know</mark> your plans and I’ll book a table for Sunday. <mark data-k="close">I can’t wait to see you!</mark>','Future contact · What happens next.'],
+      [7,'Take care,<br>Lucía','Sign-off and name.']
+    ]}
+];
+
+const DOC_ICON = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#ffd9cc"/><path d="M12 11h12l5 5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 11 29V12.5A1.5 1.5 0 0 1 12.5 11z" fill="#fff" stroke="#ff5a3c" stroke-width="2"/><path d="M15 19h10M15 23h10M15 27h6" stroke="#ff5a3c" stroke-width="2" stroke-linecap="round"/></svg>';
+const L1 = ' <span class="lvl">L1</span>', L2 = ' <span class="lvl l2">L2</span>';
+const M = (k, t) => '<mark data-k="' + k + '">' + t + '</mark>';
+const writeTasks = [
+  { id:'sorry', short:'Sorry I missed it', greet:'Hi Ben,', signoff:'Best wishes,',
+    es:'Escribe a un amigo/a para disculparte por no haber ido a su fiesta de cumpleaños. Explica por qué no pudiste ir' + L1 + ' y propón un plan para veros pronto' + L2 + '.',
+    en:'Write to a friend to apologise for missing his or her birthday party. Explain why you could not go (Level 1) and suggest a plan to meet soon (Level 2).',
+    plan:['Why couldn’t you go? Give one or two reasons.','Apologise and suggest a plan: where, when, what you will do.','Reason for ending, a question about the plan and greetings.'],
+    sample:{ to:'Ben', subject:'Sorry about Saturday!', paras:[
+      [1,'Hi Ben,'],
+      [2, M('open','How are things?') + ' I hope you had a fantastic birthday! ' + M('open','I’m writing to apologise for') + ' missing your party on Saturday. I feel terrible about it.'],
+      [3,'Unfortunately, I had a really bad cold all weekend. I was in bed with a temperature, and I didn’t want to give it to everyone. ' + M('link','On top of that') + ', my car broke down on Friday evening, so I couldn’t drive to your village anyway. ' + M('news','You’ll never believe') + ' what the mechanic charged me! I was really disappointed, because I had bought you a present and I was looking forward to seeing everyone.'],
+      [4,'I’d really like to make it up to you. ' + M('suggest','How about') + ' going out for dinner next Friday? There’s a new Italian restaurant in the city centre, and everyone says the pizza is amazing. My treat, of course! I’ll book a table for nine o’clock. ' + M('suggest','If you like, we can') + ' go to the cinema afterwards. There’s a new action film on, and I know you love them.'],
+      [5, M('close','Anyway, I must go and') + ' get some rest.'],
+      [6, M('request','Could you let me know') + ' if Friday is OK for you? ' + M('close','Say hello to') + ' Laura from me. I’ll give you your present then!'],
+      [7,'Best wishes,<br>Pablo']]}},
+  { id:'course', short:'A new course', greet:'Dear Sara,', signoff:'Love,',
+    es:'Escribe a un amigo/a para contarle que has empezado un curso nuevo. Menciona tres cosas que haces cada día' + L1 + ' y cuéntale cómo fue tu primera semana' + L2 + '.',
+    en:'Write to a friend to tell him or her that you have started a new course. Mention three things you do every day (Level 1) and tell him or her about your first week (Level 2).',
+    plan:['Which course? Where? Three daily activities: classes, sport, studying…','What happened in the first week? Something funny, difficult or surprising?','How do you feel about it? Invite your friend or ask about their news.'],
+    sample:{ to:'Sara', subject:'Guess what I’m doing now!', paras:[
+      [1,'Dear Sara,'],
+      [2, M('open','Thanks so much for your last email.') + ' ' + M('open','It was great to hear from you') + ' and to see the photos of your new flat. It looks lovely!'],
+      [3, M('news','Listen, did I tell you about') + ' my new course? I’ve started a three-month English course in Madrid, and I’m loving it. Every day I have four hours of classes in the morning, I go to the gym at lunchtime and I study in the library in the afternoon. The classes are small, so we speak a lot.'],
+      [4,'My first week was quite an adventure. On Monday I got lost and arrived twenty minutes late, so I had to introduce myself in front of the whole class. How embarrassing! But the teacher was really nice, and by Friday I had already made three new friends. ' + M('link','Oh, and another thing:') + ' we went to a karaoke bar on Thursday night, and I sang a song in English! Now I feel much more confident, and I’m starting to understand films without subtitles.'],
+      [5, M('close','Anyway, I guess it’s time I got on with') + ' my homework.'],
+      [6, M('suggest','Why don’t you') + ' come and visit me one weekend? ' + M('close','I can’t wait to hear from you.') + ' Tell me how your new flat is going!'],
+      [7,'Love,<br>Carmen']]}},
+  { id:'favour', short:'A big favour', greet:'Hi Mike,', signoff:'All the best,',
+    es:'Vas a estar fuera dos semanas. Escribe a un amigo/a para pedirle que cuide de tu casa. Menciona tres cosas que tiene que hacer' + L1 + ' y explícale cómo llegar y dónde está todo' + L2 + '.',
+    en:'You are going away for two weeks. Write to a friend to ask him or her to look after your home. Mention three things he or she has to do (Level 1) and explain how to get there and where everything is (Level 2).',
+    plan:['Three jobs: water the plants, feed the cat, collect the post…','How do they get there? Where are the keys? Where is everything?','Thank them and offer something in return.'],
+    sample:{ to:'Mike', subject:'A big favour', paras:[
+      [1,'Hi Mike,'],
+      [2, M('open','How’s it going?') + ' I hope you and the kids are well. ' + M('request','I’m writing to ask if you could do me a favour.')],
+      [3,'I’m going to Ireland for two weeks on Saturday, and I need someone to look after my flat. ' + M('request','I was wondering if you could') + ' water the plants twice a week, feed my cat, Luna, every morning and collect the post from the letterbox. Most of the plants are in the living room, and there are a few more on the balcony.'],
+      [4,'Getting to my flat is easy. Take the number 27 bus and get off in front of the library. My building is the blue one on the corner, and I live on the third floor. I’ll leave the keys with my neighbour, Mrs García, in flat 3B. The cat food is in the cupboard under the sink, and the watering can is on the balcony. ' + M('suggest','Don’t forget to') + ' close the balcony door, because Luna likes to escape!'],
+      [5, M('close','Anyway, I must go and') + ' finish packing.'],
+      [6, M('request','I’d be really grateful if you could') + ' help me. Let me know if you can do it by Thursday, please. I’ll bring you something nice from Dublin!'],
+      [7,'All the best,<br>Elena']]}},
+  { id:'trip', short:'Mountain trip', greet:'Hi Anna,', signoff:'Take care,',
+    es:'Escribe a un amigo/a sobre una excursión a la montaña que hiciste el fin de semana pasado. Menciona tres cosas que llevaste' + L1 + ' y cuéntale qué pasó durante el día' + L2 + '.',
+    en:'Write to a friend about a trip to the mountains last weekend. Mention three things you took with you (Level 1) and tell him or her what happened during the day (Level 2).',
+    plan:['Three things you took: a map, a raincoat, sandwiches…','What happened? Use past simple, past continuous and past perfect, and a surprise.','How did the day end? Suggest going together next time.'],
+    sample:{ to:'Anna', subject:'My mountain adventure', paras:[
+      [1,'Hi Anna,'],
+      [2, M('open','How are you?') + ' ' + M('open','I’m sorry I haven’t been in touch for such a long time.') + ' Work has been crazy! I hope everything is OK with you and your family.'],
+      [3, M('news','You’ll never believe') + ' what happened last weekend. My brother and I went hiking in the Sierra de Guadarrama. We took a map, a big raincoat each and lots of sandwiches, because my brother is always hungry. We left home at seven in the morning, because we wanted to reach the top before lunch.'],
+      [4,'At first, everything was perfect. The sun was shining and the views were amazing. But at about two o’clock, while we were having lunch near the top, a big storm started. Luckily, we had brought our raincoats! We walked down as fast as we could, but we took the wrong path and got lost. In the end, a park ranger found us and drove us back to the car. We were wet and tired, but we laughed all the way home. My brother says it was the best adventure of the year.'],
+      [5, M('close','Anyway, I must go and') + ' dry my boots!'],
+      [6, M('suggest','Why don’t you') + ' come with us next time? ' + M('close','Write soon!')],
+      [7,'Take care,<br>Javier']]}},
+  { id:'thanks', short:'Thank you!', greet:'Dear Lucy,', signoff:'Lots of love,',
+    es:'Escribe a un amigo/a para darle las gracias por un regalo. Describe el regalo' + L1 + ' y cuéntale cómo lo usaste por primera vez' + L2 + '.',
+    en:'Write to a friend to thank him or her for a present. Describe the present (Level 1) and tell him or her how you used it for the first time (Level 2).',
+    plan:['What is it? Size, colour, what it is for.','When did you use it first? What happened?','Thank them again and suggest meeting up.'],
+    sample:{ to:'Lucy', subject:'Thank you!', paras:[
+      [1,'Dear Lucy,'],
+      [2, M('open','Many thanks for') + ' the wonderful birthday present! ' + M('open','It was so nice to hear from you') + ' after all this time.'],
+      [3,'I absolutely love the camera. It’s small and light, so I can carry it everywhere, and the red colour is perfect. It also has a special mode for taking photos at night, which is really useful. My old camera had stopped working months ago, so it really was the perfect present.'],
+      [4,'I used it for the first time last Sunday, when I went to the beach with some friends. We were walking along the sand when we saw some dolphins jumping in the sea! I took about fifty photos, and some of them are really good. Later, we stayed to watch the sunset, and I tried the night mode. The photos look amazing. ' + M('news','I thought you might be interested to see them,') + ' so I’ve attached three of my favourites. One of them is already on my bedroom wall!'],
+      [5, M('close','Anyway, I guess it’s time I got on with') + ' my studying.'],
+      [6, M('suggest','How about') + ' meeting up when you come back to Spain? ' + M('close','Give my love to') + ' your parents. Thank you again for thinking of me.'],
+      [7,'Lots of love,<br>Irene']]}},
+  { id:'welcome', short:'Welcome to my city', greet:'Hi Marco,', signoff:'See you soon,',
+    es:'Un amigo/a va a venir a estudiar a tu ciudad. Menciona tres cosas que debe traer' + L1 + ' y dale consejos para su primera semana' + L2 + '.',
+    en:'A friend is coming to study in your city. Mention three things he or she should bring (Level 1) and give him or her advice for the first week (Level 2).',
+    plan:['Three things to bring: warm clothes, a bike, an adapter…','Advice: where to live, how to get around, what to visit.','Offer your help and say when you can meet.'],
+    sample:{ to:'Marco', subject:'Welcome to Salamanca!', paras:[
+      [1,'Hi Marco,'],
+      [2, M('open','It was great to hear from you!') + ' I was so surprised to hear that you’re coming to study in Salamanca. That’s fantastic news! We haven’t seen each other since the summer.'],
+      [3,'You asked me what you should bring. First, bring warm clothes, because the winters here are really cold. Second, bring a bike, as the city is small and it’s the easiest way to get around. And don’t forget an adapter for your laptop and phone!'],
+      [4, M('suggest','My advice for your first week is to') + ' find a room near the university, so you can walk to class. ' + M('suggest','Why don’t you') + ' get a student card as soon as you arrive? It gives you discounts in museums and restaurants. ' + M('suggest','You can’t leave Salamanca without') + ' seeing the Plaza Mayor at night, when all the lights are on. ' + M('link','By the way') + ', did you know that there’s a free tapas tour for new students on Thursdays? ' + M('suggest','I’m sure you’ll enjoy') + ' it.'],
+      [5, M('close','Anyway, I must go and') + ' get on with my work.'],
+      [6, M('request','Could you let me know') + ' when you’re arriving? ' + M('suggest','If you like, I can') + ' meet you at the station. Just send me a message the day before.'],
+      [7,'See you soon,<br>Sofía']]}}
+];
+
+const positions = ['1','2','3','4','5'];
+const exercises = [
+  {type:'order', title:'Put the email in order', hint:'Give each extract its position from 1 to 5.', items:[
+    ['I’m writing to invite you to my barbecue next Saturday. Could you bring some drinks and a salad?', positions, '3', 'The main paragraph comes after the opening.'],
+    ['Best wishes, / Ana', positions, '5', 'Finish with a sign-off and your first name.'],
+    ['Hi Ben,', positions, '1', 'The greeting always comes first.'],
+    ['Anyway, I must go and get on with my work. Let me know if you can come!', positions, '4', 'Give a reason for ending and ask for a reply before the sign-off.'],
+    ['How are things? Sorry I haven’t written for so long. I’ve been really busy with exams.', positions, '2', 'Open with a friendly question or comment before the main topic.']
+  ]},
+  {type:'choice', title:'Choose the best wording', hint:'Choose the option that best fits an informal email to a friend.', items:[
+    ['Starting an email to your friend Ben Smith', ['Dear Mr Smith,','Hi Ben,','Dear Sir or Madam,'], 'Hi Ben,', 'Use Hi or Dear with the first name only.'],
+    ['Opening the email', ['I am writing to inform you of the following.','How are things? It’s ages since I heard from you!','I look forward to your reply.'], 'How are things? It’s ages since I heard from you!', 'A friendly question is a natural way to start.'],
+    ['Asking for a favour', ['I was wondering if you could do me a favour.','You must do me a favour.','I would be grateful if you could kindly reply at your earliest convenience.'], 'I was wondering if you could do me a favour.', 'Polite but friendly. The third option is too formal for a friend.'],
+    ['Making a suggestion', ['Why you don’t come on Friday?','Why don’t you come on Friday?','Why not to come on Friday?'], 'Why don’t you come on Friday?', 'Why don’t you + base verb?'],
+    ['Signing off to a good friend', ['Yours faithfully,','Yours sincerely,','Love,'], 'Love,', 'Love, Lots of love, Best wishes and Take care are informal sign-offs.']
+  ]},
+  {type:'gap', title:'Complete the phrases', hint:'Type one word in each gap.', items:[
+    ['Thanks ___ much for your email.', null, 'so', '“Thanks so much” is very common in informal emails.'],
+    ['I’m sorry I haven’t been in ___ for such a long time.', null, 'touch', '“Be in touch” = communicate with someone.'],
+    ['Give my love ___ your parents.', null, 'to', '“Give my love to…” sends greetings to other people.'],
+    ['I can’t wait to ___ from you.', null, 'hear', '“Hear from someone” = receive a message from them.'],
+    ['You can’t leave Madrid without ___ the Prado.', null, ['visiting','seeing'], 'After “without”, use the -ing form.']
+  ]}
+];
+
+/* ================= NAVIGATION ================= */
+const TABS = [
+  {id:'structure', label:'A Structure', name:'Structure'},
+  {id:'language', label:'B Useful language', name:'Useful language'},
+  {id:'model', label:'C Model emails', name:'Model emails'},
+  {id:'practice', label:'D Practice', name:'Practice'},
+  {id:'writing', label:'E Your turn', name:'Your turn'}
+];
+const pages = [...document.querySelectorAll('[data-page]')];
+const tabsEl = document.querySelector('#tabs');
+const prevBtn = document.querySelector('#prev');
+const nextBtn = document.querySelector('#next');
+let activeId = TABS[0].id;
+function showPage() {
+  const id = location.hash.slice(1);
+  const active = pages.find(p => p.id === 'sec-' + id) || pages[0];
+  activeId = active.id.slice(4);
+  pages.forEach(p => p.hidden = p !== active);
+  tabsEl.innerHTML = TABS.map(t => '<a class="tab' + (t.id === activeId ? ' on' : '') + '" href="#' + t.id + '"' + (t.id === activeId ? ' aria-current="page"' : '') + '>' + t.label + '</a>').join('');
+  const ti = TABS.findIndex(t => t.id === activeId), p = TABS[ti - 1], n = TABS[ti + 1];
+  prevBtn.disabled = !p; prevBtn.textContent = '← ' + (p ? p.name : 'Back');
+  nextBtn.disabled = !n; nextBtn.textContent = (n ? n.name : 'Done') + ' →';
+  document.querySelector('#page-count').textContent = (ti + 1) + ' / ' + TABS.length;
+  stopAll();
+  requestAnimationFrame(() => window.scrollTo(0, 0));
+  const on = tabsEl.querySelector('.tab.on');
+  if (on && tabsEl.scrollWidth > tabsEl.clientWidth) tabsEl.scrollLeft = on.offsetLeft - tabsEl.clientWidth / 2 + on.offsetWidth / 2;
+}
+window.addEventListener('hashchange', showPage);
+prevBtn.addEventListener('click', () => { const ti = TABS.findIndex(t => t.id === activeId); if (ti > 0) location.hash = TABS[ti - 1].id; });
+nextBtn.addEventListener('click', () => { const ti = TABS.findIndex(t => t.id === activeId); if (ti < TABS.length - 1) location.hash = TABS[ti + 1].id; });
+
+/* ================= SPEECH ================= */
+const synth = window.speechSynthesis;
+const hasTTS = !!(synth && window.SpeechSynthesisUtterance);
+const voiceSelect = document.querySelector('#voice');
+const speedSelect = document.querySelector('#speed');
+let voices = [], runId = 0, activeSay = null;
+function loadVoices() {
+  if (!hasTTS) return;
+  const all = synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+  if (!all.length) return;
+  const rank = v => (/en[-_]GB/i.test(v.lang) ? 0 : /en[-_]US/i.test(v.lang) ? 1 : 2) + (/natural|online|google|neural|premium|enhanced/i.test(v.name) ? -0.5 : 0);
+  voices = all.sort((a,b) => rank(a) - rank(b));
+  const prev = voiceSelect.value;
+  voiceSelect.innerHTML = voices.map((v,i) => {
+    const accent = /GB/i.test(v.lang) ? '🇬🇧 British' : /US/i.test(v.lang) ? '🇺🇸 American' : v.lang;
+    return '<option value="' + i + '">' + accent + ' · ' + v.name.replace(/Microsoft |Google |\(.*?\)/g,'').trim() + '</option>';
+  }).join('');
+  if (prev && voices[prev]) voiceSelect.value = prev;
+}
+if (hasTTS) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+else { document.querySelector('#no-audio').hidden = false; document.querySelector('#player').hidden = true; }
+
+function speak(text, onend) {
+  const u = new SpeechSynthesisUtterance(text);
+  const v = voices[voiceSelect.value];
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+  u.rate = Number(speedSelect.value) || 0.9;
+  u.onend = onend || null; u.onerror = onend || null;
+  synth.speak(u);
+}
+function sayOnce(text, el) {
+  if (!hasTTS) return;
+  const myRun = ++runId;
+  synth.cancel(); stopPlayerUI();
+  if (activeSay) activeSay.classList.remove('speaking');
+  if (activeSay === el) { activeSay = null; return; }
+  activeSay = el; el.classList.add('speaking');
+  setTimeout(() => speak(text, () => { if (myRun === runId) { el.classList.remove('speaking'); activeSay = null; } }), 60);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) sayOnce(b.dataset.say, b); });
+function stopAll() {
+  runId++; if (hasTTS) synth.cancel(); stopPlayerUI();
+  if (activeSay) { activeSay.classList.remove('speaking'); activeSay = null; }
+}
+const sayBtn = text => hasTTS ? '<button class="say" data-say="' + text.replace(/"/g,'&quot;') + '" aria-label="Listen"><svg><use href="#i-speaker"/></svg></button>' : '';
+
+/* ================= STRUCTURE ================= */
+const skeleton = document.querySelector('#skeleton');
+const stepsList = document.querySelector('#steps');
+skeleton.innerHTML = '<div class="sk" style="padding-left:44px"><div class="lines"><i class="subj" style="width:62%"></i></div></div>' +
+  steps.map((s,i) => '<div class="sk" data-i="' + i + '"><b style="background:' + STEP_COLORS[i] + '">' + (i+1) + '</b><div class="lines">' + s.lines.map(w => '<i style="width:' + w + '%"></i>').join('') + '</div></div>').join('');
+stepsList.innerHTML = steps.map((s,i) => '<li class="step" data-i="' + i + '" tabindex="0"><b class="n" style="background:' + STEP_COLORS[i] + '">' + (i+1) + '</b><div><strong>' + s.t + (s.lv ? ' <span class="lvl' + (s.lv==='L2'?' l2':'') + '">' + s.lv + '</span>' : '') + '</strong><span class="d">' + s.d + '</span></div></li>').join('');
+function lightStep(i) {
+  document.querySelectorAll('.sk[data-i], .step').forEach(el => el.classList.toggle('on', el.dataset.i === String(i)));
+}
+stepsList.querySelectorAll('.step').forEach(li => {
+  ['mouseenter','focus','click'].forEach(ev => li.addEventListener(ev, () => lightStep(li.dataset.i)));
+});
+stepsList.addEventListener('mouseleave', () => lightStep(-1));
+
+/* ================= LANGUAGE ================= */
+document.querySelector('#lang-grid').innerHTML = language.map(g =>
+  '<article class="card lang-card"><h3><i class="sw sw-' + g.k + '"></i>' + CATS[g.k].name + '</h3>' +
+  g.items.map(t => '<div class="phrase"><span>' + t + '</span>' + sayBtn(t) + '</div>').join('') + '</article>').join('');
+
+/* ================= MODELS ================= */
+const emailEl = document.querySelector('#email');
+const playBtn = document.querySelector('#play');
+const player = document.querySelector('#player');
+const playerTitle = document.querySelector('#player-title');
+const playerStatus = document.querySelector('#player-status');
+const highlightBtn = document.querySelector('#highlight');
+const toggleBtn = document.querySelector('#toggle');
+const legend = document.querySelector('#legend');
+let sentences = [], current = 0, playing = false;
+
+legend.innerHTML = Object.entries(CATS).map(([k, c]) => '<span><i class="sw sw-' + k + '"></i>' + c.name + '</span>').join('');
+
+function emailHTML(m, withNotes) {
+  return '<div class="email-head"><div class="row"><b>To:</b><span>' + m.to + '</span></div><div class="row"><b>Subject:</b><strong>' + m.subject + '</strong></div></div>' +
+    '<div class="email-content">' + m.paras.map(([n, html, note]) => {
+      const split = html.split(/(?<=[.!?](?:<\/mark>)?)\s+/);
+      return '<div class="para">' + (withNotes && n ? '<div class="tagline"><b style="background:' + STEP_COLORS[n-1] + '">' + n + '</b>' + steps[n-1].t + '</div>' : '') +
+        '<p style="margin:0">' + split.map(s => '<span class="s" tabindex="0">' + s + '</span>').join(' ') + '</p>' +
+        (withNotes && note ? '<span class="note">' + note + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+}
+
+function renderModel(m) {
+  stopAll();
+  emailEl.innerHTML = emailHTML(m, true);
+  document.querySelector('#model-task').innerHTML = DOC_ICON + '<div lang="es"><small>Task</small>' + m.task + '</div>';
+  sentences = [...emailEl.querySelectorAll('.s')];
+  sentences.unshift({textContent:'Subject: ' + m.subject + '.', classList:{toggle(){}, remove(){}}});
+  emailEl.querySelectorAll('.s').forEach((s, i) => {
+    s.addEventListener('click', () => playFrom(i + 1));
+    s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playFrom(i + 1); } });
+  });
+  current = 0;
+  playerTitle.textContent = m.label;
+  playerStatus.textContent = 'Press play to listen';
+  emailEl.classList.toggle('hl', highlightBtn.getAttribute('aria-pressed') === 'true');
+  emailEl.classList.toggle('annotations-off', toggleBtn.getAttribute('aria-pressed') !== 'true');
+}
+function setPlayIcon(on) {
+  playBtn.innerHTML = '<svg><use href="#i-' + (on ? 'pause' : 'play') + '"/></svg>';
+  playBtn.setAttribute('aria-label', on ? 'Pause' : 'Play model');
+  player.classList.toggle('is-playing', on);
+}
+function stopPlayerUI() { playing = false; setPlayIcon(false); sentences.forEach(s => s.classList.remove('active')); }
+function playFrom(i) {
+  if (!hasTTS) return;
+  const myRun = ++runId;
+  synth.cancel();
+  if (activeSay) { activeSay.classList.remove('speaking'); activeSay = null; }
+  playing = true; current = i; setPlayIcon(true);
+  const step = () => {
+    if (myRun !== runId) return;
+    if (current >= sentences.length) { stopPlayerUI(); current = 0; playerStatus.textContent = 'Finished · press play to listen again'; return; }
+    sentences.forEach((s, n) => s.classList.toggle('active', n === current));
+    playerStatus.textContent = current === 0 ? 'Subject line' : 'Sentence ' + current + ' of ' + (sentences.length - 1);
+    speak(sentences[current].textContent, () => { if (myRun !== runId) return; current++; step(); });
+  };
+  setTimeout(step, 60);
+}
+playBtn.addEventListener('click', () => {
+  if (playing) { runId++; synth.cancel(); stopPlayerUI(); playerStatus.textContent = 'Paused'; }
+  else playFrom(current);
+});
+document.querySelector('#stop').addEventListener('click', () => { stopAll(); current = 0; playerStatus.textContent = 'Press play to listen'; });
+speedSelect.addEventListener('change', () => { if (playing) playFrom(current); });
+voiceSelect.addEventListener('change', () => { if (playing) playFrom(current); });
+
+highlightBtn.addEventListener('click', () => {
+  const on = highlightBtn.getAttribute('aria-pressed') !== 'true';
+  highlightBtn.setAttribute('aria-pressed', String(on));
+  highlightBtn.querySelector('span').textContent = on ? 'Hide highlighting' : 'Highlight expressions';
+  emailEl.classList.toggle('hl', on);
+  legend.hidden = !on;
+});
+toggleBtn.addEventListener('click', () => {
+  const on = toggleBtn.getAttribute('aria-pressed') !== 'true';
+  toggleBtn.setAttribute('aria-pressed', String(on));
+  toggleBtn.querySelector('span').textContent = on ? 'Hide annotations' : 'Show annotations';
+  emailEl.classList.toggle('annotations-off', !on);
+});
+
+const choiceWrap = document.querySelector('#model-choices');
+const modelButtons = models.map(m => {
+  const b = document.createElement('button');
+  b.className = 'topic';
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = ICONS[m.icon] + '<span>' + m.label + '<small>' + m.sub + '</small></span>';
+  b.addEventListener('click', () => { modelButtons.forEach(c => c.setAttribute('aria-pressed', String(c === b))); renderModel(m); });
+  choiceWrap.append(b);
+  return b;
+});
+modelButtons[0].click();
+
+/* ================= PRACTICE ================= */
+const completed = new Set();
+function updateProgress() {
+  document.querySelector('#bars').innerHTML = [0, 1, 2, 'writing'].map(k => '<div class="bar"><div style="width:100%;height:' + (completed.has(k) ? 100 : 0) + '%"></div></div>').join('');
+  document.querySelector('#progress-text').textContent = completed.size + ' / 4 activities done';
+}
+exercises.forEach((ex, index) => {
+  const box = document.createElement('section');
+  box.className = 'card activity';
+  box.setAttribute('aria-labelledby', 'ex-' + index);
+  box.innerHTML = '<div class="activity-head"><span class="num">' + String(index + 1).padStart(2, '0') + '</span><h3 id="ex-' + index + '">' + ex.title + '</h3><span class="ascore" hidden></span></div><p class="hint" style="margin:0 0 6px">' + ex.hint + '</p>' +
+    (ex.type === 'order' ? '<p class="hint" style="font-size:15.5px;margin:0 0 6px"><strong>Subject:</strong> Heating in Block B</p>' : '');
+  const pill = box.querySelector('.ascore');
+  const status = document.createElement('p');
+  status.className = 'feedback'; status.setAttribute('role','status');
+  const rows = ex.items.map(([prompt, options], item) => {
+    const row = document.createElement('div');
+    row.className = 'question';
+    const qid = 'q-' + index + '-' + item;
+    const state = {value:'', feedback:null, buttons:[], input:null};
+    if (ex.type === 'gap') {
+      const [a, b] = prompt.split('___');
+      row.innerHTML = '<p class="q-text" style="font-weight:500">' + a + '<input class="gap-input" id="' + qid + '" autocomplete="off" spellcheck="false" aria-label="Gap ' + (item + 1) + '">' + b + '</p><span class="feedback" aria-live="polite"></span>';
+      state.input = row.querySelector('input');
+      state.input.addEventListener('input', () => { state.value = state.input.value.trim().toLowerCase(); state.input.classList.remove('ok','ko'); state.feedback.textContent = ''; status.textContent = ''; });
+      state.input.addEventListener('keydown', e => { if (e.key === 'Enter') check.click(); });
+    } else {
+      row.innerHTML = '<p class="q-text" id="' + qid + '">' + (ex.type === 'order' ? '“' + prompt + '”' : prompt) + '</p><div class="opts" role="group" aria-labelledby="' + qid + '">' +
+        options.map(o => '<button class="opt' + (ex.type === 'order' ? ' round' : '') + '" aria-pressed="false" data-v="' + o.replace(/"/g,'&quot;') + '">' + o + '</button>').join('') + '</div><span class="feedback" aria-live="polite"></span>';
+      state.buttons = [...row.querySelectorAll('.opt')];
+      state.buttons.forEach(btn => btn.addEventListener('click', () => {
+        state.value = btn.dataset.v;
+        state.buttons.forEach(o => { o.setAttribute('aria-pressed', String(o === btn)); o.classList.remove('is-right','is-wrong'); });
+        state.feedback.textContent = ''; status.textContent = '';
+      }));
+    }
+    state.feedback = row.querySelector('.feedback');
+    box.append(row);
+    return state;
+  });
+  const controls = document.createElement('div');
+  controls.className = 'controls';
+  const check = document.createElement('button');
+  check.className = 'button'; check.textContent = 'Check answers';
+  const reset = document.createElement('button');
+  reset.className = 'secondary'; reset.textContent = 'Reset';
+  controls.append(check, reset, status);
+  box.append(controls);
+  check.addEventListener('click', () => {
+    let correct = 0, blank = 0;
+    rows.forEach((r, item) => {
+      const [, , answer, explanation] = ex.items[item];
+      const v = (r.value || '').toLowerCase();
+      const match = [].concat(answer).some(a => a.toLowerCase() === v);
+      if (!v) blank++; if (match) correct++;
+      if (r.input) { r.input.classList.toggle('ok', match); r.input.classList.toggle('ko', !!v && !match); }
+      r.buttons.forEach(b => { const chosen = b.getAttribute('aria-pressed') === 'true'; b.classList.toggle('is-right', chosen && match); b.classList.toggle('is-wrong', chosen && !match); });
+      r.feedback.className = 'feedback ' + (!v ? '' : match ? 'right' : 'wrong');
+      r.feedback.textContent = !v ? 'Try this one first.' : (match ? '✓ Correct. ' : '✗ Try again. ') + explanation;
+    });
+    pill.hidden = false;
+    pill.textContent = correct + ' / ' + rows.length;
+    status.textContent = blank ? blank + ' unanswered' : (correct === rows.length ? 'Perfect score! 🎉' : 'Change your answers and check again.');
+    if (!blank) { completed.add(index); updateProgress(); }
+  });
+  reset.addEventListener('click', () => {
+    rows.forEach(r => {
+      r.value = ''; r.feedback.textContent = '';
+      if (r.input) { r.input.value = ''; r.input.classList.remove('ok','ko'); }
+      r.buttons.forEach(b => { b.setAttribute('aria-pressed','false'); b.classList.remove('is-right','is-wrong'); });
+    });
+    pill.hidden = true; status.textContent = '';
+  });
+  document.querySelector('#exercises').append(box);
+});
+
+/* ================= YOUR TURN ================= */
+const draft = document.querySelector('#draft');
+const draftStatus = document.querySelector('#draft-status');
+const wordBar = document.querySelector('#word-bar');
+const sampleEl = document.querySelector('#sample');
+const checklist = [...document.querySelectorAll('#checklist input')];
+const taskBox = document.querySelector('#write-task-box');
+let task = writeTasks[0];
+const storeKey = () => 'informal-email-draft-' + task.id;
+
+const dotsWrap = document.querySelector('#task-dots');
+const taskDots = writeTasks.map((t, i) => {
+  const b = document.createElement('button');
+  b.className = 'task-dot';
+  b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = '<b>' + (i + 1) + '</b>' + t.short;
+  b.addEventListener('click', () => setTask(i));
+  dotsWrap.append(b);
+  return b;
+});
+function markDone() {
+  writeTasks.forEach((t, i) => {
+    let has = false;
+    try { has = (localStorage.getItem('informal-email-draft-' + t.id) || '').trim().split(/\s+/).length >= 60; } catch (e) {}
+    taskDots[i].classList.toggle('done', has);
+  });
+}
+function setTask(i, animate) {
+  task = writeTasks[i];
+  taskDots.forEach((d, n) => d.setAttribute('aria-pressed', String(n === i)));
+  document.querySelector('#write-icon').innerHTML = DOC_ICON;
+  document.querySelector('#write-label').textContent = 'Writing task ' + (i + 1) + ' of ' + writeTasks.length;
+  document.querySelector('#write-task').innerHTML = task.es;
+  task.plan.forEach((p, n) => document.querySelector('#plan-' + n).textContent = p);
+  draft.placeholder = 'Subject: …\n\n' + task.greet + '\n\nHow are things? …';
+  try { draft.value = localStorage.getItem(storeKey()) || ''; } catch (e) { draft.value = ''; }
+  draftStatus.textContent = '';
+  checklist.forEach(c => c.checked = false);
+  document.querySelector('#celebrate').hidden = true;
+  stopAll();
+  sampleEl.innerHTML = emailHTML(task.sample, false);
+  sampleEl.classList.add('hl');
+  if (hasTTS) {
+    const listen = document.createElement('div');
+    listen.style.cssText = 'padding:0 22px 18px';
+    const text = 'Subject: ' + task.sample.subject + '. ' + [...sampleEl.querySelectorAll('.s')].map(s => s.textContent).join(' ');
+    listen.innerHTML = '<button class="secondary" data-say="' + text.replace(/"/g,'&quot;') + '"><svg><use href="#i-speaker"/></svg>Listen to the sample</button>';
+    sampleEl.append(listen);
+  }
+  sampleEl.closest('details').open = false;
+  updateCount();
+  if (animate) { taskBox.classList.remove('flash'); void taskBox.offsetWidth; taskBox.classList.add('flash'); }
+}
+document.querySelector('#random-task').addEventListener('click', () => {
+  const cur = writeTasks.indexOf(task);
+  let n = cur;
+  while (n === cur) n = Math.floor(Math.random() * writeTasks.length);
+  setTask(n, true);
+});
+
+function countWords() { return (draft.value.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu) || []).length; }
+function updateCount() {
+  const n = countWords();
+  document.querySelector('#words').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'word' : 'words');
+  wordBar.style.width = Math.min(100, n / 220 * 100) + '%';
+  const good = n >= 180 && n <= 220;
+  wordBar.classList.toggle('good', good);
+  document.querySelector('#word-hint').textContent = n < 180 ? 'Target: 180–220' : good ? 'Great length ✓' : 'A bit long: try to cut';
+  buildPrompt();
+}
+draft.addEventListener('input', () => {
+  try { localStorage.setItem(storeKey(), draft.value); } catch (e) {}
+  draftStatus.textContent = '';
+  updateCount();
+  markDone();
+});
+document.querySelector('#download').addEventListener('click', () => {
+  if (!draft.value.trim()) { draftStatus.textContent = 'Write something before downloading your draft.'; draft.focus(); return; }
+  const url = URL.createObjectURL(new Blob([draft.value], {type:'text/plain;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Complaint_email_' + (writeTasks.indexOf(task) + 1) + '_' + task.id + '.txt';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.querySelector('#checklist').addEventListener('change', () => {
+  const all = checklist.every(i => i.checked);
+  if (all) completed.add('writing');
+  document.querySelector('#celebrate').hidden = !all;
+  updateProgress();
+});
+
+/* ================= AI PROMPTS ================= */
+let mode = 'correct';
+const modeButtons = [...document.querySelectorAll('.mode')];
+modeButtons.forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.mode;
+  modeButtons.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  buildPrompt();
+}));
+const aiLang = document.querySelector('#ai-lang');
+aiLang.addEventListener('change', buildPrompt);
+const promptBox = document.querySelector('#prompt-box');
+
+const MODES = {
+  correct:
+`WHAT I WANT:
+1. Tell me in 2–3 short sentences what I did well.
+2. Make a table of my mistakes with three columns: My text | Correction | Why (one short sentence). Include grammar, vocabulary, spelling and register (informal style).
+3. Check each requirement of the task with ✓ (done), ~ (partly) or ✗ (missing).
+4. Write a corrected version of my email. Change as little as possible and keep my ideas.
+5. Give me ONE thing to focus on next time.`,
+  hints:
+`WHAT I WANT:
+Do NOT correct my email and do NOT write a new version.
+1. Quote each phrase that has a problem and give me a short hint so I can fix it myself. Say the type of problem: grammar, vocabulary, spelling, register or structure.
+2. Tell me if any requirement of the task is missing, but don't write it for me.
+3. Then wait. When I send you my new version, check it again in the same way.`,
+  check:
+`WHAT I WANT:
+1. For each requirement of the task, write ✓ (done), ~ (partly) or ✗ (missing), with one short sentence of explanation.
+2. Tell me whether my email is clearly organised in paragraphs and uses a formal register.
+3. Tell me the TWO most important things I should improve, with one example for each.
+Do not rewrite my whole email.`
+};
+
+function buildPrompt() {
+  const text = draft.value.trim();
+  const n = countWords();
+  const lang = aiLang.value;
+  promptBox.textContent =
+`You are an English teacher. I am a Spanish military trainee preparing for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). Please help me with my informal email.
+
+THE TASK:
+${task.en}
+
+REQUIREMENTS:
+- An informal greeting with the first name and a friendly opening (for example ${task.greet} How are things?)
+- The first part of the task (Level 1)
+- The second part of the task, developed with details (Level 2)
+- 2–3 body paragraphs
+- A reason for ending, a reference to future contact, an informal sign-off (for example ${task.signoff}) and my first name
+- Informal but correct register: contractions are fine, but no text-message spelling (u, gonna, thx)
+- About 200 words (180–220)
+
+MY EMAIL (${n} words):
+"""
+${text || '[Paste your email here]'}
+"""
+
+${MODES[mode]}
+
+RULES: Be encouraging but honest. Use simple language (B1 level). Write your explanations in ${lang}. Do not add new ideas that I did not write.`;
+}
+
+async function copyText(text, statusEl) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select();
+    try { document.execCommand('copy'); } catch (err) { statusEl.textContent = 'Select the text and copy it manually.'; ta.remove(); return; }
+    ta.remove();
+  }
+  statusEl.textContent = '✓ Copied! Now paste it into an AI chat.';
+  setTimeout(() => { statusEl.textContent = ''; }, 4000);
+}
+document.querySelector('#copy-prompt').addEventListener('click', () => {
+  const st = document.querySelector('#copy-status');
+  if (!draft.value.trim()) { st.textContent = 'Write your email first. It will be added to the prompt.'; draft.focus(); return; }
+  copyText(promptBox.textContent, st);
+});
+
+const newTask =
+`You are an English teacher preparing me for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). I am a Spanish military trainee.
+
+Give me ONE new task to write an informal email, in the same style as this one:
+"Escribe un email a un amigo/a para invitarle a una fiesta de cumpleaños. Escribe una lista de las cosas que debe llevar (L1) y cuéntale el plan de la fiesta (L2)."
+
+Rules:
+- Write the task in Spanish, like the example, with the (L1) and (L2) parts.
+- Choose a realistic everyday situation (for example: news, an invitation, a favour, an apology, a trip, advice for a visitor).
+- Do not write the email for me. Wait for my answer.
+- When I send my email (about 200 words), give me feedback in English: what I did well, a table of mistakes (My text | Correction | Why), a check of each task requirement and of the structure (greeting, opening, L1, L2, closing, sign-off), and a corrected version that keeps my ideas.`;
+document.querySelector('#new-task-box').textContent = newTask;
+document.querySelector('#copy-new').addEventListener('click', () => copyText(newTask, document.querySelector('#copy-new-status')));
+
+setTask(0);
+markDone();
+updateProgress();
+showPage();
+</script>
+</body>
+</html>
