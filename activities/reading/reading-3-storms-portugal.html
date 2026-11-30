@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading 3: Record storms in Portugal · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+
+.hero{height:auto;padding-bottom:26px}
+.hero h1{font-size:clamp(30px,4vw,48px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(54px,8vw,86px);line-height:1;width:clamp(90px,12vw,130px);height:clamp(90px,12vw,130px);border-radius:50%;background:rgb(255 255 255 / .6);display:grid;place-items:center;flex:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;padding:28px 0 10px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.paper{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:24px 26px;position:sticky;top:16px;box-shadow:0 8px 24px rgb(34 25 47 / .06)}
+@media (max-width:900px){.paper{position:static}}
+.paper .mast{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--color-text);padding-bottom:8px;margin-bottom:14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700)}
+.paper h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 14px;font-weight:700}
+.paper .txt{font-family:"Source Serif 4",Georgia,serif;font-size:19.5px;line-height:1.75}
+.sent{transition:background .3s;border-radius:4px;padding:1px 0}
+.sent.hl{background:var(--gold-100);box-shadow:0 0 0 3px var(--gold-100);outline:2px solid color-mix(in srgb,var(--gold) 50%,transparent)}
+.vw{border-bottom:2px dotted var(--color-neutral-400)}
+.vw.hl{background:var(--teal-100);color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+.paper .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--color-neutral-700)}
+.qcard{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.qcard .qtype{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--color-accent-100);color:var(--color-accent-700);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.qcard .stem{font-size:20px;font-weight:700;margin:0 0 14px;line-height:1.35}
+.mc{display:grid;gap:10px}
+.mc button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);border-radius:14px;padding:11px 14px;font-size:16.5px;line-height:1.4}
+.mc button:hover:not(:disabled){border-color:var(--color-text);background:var(--color-surface)}
+.mc .let{width:34px;height:34px;border-radius:50%;background:var(--color-surface);display:grid;place-items:center;font-weight:800}
+.mc button.ok{border-color:var(--teal);background:var(--teal-100)}
+.mc button.ok .let{background:var(--teal);color:#fff}
+.mc button.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.mc button.ko .let{background:var(--color-accent);color:#fff}
+.mc button:disabled{cursor:default;opacity:1;color:var(--color-text)}
+.mc .exp{grid-column:2;font-size:14.5px;color:var(--color-neutral-700);margin-top:2px}
+.verdict{margin:14px 0 0;padding:12px 16px;border-radius:14px;font-weight:700}
+.verdict.vgood{background:var(--teal-100);color:var(--teal)}
+.verdict.vbad{background:var(--color-accent-100);color:var(--color-accent-700)}
+.vgrid{display:grid;gap:12px;margin-top:6px}
+.vq{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--color-bg)}
+.vq p{margin:0 0 10px;font-size:16.5px}
+.vq .opts{display:flex;flex-wrap:wrap;gap:8px}
+.vq .opt{font:inherit;font-size:15px;padding:6px 13px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text)}
+.vq .opt:hover:not(:disabled){border-color:var(--color-text)}
+.vq .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.vq .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.vq .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700);display:grid;gap:3px}
+.navrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:22px 0 30px}
+.timerline{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--color-neutral-700);margin-bottom:14px;flex-wrap:wrap}
+.timerline b{font-variant-numeric:tabular-nums;color:var(--color-text)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="230" fill="url(#sky)"/>
+    <path d="M0 200 C 250 180, 500 210, 700 196 S 1000 180, 1200 200 L1200 230 L0 230Z" fill="#e8705f"/>
+  </svg>
+  <div class="wrap">
+    <span class="bigem" aria-hidden="true">🌧️</span>
+    <div>
+      <a class="back" href="/#reading">← SLP Prep Room · Reading</a>
+      <h1>Reading 3: Record storms in Portugal</h1>
+      <p>Current affairs · Environment · SLP 2 reading practice · 1 exam question + vocabulary</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="layout">
+    <article class="paper" aria-label="Text">
+      <div class="mast"><span>📰 Environment</span><span>18 November 2026</span></div>
+      <h2>Storms Bruna and Charles break weather records</h2>
+      <div class="txt" id="txt"><span class="sent" data-s="0">Two Atlantic storms, Bruna and Charles, broke several weather records in Portugal in early November.</span> <span class="sent" data-s="1">According to the national weather institute, IPMA, the storms hit <span class="vw" data-v="v3">mainland</span> Portugal and the island of Madeira between 7 and 12 November, bringing record rainfall and <span class="vw" data-v="v1">wind gusts</span> for the month.</span> <span class="sent" data-s="2">On Madeira, one weather station measured more than 500 millimetres of rain in just 24 hours, a national record.</span> <span class="sent" data-s="3">Hundreds of flights were cancelled, and in Lisbon, the Web Summit technology conference had to stop for a day.</span> <span class="sent" data-s="4">However, Storm Charles was less destructive than the government had <span class="vw" data-v="v2">feared</span>.</span></div>
+      <div class="meta"><span>95 words · Based on reporting by <a href="https://www.euronews.com/2026/11/18/storms-bruna-and-charles-bring-record-rain-and-winds-to-portugal-and-madeira" target="_blank" rel="noopener">Euronews</a> · <a href="https://www.portugalresident.com/more-storms-heading-for-portugal-after-charles-defies-forecasts/" target="_blank" rel="noopener">Portugal Resident</a></span><button type="button" class="btn btn-secondary" id="listen" style="min-height:34px;padding:3px 14px;font-size:13.5px">🔊 Listen</button></div>
+    </article>
+    <div style="display:grid;gap:18px">
+      <div class="timerline"><span>⏱️ Exam pace: about <b>1½ minutes</b> per text.</span><button type="button" class="btn btn-secondary" id="tbtn" style="min-height:32px;padding:2px 12px;font-size:13.5px">Start timer</button><b id="tval"></b></div>
+      <section class="qcard" aria-labelledby="qstem">
+        <span class="qtype">🎯 Exam question · <span id="qtype"></span></span>
+        <p class="stem" id="qstem"></p>
+        <div class="mc" id="mc"></div>
+        <div id="verdict"></div>
+      </section>
+      <div class="tip" style="margin:0"><span class="ico">💡</span><div><small>Exam tip</small><span id="tip"></span></div></div>
+      <section class="qcard">
+        <span class="qtype" style="background:var(--teal-100);color:var(--teal)">📚 Vocabulary from the text</span>
+        <p class="note" style="margin:0 0 10px">The words are <span style="border-bottom:2px dotted var(--color-neutral-400)">underlined</span> in the text. When you answer, they light up.</p>
+        <div class="vgrid" id="vgrid"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px"><span class="score">Score: <span id="score"></span></span><button type="button" class="btn btn-secondary" id="again" style="min-height:38px">↺ Try again</button></div>
+      </section>
+    </div>
+  </div>
+  <div class="navrow"><a class="btn btn-secondary" href="reading-2-us-midterm-elections.html">← Reading 2</a><a class="btn btn-primary" href="reading-4-antibiotic-resistance.html">Reading 4 →</a></div>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Reading · Text written for this site from real news reports (sources linked above).</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// highlight the tab of the section in view
+(function(){const tabs=[...document.querySelectorAll('.tab[href^="#"]')];if(!tabs.length||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+en.target.id));const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.scrollIntoView&&on.parentElement.scrollWidth>on.parentElement.clientWidth){on.parentElement.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}})},{rootMargin:'-40% 0px -55% 0px'});
+tabs.forEach(t=>{const s=document.querySelector(t.getAttribute('href'));if(s)io.observe(s)})})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+const D={"q": {"type": "Inference", "stem": "What does the last sentence suggest?", "opts": [["The government had expected a worse situation.", "Correct. If the storm was <b>less destructive than the government had feared</b>, the government was preparing for something worse."], ["Storm Charles caused more damage than expected.", "It's the opposite: it was <b>less</b> destructive than expected."], ["Storm Charles did not reach Lisbon.", "The text says the Web Summit in Lisbon had to stop, so the storm did affect the city."], ["Storm Charles was weaker than Storm Bruna.", "The text doesn't compare the two storms."]], "a": 0, "hl": [4]}, "vocab": [{"id": "v1", "q": "<b>Wind gusts</b> are…", "opts": ["long periods without wind", "sudden, strong blows of wind", "winds from the sea", "weather warnings"], "a": 1, "es": "wind gust = racha de viento", "why": "You often hear it in weather forecasts: <i>gusts of up to 100 km/h</i>."}, {"id": "v2", "q": "“less destructive than the government had <b>feared</b>”. Here <i>feared</i> means…", "opts": ["hoped", "been afraid of", "reported", "forgotten"], "a": 1, "es": "fear = temer", "why": "<i>Fear</i> can be a noun (<i>miedo</i>) or a verb (<i>temer</i>)."}, {"id": "v3", "q": "“<b>mainland</b> Portugal” is…", "opts": ["the capital, Lisbon", "the islands of Portugal", "the part of Portugal that is not an island", "the coast of Portugal"], "a": 2, "es": "mainland = territorio continental, la península", "why": "<i>Mainland Spain</i> = la España peninsular, as opposed to the Balearic and Canary Islands."}], "tip": "Inference questions ask what the text <b>suggests</b>, not what it says directly. Your answer must be a logical conclusion from the text, not your opinion or general knowledge."};
+const L='ABCD';
+let got=0,total=1+D.vocab.length;
+const paint=()=>{$('score').textContent=`${got} / ${total}`};
+function clearHl(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'))}
+function renderAll(){
+  got=0;paint();clearHl();$('verdict').innerHTML='';
+  $('qtype').textContent=D.q.type;$('qstem').textContent=D.q.stem;$('tip').innerHTML=D.tip;
+  $('mc').innerHTML=D.q.opts.map(([t],i)=>`<button type="button" data-i="${i}"><span class="let">${L[i]}</span><span>${esc(t)}</span></button>`).join('');
+  $('vgrid').innerHTML=D.vocab.map((v,i)=>`<div class="vq" data-i="${i}"><p><b>${i+1}.</b> ${v.q}</p><div class="opts">${v.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+}
+$('mc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const pick=+b.dataset.i,ok=pick===D.q.a;
+  $('mc').querySelectorAll('button').forEach((x,i)=>{x.disabled=true;x.classList.toggle('ok',i===D.q.a);if(i===pick&&!ok)x.classList.add('ko');x.insertAdjacentHTML('beforeend',`<span class="exp">${i===D.q.a?'✅ ':'❌ '}${D.q.opts[i][1]}</span>`)});
+  if(ok)got++;paint();
+  $('verdict').innerHTML=`<div class="verdict ${ok?'vgood':'vbad'}">${ok?'✅ Well done! ':'❌ Not this time. '}The answer is <b>${L[D.q.a]}</b>. Look at the highlighted sentence in the text.</div>`;
+  D.q.hl.forEach(s=>{const el=document.querySelector(`.sent[data-s="${s}"]`);if(el)el.classList.add('hl')});
+  const first=document.querySelector('.sent.hl');if(first&&innerWidth<=900)first.scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('vgrid').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.vq');if(box.dataset.done)return;box.dataset.done=1;
+  const v=D.vocab[+box.dataset.i],j=+b.dataset.j;box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===v.a)o.classList.add('ok')});
+  if(j===v.a)got++;else b.classList.add('ko');paint();
+  const w=box.querySelector('.why');w.innerHTML=`<span>${j===v.a?'✅':'❌'} ${v.why}</span><span class="es">${esc(v.es)}</span>`;w.hidden=false;
+  document.querySelectorAll(`.vw[data-v="${v.id}"]`).forEach(x=>x.classList.add('hl'));
+});
+$('again').onclick=renderAll;
+$('listen').addEventListener('click',function(){speak($('txt').textContent,this)});
+let tid=null,secs=0;$('tbtn').onclick=()=>{if(tid){clearInterval(tid);tid=null;$('tbtn').textContent='Start timer';return}secs=0;$('tval').textContent='0:00';$('tbtn').textContent='Stop';tid=setInterval(()=>{secs++;$('tval').textContent=`${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;$('tval').style.color=secs>90?'var(--color-accent-700)':''},1000)};
+renderAll();
+</script>
+</body>
+</html>
