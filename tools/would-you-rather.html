@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Would you rather…? · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/* Game */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.table{background:var(--color-surface);border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2.4vw,26px)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.wyr-title{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0}
+.count{font-size:14px;font-weight:700;color:var(--color-neutral-700)}
+.duel{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.side{position:relative;border:0;border-radius:22px;padding:22px 20px 18px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;transition:transform .25s,box-shadow .25s,opacity .25s;color:#22192f}
+.side.a{background:linear-gradient(160deg,#ffb199,#ff7a52)}
+.side.b{background:linear-gradient(160deg,#a9e4dc,#3fb3a6)}
+.side:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgb(34 25 47 / .15)}
+.side .pic{font-size:clamp(64px,9vw,96px);line-height:1;width:clamp(110px,14vw,150px);height:clamp(110px,14vw,150px);border-radius:50%;background:rgb(255 255 255 / .55);display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgb(0 0 0 / .06)}
+.side .txt{font-size:clamp(19px,2.2vw,25px);font-weight:700;line-height:1.25;max-width:22ch}
+.side .lab{position:absolute;top:12px;left:14px;font-size:13px;font-weight:800;letter-spacing:.08em;background:rgb(255 255 255 / .7);border-radius:999px;padding:1px 10px}
+.side.chosen{box-shadow:0 0 0 5px var(--color-text);transform:scale(1.02)}
+.side.dim{opacity:.45;transform:scale(.97)}
+.or{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:var(--color-text);color:var(--color-bg);display:grid;place-items:center;font-weight:800;font-size:20px;z-index:2;border:5px solid var(--color-surface)}
+.deal{animation:deal .45s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes deal{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}}
+.votes{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.votes button{border:0;background:rgb(255 255 255 / .75);color:#22192f;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
+.under{display:grid;grid-template-columns:1fr auto;gap:14px;margin-top:14px;align-items:stretch}
+.prompt{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:14px 18px;display:grid;gap:8px}
+.prompt .row{display:flex;gap:10px;align-items:flex-start}
+.prompt .row span:first-child{font-size:20px;line-height:1.4;flex:none}
+.starter{font-size:18px;font-weight:600}
+.starter b{color:var(--color-accent-700)}
+.timer{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:170px}
+.ring{position:relative;width:86px;height:86px}
+.ring svg{width:86px;height:86px;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:22px}
+.ring.end .t{color:var(--color-accent-700)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center}
+.controls .btn-primary{font-size:17px;padding:10px 28px;min-height:50px}
+.kbd{font-size:13px;color:var(--color-neutral-700);text-align:center;margin-top:8px}
+.challenge{display:none}
+.lvlup .challenge{display:flex}
+.challenge b{color:var(--plum)}
+@media (max-width:640px){.duel{grid-template-columns:1fr}.side{min-height:190px;flex-direction:row;text-align:left;justify-content:flex-start;padding:18px}.side .pic{width:96px;height:96px;font-size:58px;flex:none}.side .lab{top:8px;left:auto;right:10px}.or{top:50%}.under{grid-template-columns:1fr}.timer{flex-direction:row;justify-content:space-between}}
+/* How to play */
+.mode{display:flex;gap:14px;align-items:flex-start}
+.mode .em{font-size:40px;line-height:1;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:var(--color-accent-100);flex:none}
+.mode h3{font-size:19px;margin-bottom:4px}
+.mode p{font-size:15.5px}
+/* Language */
+.gram{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:22px}
+.gram .card{border-top:6px solid var(--color-accent)}
+.gram .card:nth-child(2){border-top-color:var(--teal)}
+.gram .card:nth-child(3){border-top-color:var(--plum)}
+.formula{font-size:19px;font-weight:800;margin:4px 0 10px;line-height:1.35}
+.formula i{font-style:normal;background:var(--color-accent-100);color:var(--color-accent-700);padding:0 6px;border-radius:6px}
+.ex{font-size:16px;margin:0 0 4px}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.phr .card h3{display:flex;align-items:center;gap:10px}
+.phr .card h3 span{font-size:28px}
+.phr ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.phr li{display:grid;grid-template-columns:1fr auto;gap:0 6px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.phr li:last-child{border-bottom:0}
+.phr li .en{font-weight:600}
+.phr li .es{grid-column:1}
+.phr li .say{grid-row:1/span 2;grid-column:2}
+.model{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.model .card p{font-size:17.5px;line-height:1.75}
+.model mark.r{background:var(--teal-100);color:var(--teal)}
+.model mark.c{background:var(--plum-100);color:var(--plum)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:20px;height:12px;border-radius:4px;display:inline-block}
+@media (max-width:760px){.model{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="230" fill="url(#sky)"/>
+    <circle cx="1050" cy="70" r="38" fill="#ffe3a3"/>
+    <path d="M0 190 C 250 170, 500 200, 700 186 S 1000 170, 1200 190 L1200 230 L0 230Z" fill="#e8705f"/>
+    <path d="M760 230 C 800 200, 820 190, 845 175 L 870 175 C 880 190, 900 205, 960 230Z" fill="#ffe3d6" opacity=".9"/>
+    <path d="M845 175 C 800 150, 760 140, 700 140 M870 175 C 920 150, 980 140, 1040 142" stroke="#ffe3d6" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/>
+    <g>
+      <rect x="852" y="70" width="10" height="120" rx="3" fill="#22192f"/>
+      <g class="float"><path d="M760 70 h86 v34 h-86 l-18 -17z" fill="#22192f"/><text x="796" y="94" font-family="Lexend,sans-serif" font-weight="800" font-size="18" fill="#ffd9cc" text-anchor="middle">THIS</text></g>
+      <g class="float2"><path d="M868 108 h86 l18 17 l-18 17 h-86z" fill="#fff"/><text x="912" y="131" font-family="Lexend,sans-serif" font-weight="800" font-size="18" fill="#22192f" text-anchor="middle">THAT</text></g>
+    </g>
+    <g font-family="Lexend,sans-serif" font-weight="800" fill="#22192f" opacity=".85">
+      <text x="640" y="80" font-size="54" class="float2">?</text>
+      <text x="1110" y="160" font-size="40" class="float">?</text>
+      <text x="1000" y="60" font-size="26" fill="#fff" class="float">?</text>
+    </g>
+  </svg>
+  <div class="wrap">
+    <a class="back" href="/">← SLP Prep Room</a>
+    <h1>Would you rather…?</h1>
+    <p>90 dilemmas to practise choosing, justifying and asking follow-up questions · Speaking · SLP 2</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#play">🎲 Play</a>
+  <a class="tab" href="#how">👥 How to play</a>
+  <a class="tab" href="#language">💬 Useful language</a>
+  <a class="tab" href="#model">🎧 Model answer</a>
+  <a class="tab" href="#practice">✅ Grammar check</a>
+</div></nav>
+<main class="wrap">
+
+<section class="sec" id="play">
+  <div class="filters" id="filters" role="group" aria-label="Topics"></div>
+  <div class="table" id="table">
+    <div class="toprow">
+      <h2 class="wyr-title">Would you rather…</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="count" id="count"></span>
+        <button type="button" class="btn btn-secondary" id="lvl" aria-pressed="false" style="min-height:38px;padding:5px 14px;font-size:14px">⚡ SLP 2 challenge</button>
+        <button type="button" class="btn btn-secondary" id="votebtn" aria-pressed="false" style="min-height:38px;padding:5px 14px;font-size:14px">🙋 Class vote</button>
+      </div>
+    </div>
+    <div class="duel" id="duel"></div>
+    <div class="under">
+      <div class="prompt" aria-live="polite">
+        <div class="row"><span>🗣️</span><div class="starter" id="starter">Click the option you prefer.</div></div>
+        <div class="row"><span>❓</span><div><b>Your partner asks:</b> <span id="follow"></span></div></div>
+        <div class="row challenge"><span>⚡</span><div><b>Challenge:</b> <span id="chal"></span></div></div>
+      </div>
+      <div class="timer">
+        <div class="ring" id="ring"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="37" fill="none" stroke="var(--color-neutral-300)" stroke-width="8"/><circle id="arc" cx="43" cy="43" r="37" fill="none" stroke="var(--color-accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="232.5" stroke-dashoffset="0"/></svg><div class="t" id="tt">1:00</div></div>
+        <div style="display:flex;gap:6px"><button type="button" class="btn btn-secondary" id="tgo" style="min-height:36px;padding:4px 14px;font-size:14px">▶ Start</button><button type="button" class="btn btn-secondary" id="treset" aria-label="Reset timer" style="min-height:36px;padding:4px 12px;font-size:14px">↺</button></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn btn-secondary" id="prev">← Back</button>
+      <button type="button" class="btn btn-primary" id="next">Next dilemma →</button>
+      <button type="button" class="btn btn-secondary" id="shuffle">🔀 Shuffle</button>
+    </div>
+    <div class="kbd">Tip: press <b>Space</b> or <b>→</b> for the next dilemma, <b>A</b> or <b>B</b> to choose.</div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">How to play</h2><p class="intro">The rule is simple: you <b>must</b> choose, even if you like both options (or hate both!). Then you justify your choice.</p></div></div>
+  <div class="tip"><span class="ico">🎯</span><div><small>Why this helps in the exam</small>In the SLP 2 speaking interview you need to <b>give an opinion, support it with reasons and examples</b>, and keep talking for a while. A one-word answer is never enough: “A city.” ❌ → “I'd rather live in a city, mainly because…” ✅</div></div>
+  <div class="grid">
+    <div class="card mode"><span class="em">👥</span><div><h3>In pairs</h3><p>Student A reads the dilemma and chooses. Give at least <b>two reasons</b>. Student B asks the follow-up question on the screen, then swap roles.</p></div></div>
+    <div class="card mode"><span class="em">🙋</span><div><h3>Whole class vote</h3><p>Turn on <b>Class vote</b>. Everybody votes, then one person from each side defends their choice. Can you make anyone change sides?</p></div></div>
+    <div class="card mode"><span class="em">😈</span><div><h3>Devil's advocate</h3><p>Defend the option you <b>didn't</b> choose. It's harder, and it's great practice for finding arguments quickly.</p></div></div>
+    <div class="card mode"><span class="em">⏱️</span><div><h3>Exam mode</h3><p>Start the timer and speak for <b>one minute</b> without stopping: choice → reasons → example → disadvantage → conclusion.</p></div></div>
+    <div class="card mode"><span class="em">⚡</span><div><h3>Speed round</h3><p>20 seconds per dilemma. No thinking time, just choose and give one quick reason. Great as a warm-up.</p></div></div>
+    <div class="card mode"><span class="em">✍️</span><div><h3>Write your own</h3><p>Invent three new dilemmas for your classmates. The best ones are difficult: both options should be good (or both bad!).</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="language">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Useful language</h2><p class="intro">The grammar of preferences, and phrases to justify, hesitate and ask follow-up questions. Click 🔊 to listen.</p></div></div>
+  <div class="gram">
+    <div class="card"><div class="kicker">Would rather</div><div class="formula">I'd rather + <i>verb</i> (than + <i>verb</i>)</div>
+      <p class="ex">I'd rather <b>stay</b> at home than <b>go</b> out tonight.</p><p class="es">Prefiero quedarme en casa que salir esta noche.</p>
+      <p class="note" style="margin-top:8px">No <b>to</b> after <i>would rather</i>: <span class="bad">I'd rather to go</span> → <span class="good">I'd rather go</span>. “I'd” = I would.</p></div>
+    <div class="card"><div class="kicker" style="color:var(--teal)">Would prefer</div><div class="formula">I'd prefer + <i>to + verb</i> (rather than + <i>verb</i>)</div>
+      <p class="ex">I'd prefer <b>to work</b> from home rather than <b>commute</b> every day.</p><p class="es">Preferiría trabajar desde casa en lugar de desplazarme cada día.</p>
+      <p class="note" style="margin-top:8px">Here you <b>need</b> <i>to</i>. It's a little more formal than <i>would rather</i>.</p></div>
+    <div class="card"><div class="kicker" style="color:var(--plum)">Prefer (in general)</div><div class="formula">I prefer + <i>-ing / noun</i> + to + <i>-ing / noun</i></div>
+      <p class="ex">I prefer <b>trains</b> to <b>planes</b>. / I prefer <b>walking</b> to <b>driving</b>.</p><p class="es">Prefiero los trenes a los aviones. / Prefiero caminar a conducir.</p>
+      <p class="note" style="margin-top:8px">Use it for general tastes. Careful: <span class="bad">I prefer trains than planes</span> → <span class="good">to planes</span>.</p></div>
+  </div>
+  <div class="phr" id="phr"></div>
+  <h3 style="margin-top:26px">⚠️ Typical mistakes</h3>
+  <div class="mist" id="mist"></div>
+</section>
+
+<section class="sec" id="model">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Model answer</h2><p class="intro">Listen to a one-minute answer. Notice how it is organised: choice → reasons → example → disadvantage → conclusion.</p></div></div>
+  <div class="model">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px"><div class="kicker">Would you rather work from home every day or work in an office with your colleagues?</div><button type="button" class="btn btn-secondary" id="playModel" style="flex:none">🔊 Listen</button></div>
+      <p id="modelText"><mark class="c">That's a tough one, but</mark> <mark>I think I'd rather</mark> work in an office with my colleagues. <mark class="r">The main reason is that</mark> I'm quite a sociable person, and I need to talk to people during the day. <mark class="r">On top of that,</mark> it's much easier to solve problems face to face. <mark class="r">For example,</mark> last year I worked from home for two months and I felt a bit isolated. <mark class="c">Having said that,</mark> I'd miss the time I save when I don't commute. <mark class="c">If I lived very far from work,</mark> I might change my mind. <mark>But all in all,</mark> the office is the better option for me.</p>
+      <div class="legend"><span><i style="background:var(--color-accent-200)"></i>choosing &amp; concluding</span><span><i style="background:var(--teal-100);outline:1px solid var(--teal)"></i>reasons &amp; examples</span><span><i style="background:var(--plum-100);outline:1px solid var(--plum)"></i>hesitating &amp; admitting the other side</span></div>
+    </div>
+    <div class="card">
+      <h3>The 5-step recipe 🍳</h3>
+      <ol style="margin:0;padding-left:22px;display:grid;gap:8px">
+        <li><b>Choose clearly.</b> “I'd rather…” / “I'd go for…”</li>
+        <li><b>Reason 1.</b> “The main reason is that…”</li>
+        <li><b>Reason 2 + example.</b> “On top of that… For example, …”</li>
+        <li><b>Show the other side.</b> “Having said that, I'd miss…”</li>
+        <li><b>Conclude.</b> “All in all, … is the better option for me.”</li>
+      </ol>
+      <div class="tip" style="margin:16px 0 0"><span class="ico">💡</span><div><small>Teacher's tip</small>Mentioning a disadvantage of your own choice doesn't make your answer weaker: it shows you can see both sides. That is exactly what SLP 2 asks for.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Grammar check</h2><p class="intro">Choose the correct option. You'll see the explanation straight away.</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+
+<script>
+/*COMMON_JS*/
+const CATS={all:['🎲','All topics'],life:['🏠','Everyday life'],work:['💼','Work & study'],travel:['✈️','Travel'],tech:['📱','Technology'],money:['💶','Money'],health:['🏃','Health & sport'],fun:['🦄','Just for fun'],big:['🌍','Big questions']};
+// [category, emoji A, option A, emoji B, option B, follow-up (optional)]
+const D=[
+['life','🏙️','live in a big city','🏡','live in a small village','What would you miss most about the other place?'],
+['life','🌅','get up at 6 a.m. every day','🌙','go to bed at 2 a.m. every night','When do you have the most energy?'],
+['life','🐶','have a dog','🐱','have a cat','Did you have a pet when you were a child?'],
+['life','☀️','have summer all year','❄️','have winter all year','What would you do on a typical weekend?'],
+['life','🏖️','live by the sea','⛰️','live in the mountains','Where did you spend your holidays as a child?'],
+['life','🍳','cook every meal yourself','🥡','never cook again and order everything','How much would that cost you per month?'],
+['life','📺','give up series and films for a year','🎵','give up music for a year','What would you do with your free time instead?'],
+['life','🧹','clean the house every day','🧺','do all the washing and ironing','Who does the housework in your home?'],
+['life','🚲','cycle everywhere','🚌','use public transport everywhere','What is transport like in your town?'],
+['life','🏰','live in a huge house far from everything','🏢','live in a tiny flat in the city centre','How would your daily routine change?'],
+['life','🎉','have a big birthday party','🍽️','have a quiet dinner with two friends','How did you celebrate your last birthday?'],
+['life','👨‍👩‍👧','live with your parents until you are 35','🧳','live alone from the age of 18','At what age did you leave home?'],
+['life','📚','read only paper books','📱','read only on screens','What was the last thing you read for fun?'],
+['life','🎄','spend the holidays with your family','👫','spend the holidays with your friends','How do you usually spend the Christmas holidays?'],
+['work','💻','work from home every day','🏢','work in an office with your colleagues','What do you need to be productive?'],
+['work','💶','have a boring job with a great salary','😊','have an exciting job with a normal salary','How important is money for you in a job?'],
+['work','📅','work four long days a week','🗓️','work five short days a week','What would you do with a three-day weekend?'],
+['work','👑','be the boss','🤝','be part of a great team','What makes a good boss?'],
+['work','🌍','work abroad for five years','🏠','work in your hometown forever','Which country would you choose?'],
+['work','🎤','give a presentation to 200 people','📝','write a 20-page report','How do you feel when you speak in public?'],
+['work','🎓','study something you love with few jobs','📈','study something you don\'t like with lots of jobs','What did you want to be when you were a child?'],
+['work','📞','answer phone calls all day','📧','answer emails all day','Do you prefer calling or writing?'],
+['work','🧑‍🏫','have a strict teacher who is excellent','😄','have a friendly teacher who is just OK','Who was your best teacher and why?'],
+['work','🏝️','have longer holidays','💰','have a higher salary','How many days of holiday is ideal?'],
+['work','🌙','work nights and have the day free','☀️','work from 9 to 5','Have you ever worked at night?'],
+['work','🧽','share an office with a very tidy colleague who talks all day','🤫','share an office with a silent colleague who is very messy','What annoys you most at work?'],
+['work','🧠','learn a new skill on your own','👥','learn it in a group with a teacher','How do you learn best?'],
+['travel','✈️','travel by plane','🚆','travel by train','What is the longest journey you have ever made?'],
+['travel','🏕️','go camping','🏨','stay in a luxury hotel','Tell me about the best place you have ever stayed.'],
+['travel','🗺️','plan every detail of a trip','🎒','travel with no plan at all','Has a trip ever gone wrong for you?'],
+['travel','🌴','visit a tropical island','🏛️','visit a historic city','Which place would you choose exactly?'],
+['travel','👯','travel with a big group of friends','🚶','travel alone','What are the risks of travelling alone?'],
+['travel','🚗','go on a road trip','🛳️','go on a cruise','Who would you take with you?'],
+['travel','🇪🇺','visit every country in Europe','🌏','visit one country on every continent','Which country is top of your list?'],
+['travel','🎒','travel with only a small backpack','🧳','travel with three big suitcases','What do you always pack?'],
+['travel','🌋','see a volcano erupt','🌌','see the northern lights','What is the most beautiful thing you have seen in nature?'],
+['travel','📸','take hundreds of photos on holiday','👀','take no photos and just enjoy the moment','Do you ever look at your old holiday photos?'],
+['travel','🏔️','go skiing in winter','🏄','go surfing in summer','Have you tried either of them?'],
+['tech','📵','live without your phone for a month','🌐','live without the internet for a month','How many hours a day do you use your phone?'],
+['tech','🤖','have a robot that cleans the house','🚘','have a car that drives itself','Would you trust a self-driving car?'],
+['tech','📲','never use social media again','▶️','never watch videos online again','Which apps do you use most?'],
+['tech','🔋','have a phone battery that never dies','📶','have free, fast Wi-Fi everywhere','When did your battery last let you down?'],
+['tech','🎙️','only send voice messages','⌨️','only send text messages','What annoys you about voice messages?'],
+['tech','✨','let AI write all your emails','✍️','write every email yourself','What do you use AI for?'],
+['tech','🖼️','lose all the photos on your phone','📇','lose all your phone contacts','Do you make copies of your files?'],
+['tech','🥽','live in a perfect virtual world','🌳','live in a world without technology','What would you miss about the real world?'],
+['tech','⏪','live 100 years ago','⏩','live 100 years in the future','What invention could you not live without?'],
+['money','💶','win €1 million today','📆','get €3,000 every month for the rest of your life','What would you buy first?'],
+['money','🏠','spend a big prize on a house','🌍','spend it on travelling the world','Is it better to rent or to buy?'],
+['money','🐷','save half of your salary','🛍️','spend it and enjoy life now','Are you good at saving?'],
+['money','🎁','receive a surprise present','💵','receive the money to buy what you want','What is the best present you have ever received?'],
+['money','🤝','lend money to a friend','🙅','say no and risk the friendship','Has anybody ever not paid you back?'],
+['money','🏎️','have an expensive car','🏝️','have an expensive holiday every year','What is worth spending money on?'],
+['money','💡','start your own business','🏛️','have a safe job in a big company','What kind of business would you start?'],
+['money','🎰','have a 50% chance of winning €100,000','✅','get €20,000 for sure','Do you like taking risks?'],
+['money','🧾','pay with cash only','💳','pay with your card or phone only','How do you usually pay?'],
+['health','🚶','walk 15,000 steps every day','🛋️','rest completely every weekend','How active is your typical day?'],
+['health','🏃','run a marathon','🏊','swim five kilometres','What is the hardest physical challenge you have done?'],
+['health','🍰','never eat dessert again','🍟','never eat fried food again','What is your favourite dish?'],
+['health','🏋️','go to the gym for 30 minutes every day','🥾','go hiking for five hours once a week','How do you keep fit?'],
+['health','☕','give up coffee','🍫','give up chocolate','How many coffees do you have a day?'],
+['health','😴','sleep ten hours a night','⚡','only need four hours of sleep and feel great','What would you do with the extra hours?'],
+['health','⚽','play a team sport','🧘','do an individual sport','Which sports did you play at school?'],
+['health','🏆','be a famous athlete','🎬','be a famous actor','What is the downside of being famous?'],
+['health','🌧️','exercise outdoors in the rain','🏟️','exercise in a crowded gym','Where do you prefer to train?'],
+['health','🥦','eat the same healthy meal every day','🎲','eat whatever you want but never choose','How healthy is your diet?'],
+['fun','🦸','be able to fly','🫥','be invisible','What is the first thing you would do?'],
+['fun','🏺','travel to the past','🚀','travel to the future','Which year would you visit?'],
+['fun','🐬','be able to talk to animals','🗣️','speak every human language','Which animal would you talk to first?'],
+['fun','🧠','read people\'s minds','🔮','see the future','Would it make you happier?'],
+['fun','🎤','sing like a professional','💃','dance like a professional','Do you sing or dance at parties?'],
+['fun','🦖','meet a dinosaur','👽','meet an alien','What would you ask the alien?'],
+['fun','🏝️','be stuck on an island alone','😬','be stuck on an island with someone you don\'t like','What three things would you take?'],
+['fun','🕵️','always know when someone is lying','🎭','be able to lie perfectly','Is it ever OK to lie?'],
+['fun','🥶','always feel a bit cold','🥵','always feel a bit hot','Which season do you like most?'],
+['fun','😂','live in a comedy film','🧙','live in a fantasy film','What is your favourite film?'],
+['fun','🤳','be famous on the internet','🕶️','be completely unknown but rich','Would you like to be an influencer?'],
+['fun','🔁','repeat the same day forever','⏭️','skip the next ten years of your life','Which day would you choose to repeat?'],
+['fun','🐌','be twice as slow','🐇','be twice as fast but always tired','How would your daily routine change?'],
+['big','🌳','plant a million trees','🌊','clean the oceans of plastic','What do you do to protect the environment?'],
+['big','🏫','make education free for everyone','🏥','make healthcare free for everyone','What should governments spend more money on?'],
+['big','↩️','change one decision from your past','🔭','know one thing about your future','Which decision would you change?'],
+['big','🎊','have lots of friends you see sometimes','💛','have two very close friends','What makes a good friend?'],
+['big','🌤️','have a quiet, happy life','🎢','have an exciting life with ups and downs','Which is more common in your family?'],
+['big','🧠','be the smartest person in the room','🤗','be the kindest person in the room','Which quality is more useful at work?'],
+['big','🏛️','be the leader of your country for a year','🥇','win an Olympic gold medal','What would you change first?'],
+['big','🗣️','always tell the truth','😊','always keep everyone happy','When is a small lie acceptable?'],
+['big','📖','be very intelligent','🍀','be very lucky','Do you believe in luck?'],
+['big','🧭','know exactly what you want in life','🌈','be open to anything','Did you always know what you wanted to do?'],
+['big','👴','have the wisdom of an old person','🧒','have the energy of a child','What did you learn from your grandparents?']
+];
+const FOLLOW=['Why not the other option?','What is the biggest disadvantage of your choice?','Would you have chosen the same ten years ago?','What would your family say about your choice?','Can you give me an example from your own life?','Is there anything that would make you change your mind?'];
+const CHAL=['Give <b>two reasons</b> and <b>one example</b>.','Start with: “<b>That\'s a tough one, but…</b>”','Mention one <b>disadvantage</b> of your own choice.','Use a conditional: “<b>If I chose…, I would…</b>”','Make a comparison: “… is <b>much more</b> … than …”','Speak for <b>one minute</b> without stopping (use the timer!).','Say what you <b>would miss</b> about the other option.','Try to <b>change your partner\'s mind</b>.','Use a personal story: “<b>I remember when…</b>”','Finish with: “<b>All in all, …</b>”'];
+
+let cat='all',deck=[],pos=0,choice=null,votes=[0,0];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function buildDeck(){deck=shuffle(D.filter(d=>cat==='all'||d[0]===cat));pos=0;show(true)}
+function renderFilters(){$('filters').innerHTML=Object.entries(CATS).map(([k,[e,l]])=>{const n=k==='all'?D.length:D.filter(d=>d[0]===k).length;return`<button type="button" class="chip" data-cat="${k}" aria-pressed="${k===cat}">${e} ${l} <span style="opacity:.6">${n}</span></button>`}).join('')}
+function show(anim){
+  const d=deck[pos];choice=null;votes=[0,0];
+  $('count').textContent=`${CATS[d[0]][0]} ${CATS[d[0]][1]} · ${pos+1} / ${deck.length}`;
+  $('duel').innerHTML=['a','b'].map((s,i)=>`<button type="button" class="side ${s}${anim?' deal':''}" data-side="${i}" aria-pressed="false"><span class="lab">${s.toUpperCase()}</span><span class="pic" aria-hidden="true">${d[1+i*2]}</span><span><span class="txt">${esc(d[2+i*2])}</span><span class="votes" ${$('votebtn').getAttribute('aria-pressed')==='true'?'':'hidden'} style="justify-content:center;margin-top:10px"><span data-vote="${i}" role="button" tabindex="0" style="background:rgb(255 255 255 / .75);border-radius:999px;padding:2px 12px;font-size:14px">🙋 +1</span><span class="vn" id="v${i}">0</span></span></span></button>`).join('')+'<span class="or" aria-hidden="true">OR</span>';
+  $('starter').innerHTML='Click the option you prefer.';
+  $('follow').textContent=d[5]&&Math.random()<.65?d[5]:pick(FOLLOW);
+  $('chal').innerHTML=pick(CHAL);
+  $('prev').disabled=pos===0;
+  resetTimer();
+}
+function choose(i){
+  const d=deck[pos];choice=i;
+  document.querySelectorAll('.side').forEach((b,k)=>{b.classList.toggle('chosen',k===i);b.classList.toggle('dim',k!==i);b.setAttribute('aria-pressed',k===i)});
+  $('starter').innerHTML=`“I'd rather <b>${esc(d[2+i*2])}</b> because…”`;
+}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;renderFilters();buildDeck()});
+$('duel').addEventListener('click',e=>{const v=e.target.closest('[data-vote]');if(v){const i=+v.dataset.vote;votes[i]++;$('v'+i).textContent=votes[i];return}const s=e.target.closest('.side');if(s)choose(+s.dataset.side)});
+$('next').onclick=()=>{pos=(pos+1)%deck.length;show(true)};
+$('prev').onclick=()=>{if(pos>0){pos--;show(true)}};
+$('shuffle').onclick=buildDeck;
+$('lvl').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);$('table').classList.toggle('lvlup',on)};
+$('votebtn').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);document.querySelectorAll('.votes').forEach(v=>v.hidden=!on)};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const r=$('play').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  if(e.key==='ArrowRight'||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();$('next').click()}else if(e.key==='ArrowLeft'){$('prev').click()}else if(/^[aA]$/.test(e.key))choose(0);else if(/^[bB]$/.test(e.key))choose(1)});
+// Timer
+const TOTAL=60,C=232.5;let left=TOTAL,tid=null;
+function paintT(){$('tt').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;$('arc').style.strokeDashoffset=C*(1-left/TOTAL);$('ring').classList.toggle('end',left===0)}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.25].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}}
+function resetTimer(){clearInterval(tid);tid=null;left=TOTAL;$('tgo').textContent='▶ Start';paintT()}
+$('tgo').onclick=()=>{if(tid){clearInterval(tid);tid=null;$('tgo').textContent='▶ Start';return}if(left===0)left=TOTAL;$('tgo').textContent='⏸ Pause';tid=setInterval(()=>{left--;paintT();if(left<=0){clearInterval(tid);tid=null;$('tgo').textContent='▶ Start';beep()}},1000)};
+$('treset').onclick=resetTimer;
+renderFilters();buildDeck();
+
+// Useful language
+const PH=[
+['✅','Choosing',[["I'd rather… than…","Prefiero… antes que…"],["I'd go for… / I'd choose…","Me quedaría con… / Elegiría…"],["If I had to choose, I'd pick…","Si tuviera que elegir, me quedaría con…"],["For me, it's definitely…","Para mí, sin duda…"],["I'm more of a city / beach / morning person.","Yo soy más de ciudad / playa / madrugar."]]],
+['🤔','Buying time',[["That's a tough one.","Esa es difícil."],["Let me think about it for a second.","Déjame pensarlo un segundo."],["Hmm, it's hard to say, but…","Mmm, es difícil decirlo, pero…"],["I've never really thought about it.","Nunca me lo había planteado."],["Both options sound good / terrible, but…","Las dos opciones suenan bien / fatal, pero…"]]],
+['💪','Giving reasons',[["The main reason is that…","La razón principal es que…"],["On top of that, … / What's more, …","Además, … / Es más, …"],["For example, … / For instance, …","Por ejemplo, …"],["I remember when I…","Recuerdo cuando…"],["It's much more … than …","Es mucho más … que …"]]],
+['⚖️','Seeing the other side',[["Having said that, …","Dicho esto, …"],["The only problem is that…","El único problema es que…"],["I'd miss… though.","Aunque echaría de menos…"],["It depends on…","Depende de…"],["If I were younger / older, I might choose…","Si fuera más joven / mayor, quizá elegiría…"]]],
+['❓','Asking follow-up questions',[["Why not the other one?","¿Por qué no la otra?"],["What would you miss most?","¿Qué es lo que más echarías de menos?"],["Have you ever been in that situation?","¿Alguna vez te has visto en esa situación?"],["Really? I'd have said the opposite!","¿En serio? ¡Yo habría dicho lo contrario!"],["What if… ?","¿Y si… ?"]]],
+['🏁','Concluding',[["All in all, … is the better option for me.","En definitiva, … es la mejor opción para mí."],["So, to sum up, I'd rather…","Así que, resumiendo, prefiero…"],["At the end of the day, …","Al fin y al cabo, …"]]]];
+$('phr').innerHTML=PH.map(([e,t,l])=>`<div class="card"><h3><span>${e}</span>${t}</h3><ul>${l.map(([en,es])=>`<li><span class="en">${esc(en)}</span><span class="es">${esc(es)}</span>${sayBtn(en)}</li>`).join('')}</ul></div>`).join('');
+const MI=[["I'd rather to live in a city.","I'd rather live in a city.","No <b>to</b> after <i>would rather</i>."],["I prefer the train than the plane.","I prefer the train <b>to</b> the plane.","<i>prefer A to B</i>, not <i>than</i>."],["I would prefer live in a village.","I would prefer <b>to</b> live in a village.","<i>would prefer</i> needs <b>to</b>."],["I'd rather a dog.","I'd rather <b>have</b> a dog.","<i>would rather</i> needs a verb."],["Depends.","<b>It</b> depends <b>on</b> the situation.","In English the subject is necessary, and we say <i>depend <b>on</b></i>, not <i>of</i>."]];
+$('mist').innerHTML=MI.map(([b,g,n])=>`<div class="card"><span class="ic">✏️</span><span class="bad">${b}</span><span class="good">${g}</span><span class="note">${n}</span></div>`).join('');
+// Model
+$('playModel').addEventListener('click',function(){speak($('modelText').textContent,this)});
+// Quiz
+const QZ=[
+{q:"I'd rather ___ at home tonight.",opts:['stay','to stay','staying'],a:0,why:'<i>would rather</i> + verb without <i>to</i>.'},
+{q:"I'd prefer ___ by train.",opts:['go','to go','going'],a:1,why:'<i>would prefer</i> + <i>to</i> + verb.'},
+{q:'I prefer coffee ___ tea.',opts:['than','to','that'],a:1,why:'<i>prefer</i> A <b>to</b> B.'},
+{q:"I'd rather walk ___ take the bus.",opts:['to','than','that'],a:1,why:'<i>would rather</i> A <b>than</b> B.'},
+{q:'I prefer ___ to driving.',opts:['walk','to walk','walking'],a:2,why:'With <i>prefer A to B</i> we use the -ing form.'},
+{q:'It depends ___ the weather.',opts:['of','on','from'],a:1,why:'<i>depend on</i> (not <i>of</i>).'},
+{q:"If I ___ younger, I might choose the other option.",opts:['am','were','will be'],a:1,why:'Second conditional: <i>If I were…, I might / would…</i>'},
+{q:"I'd prefer to work from home rather than ___ every day.",opts:['commute','to commuting','commuted'],a:0,why:'After <i>rather than</i> we use the base form.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));
+$('qreset').onclick=()=>{qreset=qreset()};
+</script>
+</body>
+</html>

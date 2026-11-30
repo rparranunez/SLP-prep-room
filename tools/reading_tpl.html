@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading {{N}}: {{TITLE}} · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+.hero{height:auto;padding-bottom:26px}
+.hero h1{font-size:clamp(30px,4vw,48px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(54px,8vw,86px);line-height:1;width:clamp(90px,12vw,130px);height:clamp(90px,12vw,130px);border-radius:50%;background:rgb(255 255 255 / .6);display:grid;place-items:center;flex:none}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start;padding:28px 0 10px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.paper{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:24px 26px;position:sticky;top:16px;box-shadow:0 8px 24px rgb(34 25 47 / .06)}
+@media (max-width:900px){.paper{position:static}}
+.paper .mast{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double var(--color-text);padding-bottom:8px;margin-bottom:14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-neutral-700)}
+.paper h2{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(24px,2.6vw,31px);line-height:1.15;margin:0 0 14px;font-weight:700}
+.paper .txt{font-family:"Source Serif 4",Georgia,serif;font-size:19.5px;line-height:1.75}
+.sent{transition:background .3s;border-radius:4px;padding:1px 0}
+.sent.hl{background:var(--gold-100);box-shadow:0 0 0 3px var(--gold-100);outline:2px solid color-mix(in srgb,var(--gold) 50%,transparent)}
+.vw{border-bottom:2px dotted var(--color-neutral-400)}
+.vw.hl{background:var(--teal-100);color:var(--teal);border-bottom-color:var(--teal);font-weight:600}
+.paper .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--color-neutral-700)}
+.qcard{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.qcard .qtype{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--color-accent-100);color:var(--color-accent-700);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.qcard .stem{font-size:20px;font-weight:700;margin:0 0 14px;line-height:1.35}
+.mc{display:grid;gap:10px}
+.mc button{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);border-radius:14px;padding:11px 14px;font-size:16.5px;line-height:1.4}
+.mc button:hover:not(:disabled){border-color:var(--color-text);background:var(--color-surface)}
+.mc .let{width:34px;height:34px;border-radius:50%;background:var(--color-surface);display:grid;place-items:center;font-weight:800}
+.mc button.ok{border-color:var(--teal);background:var(--teal-100)}
+.mc button.ok .let{background:var(--teal);color:#fff}
+.mc button.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.mc button.ko .let{background:var(--color-accent);color:#fff}
+.mc button:disabled{cursor:default;opacity:1;color:var(--color-text)}
+.mc .exp{grid-column:2;font-size:14.5px;color:var(--color-neutral-700);margin-top:2px}
+.verdict{margin:14px 0 0;padding:12px 16px;border-radius:14px;font-weight:700}
+.verdict.vgood{background:var(--teal-100);color:var(--teal)}
+.verdict.vbad{background:var(--color-accent-100);color:var(--color-accent-700)}
+.vgrid{display:grid;gap:12px;margin-top:6px}
+.vq{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--color-bg)}
+.vq p{margin:0 0 10px;font-size:16.5px}
+.vq .opts{display:flex;flex-wrap:wrap;gap:8px}
+.vq .opt{font:inherit;font-size:15px;padding:6px 13px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text)}
+.vq .opt:hover:not(:disabled){border-color:var(--color-text)}
+.vq .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.vq .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.vq .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700);display:grid;gap:3px}
+.navrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:22px 0 30px}
+.timerline{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--color-neutral-700);margin-bottom:14px;flex-wrap:wrap}
+.timerline b{font-variant-numeric:tabular-nums;color:var(--color-text)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="230" fill="url(#sky)"/>
+    <path d="M0 200 C 250 180, 500 210, 700 196 S 1000 180, 1200 200 L1200 230 L0 230Z" fill="#e8705f"/>
+  </svg>
+  <div class="wrap">
+    <span class="bigem" aria-hidden="true">{{EM}}</span>
+    <div>
+      <a class="back" href="/#reading">← SLP Prep Room · Reading</a>
+      <h1>Reading {{N}}: {{TITLE}}</h1>
+      <p>Current affairs · {{TOPIC}} · SLP 2 reading practice · 1 exam question + vocabulary</p>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="layout">
+    <article class="paper" aria-label="Text">
+      <div class="mast"><span>📰 {{TOPIC}}</span><span>{{DATE}}</span></div>
+      <h2>{{HEADLINE}}</h2>
+      <div class="txt" id="txt">{{TEXT}}</div>
+      <div class="meta"><span>{{WC}} words · Based on reporting by {{SOURCES}}</span><button type="button" class="btn btn-secondary" id="listen" style="min-height:34px;padding:3px 14px;font-size:13.5px">🔊 Listen</button></div>
+    </article>
+    <div style="display:grid;gap:18px">
+      <div class="timerline"><span>⏱️ Exam pace: about <b>1½ minutes</b> per text.</span><button type="button" class="btn btn-secondary" id="tbtn" style="min-height:32px;padding:2px 12px;font-size:13.5px">Start timer</button><b id="tval"></b></div>
+      <section class="qcard" aria-labelledby="qstem">
+        <span class="qtype">🎯 Exam question · <span id="qtype"></span></span>
+        <p class="stem" id="qstem"></p>
+        <div class="mc" id="mc"></div>
+        <div id="verdict"></div>
+      </section>
+      <div class="tip" style="margin:0"><span class="ico">💡</span><div><small>Exam tip</small><span id="tip"></span></div></div>
+      <section class="qcard">
+        <span class="qtype" style="background:var(--teal-100);color:var(--teal)">📚 Vocabulary from the text</span>
+        <p class="note" style="margin:0 0 10px">The words are <span style="border-bottom:2px dotted var(--color-neutral-400)">underlined</span> in the text. When you answer, they light up.</p>
+        <div class="vgrid" id="vgrid"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px"><span class="score">Score: <span id="score"></span></span><button type="button" class="btn btn-secondary" id="again" style="min-height:38px">↺ Try again</button></div>
+      </section>
+    </div>
+  </div>
+  <div class="navrow">{{NAV}}</div>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Reading · Text written for this site from real news reports (sources linked above).</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+const D={{DATA}};
+const L='ABCD';
+let got=0,total=1+D.vocab.length;
+const paint=()=>{$('score').textContent=`${got} / ${total}`};
+function clearHl(){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'))}
+function renderAll(){
+  got=0;paint();clearHl();$('verdict').innerHTML='';
+  $('qtype').textContent=D.q.type;$('qstem').textContent=D.q.stem;$('tip').innerHTML=D.tip;
+  $('mc').innerHTML=D.q.opts.map(([t],i)=>`<button type="button" data-i="${i}"><span class="let">${L[i]}</span><span>${esc(t)}</span></button>`).join('');
+  $('vgrid').innerHTML=D.vocab.map((v,i)=>`<div class="vq" data-i="${i}"><p><b>${i+1}.</b> ${v.q}</p><div class="opts">${v.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+}
+$('mc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const pick=+b.dataset.i,ok=pick===D.q.a;
+  $('mc').querySelectorAll('button').forEach((x,i)=>{x.disabled=true;x.classList.toggle('ok',i===D.q.a);if(i===pick&&!ok)x.classList.add('ko');x.insertAdjacentHTML('beforeend',`<span class="exp">${i===D.q.a?'✅ ':'❌ '}${D.q.opts[i][1]}</span>`)});
+  if(ok)got++;paint();
+  $('verdict').innerHTML=`<div class="verdict ${ok?'vgood':'vbad'}">${ok?'✅ Well done! ':'❌ Not this time. '}The answer is <b>${L[D.q.a]}</b>. Look at the highlighted sentence in the text.</div>`;
+  D.q.hl.forEach(s=>{const el=document.querySelector(`.sent[data-s="${s}"]`);if(el)el.classList.add('hl')});
+  const first=document.querySelector('.sent.hl');if(first&&innerWidth<=900)first.scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('vgrid').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.vq');if(box.dataset.done)return;box.dataset.done=1;
+  const v=D.vocab[+box.dataset.i],j=+b.dataset.j;box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===v.a)o.classList.add('ok')});
+  if(j===v.a)got++;else b.classList.add('ko');paint();
+  const w=box.querySelector('.why');w.innerHTML=`<span>${j===v.a?'✅':'❌'} ${v.why}</span><span class="es">${esc(v.es)}</span>`;w.hidden=false;
+  document.querySelectorAll(`.vw[data-v="${v.id}"]`).forEach(x=>x.classList.add('hl'));
+});
+$('again').onclick=renderAll;
+$('listen').addEventListener('click',function(){speak($('txt').textContent,this)});
+let tid=null,secs=0;$('tbtn').onclick=()=>{if(tid){clearInterval(tid);tid=null;$('tbtn').textContent='Start timer';return}secs=0;$('tval').textContent='0:00';$('tbtn').textContent='Stop';tid=setInterval(()=>{secs++;$('tval').textContent=`${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;$('tval').style.color=secs>90?'var(--color-accent-700)':''},1000)};
+renderAll();
+</script>
+</body>
+</html>

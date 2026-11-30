@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving opinions and negotiating · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.plist li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.plist li:last-child{border-bottom:0;padding-bottom:0}
+.plist li:first-child{padding-top:0}
+.plist .en{font-weight:700;font-size:17px}
+.plist .say{grid-column:2;grid-row:1/span 3;align-self:center}
+.plist .note{grid-column:1}
+.colhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.colhead .em{font-size:34px;line-height:1;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;flex:none}
+.colhead h3{margin:0}
+.colhead p{margin:0;font-size:14.5px;color:var(--color-neutral-700)}
+/* meters */
+.meter{margin:0 0 18px}
+.meter .bar{height:16px;border-radius:999px;position:relative}
+.meter .ticks{display:grid;margin-top:8px;font-size:13.5px;font-weight:800}
+.meter .ticks span:nth-child(2){text-align:center}.meter .ticks span:last-child{text-align:right}
+.m-op .bar{background:linear-gradient(90deg,#ffd9cc,#ff7a52,#b8321a)}
+.m-ag .bar{background:linear-gradient(90deg,#2fa596,#a9e4dc,#e9e1dc,#ffb8a3,#e0452a)}
+.dot{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--color-bg);border:4px solid var(--color-text);transform:translate(-50%,-50%)}
+.scale5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1300px){.scale5{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+.scale5 .card{border-top:7px solid}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:6px 0 22px;position:relative}
+.road::before{content:"";position:absolute;left:6%;right:6%;top:34px;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--color-accent) 0 18px,transparent 18px 28px)}
+.stop{position:relative;text-align:center;display:grid;justify-items:center;gap:6px;padding:0 4px;background:none;border:0;color:inherit}
+.stop .em{width:68px;height:68px;border-radius:50%;background:var(--color-bg);border:3px solid var(--color-accent);display:grid;place-items:center;font-size:32px;position:relative;z-index:1}
+.stop b{font-size:14.5px;line-height:1.25}
+.stop small{font-weight:800;color:var(--color-accent-700);font-size:12px;letter-spacing:.06em}
+@media (max-width:760px){.road{grid-template-columns:repeat(3,1fr);row-gap:14px}.road::before{display:none}}
+/* dialogue */
+.dlg{display:grid;gap:10px;max-width:880px}
+.line{display:flex;gap:12px;align-items:flex-end}
+.line.r{flex-direction:row-reverse}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;flex:none}
+.bub{background:var(--color-bg);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;max-width:min(640px,80%);font-size:16.5px;position:relative}
+.line.r .bub{border-radius:18px 18px 4px 18px;background:var(--teal-100);border-color:transparent}
+.bub .who{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--color-neutral-700)}
+.bub mark{background:var(--color-accent-200)}
+.line.r .bub mark{background:#fff;color:#22192f}
+.bub .say{float:right;margin:-4px -6px 0 4px;width:30px;height:30px}
+/* role cards */
+.role{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rc{border-radius:20px;padding:18px;border:2px dashed var(--line);background:var(--color-bg);min-height:210px;display:flex;flex-direction:column;gap:10px}
+.rc .cover{flex:1;display:grid;place-items:center;text-align:center;gap:8px;border:0;background:repeating-linear-gradient(45deg,var(--color-surface) 0 14px,var(--color-bg) 14px 28px);border-radius:14px;font-weight:800;padding:20px}
+.rc .cover span{font-size:44px}
+.rc ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15.5px}
+.scen{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qbox{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--color-surface);border-radius:22px;padding:20px 22px;margin-bottom:18px}
+.qbox .em{font-size:56px;line-height:1}
+.qbox .qq{font-size:clamp(20px,2.4vw,27px);font-weight:800;line-height:1.25}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checklist input{width:20px;height:20px;margin-top:3px;accent-color:var(--color-accent)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="230" fill="url(#sky)"/>
+    <path d="M0 200 C 250 180, 500 210, 700 196 S 1000 180, 1200 200 L1200 230 L0 230Z" fill="#e8705f"/>
+    <g class="float"><path d="M700 40 h190 a22 22 0 0 1 22 22 v52 a22 22 0 0 1 -22 22 h-130 l-30 26 v-26 h-30 a22 22 0 0 1 -22 -22 v-52 a22 22 0 0 1 22 -22z" fill="#fff"/>
+      <text x="795" y="98" font-family="Lexend,sans-serif" font-weight="800" font-size="26" fill="#22192f" text-anchor="middle">In my view…</text></g>
+    <g class="float2"><path d="M920 92 h200 a22 22 0 0 1 22 22 v52 a22 22 0 0 1 -22 22 h-30 v26 l-30 -26 h-140 a22 22 0 0 1 -22 -22 v-52 a22 22 0 0 1 22 -22z" fill="#22192f"/>
+      <text x="1020" y="150" font-family="Lexend,sans-serif" font-weight="800" font-size="24" fill="#ffd9cc" text-anchor="middle">I see, but…</text></g>
+    <text x="640" y="190" font-size="54" class="float2">🤝</text>
+  </svg>
+  <div class="wrap">
+    <a class="back" href="/">← SLP Prep Room</a>
+    <h1>Opinions &amp; negotiating</h1>
+    <p>Over 150 phrases to give your opinion, agree, disagree politely and reach a deal · with Spanish translations and usage notes · SLP 2</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#opinion">💭 Opinions</a>
+  <a class="tab" href="#asking">🙋 Asking</a>
+  <a class="tab" href="#scale">⚖️ Agree / disagree</a>
+  <a class="tab" href="#discussion">🗣️ Discussion skills</a>
+  <a class="tab" href="#negotiating">🤝 Negotiating</a>
+  <a class="tab" href="#mistakes">⚠️ Mistakes</a>
+  <a class="tab" href="#dialogue">🎧 Model dialogue</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Speak</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="intro-sec" style="padding-bottom:6px;border:0">
+  <div class="tip"><span class="ico">🎯</span><div><small>Why this matters</small>In the SLP 2 interview you will often be asked <i>What do you think about…?</i> or have to discuss a problem and find a solution. Examiners want to see that you can <b>give and support an opinion</b>, <b>react to other people</b> and <b>reach an agreement</b>, not just say “I think… I think… I think…”. This page gives you the tools.</div></div>
+  <div class="filt" role="group" aria-label="Show"><b style="font-size:14px">Register:</b>
+    <button type="button" class="chip" data-reg="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-reg="neutral" aria-pressed="false"><span class="tag neutral">neutral</span> any situation</button>
+    <button type="button" class="chip" data-reg="formal" aria-pressed="false"><span class="tag formal">formal</span> meetings, exams</button>
+    <button type="button" class="chip" data-reg="informal" aria-pressed="false"><span class="tag informal">informal</span> friends</button>
+    <label class="chip" style="cursor:pointer"><input type="checkbox" id="hideEs" style="accent-color:var(--color-accent)"> Hide Spanish (test yourself)</label>
+  </div>
+</section>
+
+<section class="sec" id="opinion">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">Giving your opinion</h2><p class="intro">Not every opinion is equally strong. Choose a phrase that matches how sure you are.</p></div></div>
+  <div class="meter m-op"><div class="bar"></div><div class="ticks" style="grid-template-columns:1fr 1fr 1fr"><span>🤏 Soft / tentative</span><span>👍 Neutral</span><span>💯 Strong</span></div></div>
+  <div class="grid" data-group="opinion"></div>
+  <div class="tip" style="margin-top:18px"><span class="ico">💡</span><div><small>Teacher's tip</small>Vary your phrases. If you start every answer with <i>I think</i>, you sound like a B1 student. Try <i>I'd say…</i>, <i>The way I see it…</i> or <i>Personally,…</i> and you instantly sound more natural.</div></div>
+</section>
+
+<section class="sec" id="asking">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Asking for opinions</h2><p class="intro">A conversation is two-way. Invite the other person to speak, especially in pair tasks.</p></div></div>
+  <div class="grid" data-group="asking"></div>
+</section>
+
+<section class="sec" id="scale">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">From “totally agree” to “totally disagree”</h2><p class="intro">Agreement is a scale, not just yes or no. In English, we usually <b>soften</b> disagreement: we agree with part of the idea first, then add <i>but…</i></p></div></div>
+  <div class="meter m-ag"><div class="bar"></div><div class="ticks" style="grid-template-columns:1fr 1fr 1fr"><span>💚 Agree</span><span>🤷 Not sure</span><span>❤️ Disagree</span></div></div>
+  <div class="scale5" data-group="scale"></div>
+  <div class="tip" style="margin-top:18px"><span class="ico">🧊</span><div><small>Cultural note</small>Spanish speakers are often more direct than British or American speakers. <i>You're wrong</i> or <i>No, that's not true</i> can sound rude in English. Use the “yes, but” technique: <b>That's a fair point, but have you thought about…?</b></div></div>
+</section>
+
+<section class="sec" id="discussion">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Discussion skills</h2><p class="intro">Phrases to interrupt politely, explain yourself, give reasons and sound less direct.</p></div></div>
+  <div class="grid" data-group="discussion"></div>
+</section>
+
+<section class="sec" id="negotiating">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Negotiating: the road to a deal</h2><p class="intro">Most negotiations follow the same six steps. Click a step to jump to its phrases.</p></div></div>
+  <div class="road" id="road"></div>
+  <div class="grid" data-group="negotiating"></div>
+  <div class="tip" style="margin-top:18px"><span class="ico">🔑</span><div><small>Grammar for negotiating</small>Conditions use the <b>first conditional</b>: <i>If you <b>pay</b> for the drinks, we<b>'ll book</b> the restaurant.</i> To sound more polite and less definite, use the <b>second conditional</b>: <i>If you <b>paid</b> for the drinks, we<b>'d book</b> the restaurant.</i><br><span class="es">Si pagáis las bebidas, reservamos / reservaríamos el restaurante.</span></div></div>
+</section>
+
+<section class="sec" id="mistakes">
+  <div class="shead"><span class="bignum">06</span><div><h2 class="h2">Typical mistakes for Spanish speakers</h2><p class="intro">These come from translating directly from Spanish. Examiners notice them, so get rid of them!</p></div></div>
+  <div class="mist grid" id="mist"></div>
+</section>
+
+<section class="sec" id="dialogue">
+  <div class="shead"><span class="bignum">07</span><div><h2 class="h2">Model dialogue</h2><p class="intro">Alex and Sam are organising an end-of-course celebration for 20 classmates. They have a budget of €500. Alex wants a dinner; Sam wants an outdoor activity. Listen and notice the <mark>highlighted phrases</mark>.</p></div></div>
+  <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="playAll">🔊 Listen to the whole dialogue</button><button type="button" class="btn btn-secondary" id="stopAll">⏹ Stop</button></div>
+  <div class="dlg" id="dlg"></div>
+  <div class="card" style="margin-top:18px;max-width:880px"><h3>🔍 Notice</h3><ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+    <li>Sam never says “No”. Instead: <i>I see what you mean, but…</i> and <i>That would be a bit difficult…</i></li>
+    <li>They make <b>conditional offers</b>: <i>We could do that as long as…</i></li>
+    <li>They <b>summarise</b> at the end to check they agree on everything.</li></ul></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">08</span><div><h2 class="h2">Practice</h2><p class="intro">Choose the best answer. Some questions check grammar, others check which phrase fits the situation.</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">09</span><div><h2 class="h2">Your turn to speak</h2><p class="intro">Two types of practice: give your opinion on a topic, and negotiate with a partner using a role card.</p></div></div>
+  <h3>A · What do you think?</h3>
+  <div class="qbox"><span class="em" id="qem">💭</span><div><div class="qq" id="qq"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="newq">New question →</button></div></div></div>
+  <div class="card" style="margin-bottom:26px"><b>Checklist</b> <span class="note">(tick what you used)</span>
+    <ul class="checklist" style="margin-top:8px">
+      <li><label><input type="checkbox"><span>I gave my opinion with a phrase that is <b>not</b> “I think”.</span></label></li>
+      <li><label><input type="checkbox"><span>I gave at least two reasons and one example.</span></label></li>
+      <li><label><input type="checkbox"><span>I mentioned the other side (<i>Having said that… / On the other hand…</i>).</span></label></li>
+      <li><label><input type="checkbox"><span>I finished with a conclusion (<i>All in all… / So, for me…</i>).</span></label></li>
+      <li><label><input type="checkbox"><span>My partner reacted with an agree / disagree phrase and a follow-up question.</span></label></li></ul></div>
+  <h3>B · Negotiation role-play</h3>
+  <p class="note" style="margin-bottom:12px">Choose a situation. Student A and Student B each look <b>only at their own card</b>. You have 5 minutes to reach an agreement. Use the six steps from section 05.</p>
+  <div class="scen" id="scen"></div>
+  <div class="role" id="role"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking · 🇪🇸 Spanish translations are approximate: they show the meaning, not a word-for-word translation.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+
+<script>
+/*COMMON_JS*/
+// [english, spanish, note, register]  register: n = neutral, f = formal, i = informal
+const G={
+opinion:[
+ ['🤏','Soft opinions','When you are not 100% sure, or want to sound polite.','var(--color-accent-100)',[
+  ["I think… / I believe…","Creo que…","The most common. Correct, but don't use it in every sentence.",'n'],
+  ["I'd say (that)…","Yo diría que…","Very natural in speaking. Great for exam answers.",'n'],
+  ["It seems to me that…","Me parece que…","Sounds thoughtful and careful.",'n'],
+  ["I tend to think that…","Tiendo a pensar que…","Use it for a general opinion you usually have.",'n'],
+  ["I'm not completely sure, but I think…","No estoy del todo seguro/a, pero creo que…","Honest and useful when you need time to think.",'n'],
+  ["If you ask me, …","Si me preguntas, … / Para mí, …","Friendly and conversational.",'i'],
+  ["I might be wrong, but…","Puede que me equivoque, pero…","Softens a strong idea so that it doesn't sound arrogant.",'n']]],
+ ['👍','Neutral opinions','Your normal, clear opinion.','var(--color-accent-200)',[
+  ["In my opinion, …","En mi opinión, …","Never add <i>I think</i> after it: <span class='bad'>In my opinion, I think</span>.",'n'],
+  ["In my view, …","Desde mi punto de vista, …","A bit more formal. Also good in writing.",'f'],
+  ["From my point of view, …","Desde mi punto de vista, …","<b>From</b> my point of view, not <span class='bad'>In my point of view</span>.",'n'],
+  ["Personally, I think…","Personalmente, creo que…","Shows it's <i>your</i> opinion, not a fact.",'n'],
+  ["The way I see it, …","Tal y como yo lo veo, …","Natural and conversational.",'i'],
+  ["As far as I'm concerned, …","En lo que a mí respecta, …","Slightly formal; good for discussions.",'f'],
+  ["My feeling is that…","Mi impresión es que…","Polite; you base the opinion on your experience.",'n']]],
+ ['💯','Strong opinions','When you are completely sure.','#ffb8a3',[
+  ["I strongly believe that…","Creo firmemente que…","Strong, but still polite.",'n'],
+  ["I'm absolutely convinced that…","Estoy totalmente convencido/a de que…","<i>convinced <b>that</b></i>, not <i>convinced of that</i> + clause.",'n'],
+  ["I'm sure / certain that…","Estoy seguro/a de que…","<i>Certain</i> is a little more formal.",'n'],
+  ["There's no doubt (in my mind) that…","No cabe duda de que…","Very emphatic.",'n'],
+  ["It's clear to me that…","Para mí está claro que…","Strong, but personal.",'n'],
+  ["Without a doubt, …","Sin duda, …","Good at the start of a sentence.",'n'],
+  ["I really feel very strongly about this.","Este tema me importa mucho / lo tengo muy claro.","Use it when a topic is important to you.",'n']]]],
+asking:[
+ ['❓','Direct questions','','var(--teal-100)',[
+  ["What do you think (about…)?","¿Qué piensas (de / sobre…)?","<b>What</b> do you think, not <span class='bad'>How do you think</span>.",'n'],
+  ["What's your opinion on…?","¿Cuál es tu opinión sobre…?","Opinion <b>on</b> or <b>about</b>.",'n'],
+  ["How do you feel about…?","¿Qué te parece…? / ¿Cómo lo ves?","Asks for feelings as well as ideas.",'n'],
+  ["Do you agree (with me)?","¿Estás de acuerdo (conmigo)?","Agree <b>with</b> a person, agree <b>on / about</b> a topic.",'n'],
+  ["What's your take on this?","¿Tú cómo lo ves?","Modern and informal.",'i']]],
+ ['🎩','Polite / formal questions','','var(--blue-100)',[
+  ["I'd like to hear what you think about…","Me gustaría saber qué opinas sobre…","Good for meetings and for starting a pair task.",'f'],
+  ["What's your view on…?","¿Cuál es tu punto de vista sobre…?","Slightly formal.",'f'],
+  ["Would you agree that…?","¿Estarías de acuerdo en que…?","Invites agreement politely.",'f'],
+  ["Could I ask what you think about…?","¿Puedo preguntarte qué piensas de…?","Very polite. Notice: <i>what you think</i> (no inversion).",'f']]],
+ ['🔄','Involving your partner','','var(--gold-100)',[
+  ["What about you?","¿Y tú?","Simple and very useful.",'n'],
+  ["Don't you think so?","¿No crees?","Expects a yes.",'n'],
+  ["Any thoughts on this?","¿Alguna idea sobre esto?","Informal; good in group discussions.",'i'],
+  ["You haven't said much. What do you reckon?","No has dicho mucho. ¿Tú qué opinas?","<i>reckon</i> = think (British, informal).",'i']]]],
+scale:[
+ ['💚','Totally agree','','#2fa596',[
+  ["I totally agree (with you).","Estoy totalmente de acuerdo (contigo).","<i>Agree</i> is a verb: <span class='bad'>I am agree</span>.",'n'],
+  ["Absolutely! / Exactly!","¡Totalmente! / ¡Exacto!","Short and natural.",'n'],
+  ["You're absolutely right.","Tienes toda la razón.","<span class='bad'>You have reason</span> doesn't exist.",'n'],
+  ["I couldn't agree more.","No podría estar más de acuerdo.","Looks negative, but it means 100% agreement!",'n'],
+  ["That's exactly what I think.","Eso es justo lo que pienso.","",'n']]],
+ ['🙂','Partly agree','','#a9e4dc',[
+  ["I agree up to a point, but…","Estoy de acuerdo hasta cierto punto, pero…","Very useful to start a polite disagreement.",'n'],
+  ["That's true, but…","Es verdad, pero…","",'n'],
+  ["I see what you mean, but…","Entiendo lo que quieres decir, pero…","",'n'],
+  ["You may have a point, but…","Puede que tengas razón, pero…","",'n'],
+  ["That's a fair point. However, …","Es un argumento razonable. Sin embargo, …","Formal-neutral.",'f']]],
+ ['🤷','Not sure','','#d6ccc6',[
+  ["I'm not sure about that.","No lo tengo claro.","",'n'],
+  ["It depends (on…).","Depende (de…).","<i>It</i> depends <b>on</b>, not <span class='bad'>depends of</span>.",'n'],
+  ["I can see both sides.","Entiendo las dos posturas.","",'n'],
+  ["I'm in two minds about it.","Estoy dividido/a. / No me decido.","Idiom: you can't decide.",'i'],
+  ["I haven't made up my mind yet.","Aún no lo he decidido.","",'n']]],
+ ['🙁','Politely disagree','','#ffb8a3',[
+  ["I'm not sure I agree (with that).","No sé si estoy de acuerdo (con eso).","The softest way to disagree.",'n'],
+  ["I'm afraid I don't agree.","Me temo que no estoy de acuerdo.","<i>I'm afraid</i> = lo siento, but… (not fear!).",'n'],
+  ["I see it a bit differently.","Yo lo veo un poco diferente.","",'n'],
+  ["I take your point, but…","Acepto tu argumento, pero…","",'f'],
+  ["Not necessarily.","No necesariamente.","",'n'],
+  ["With respect, I think…","Con todo respeto, creo que…","Formal; use with a superior.",'f']]],
+ ['❤️','Strongly disagree','','#e0452a',[
+  ["I completely disagree.","No estoy nada de acuerdo.","<i>disagree</i> is one word.",'n'],
+  ["I don't agree at all.","No estoy de acuerdo en absoluto.","<span class='bad'>I'm not agree</span>.",'n'],
+  ["That's not how I see it at all.","Yo no lo veo así en absoluto.","",'n'],
+  ["I'm sorry, but that's simply not true.","Lo siento, pero eso no es cierto.","Strong: only when you're sure of the facts.",'n'],
+  ["No way!","¡Ni hablar! / ¡Qué va!","Only with friends!",'i']]]],
+discussion:[
+ ['✋','Interrupting politely','','var(--color-accent-100)',[
+  ["Sorry to interrupt, but…","Perdona que te interrumpa, pero…","The safest way to interrupt.",'n'],
+  ["Can I just say something?","¿Puedo decir una cosa?","",'n'],
+  ["If I could just come in here…","Si me permitís intervenir…","Formal; meetings.",'f'],
+  ["Hang on a second…","Espera un momento…","Informal.",'i']]],
+ ['🔙','Keeping your turn','','var(--color-accent-100)',[
+  ["Let me finish, please.","Déjame terminar, por favor.","",'n'],
+  ["Just one more thing…","Solo una cosa más…","",'n'],
+  ["As I was saying, …","Como iba diciendo, …","",'n'],
+  ["Anyway, going back to…","En fin, volviendo a…","",'n']]],
+ ['🔎','Clarifying','','var(--teal-100)',[
+  ["What I mean is…","Lo que quiero decir es…","",'n'],
+  ["In other words, …","En otras palabras, …","",'n'],
+  ["Let me put it another way.","Déjame decirlo de otra forma.","",'n'],
+  ["So, are you saying that…?","O sea, ¿estás diciendo que…?","Checks you have understood.",'n'],
+  ["Sorry, I didn't quite catch that.","Perdona, no te he entendido bien.","Perfect when you didn't hear or understand.",'n'],
+  ["What exactly do you mean by…?","¿Qué quieres decir exactamente con…?","",'n']]],
+ ['💪','Reasons and examples','','var(--teal-100)',[
+  ["The main reason is that…","La razón principal es que…","",'n'],
+  ["This is because…","Esto se debe a que…","",'n'],
+  ["For example, … / For instance, …","Por ejemplo, …","",'n'],
+  ["Take … , for example.","Fijémonos, por ejemplo, en …","",'n'],
+  ["In my experience, …","Según mi experiencia, …","",'n'],
+  ["Studies show that…","Los estudios demuestran que…","Only if you really know it!",'f']]],
+ ['🪶','Softening (hedging)','Less direct = more polite.','var(--plum-100)',[
+  ["Perhaps we could…","Quizá podríamos…","",'n'],
+  ["It might be better to…","Quizá sería mejor…","",'n'],
+  ["I'm not sure that's the best idea.","No sé si es la mejor idea.","Polite way of saying “bad idea”.",'n'],
+  ["To some extent, …","Hasta cierto punto, …","",'f'],
+  ["It's not really my cup of tea.","No es lo mío.","Idiom: I don't really like it.",'i']]],
+ ['🏁','Concluding','','var(--plum-100)',[
+  ["All in all, …","En definitiva, …","",'n'],
+  ["So, to sum up, …","Así que, resumiendo, …","",'n'],
+  ["At the end of the day, …","Al fin y al cabo, …","",'i'],
+  ["Taking everything into account, …","Teniéndolo todo en cuenta, …","",'f']]]],
+negotiating:[
+ ['🚪','1 · Opening','State what you want.','var(--color-accent-100)',[
+  ["Shall we get started?","¿Empezamos?","",'n'],
+  ["What we'd like to achieve today is…","Lo que nos gustaría conseguir hoy es…","",'f'],
+  ["Our main priority is…","Nuestra prioridad principal es…","",'f'],
+  ["For us, the most important thing is…","Para nosotros, lo más importante es…","",'n']]],
+ ['💡','2 · Proposing','Make suggestions.','var(--color-accent-100)',[
+  ["What if we…?","¿Y si…?","+ past simple or present: <i>What if we <b>met</b> / <b>meet</b> on Friday?</i>",'n'],
+  ["How about + -ing…?","¿Qué tal si…?","How about <b>going</b>…, not <span class='bad'>How about go</span>.",'n'],
+  ["Why don't we…?","¿Por qué no…?","",'n'],
+  ["I suggest (that) we…","Propongo que…","<span class='bad'>I suggest you to go</span> → I suggest (that) you go.",'n'],
+  ["One option would be to…","Una opción sería…","",'f'],
+  ["Would you be willing to…?","¿Estaríais dispuestos a…?","",'f']]],
+ ['🔁','3 · Bargaining','Add conditions.','var(--teal-100)',[
+  ["We could accept that if…","Podríamos aceptarlo si…","",'n'],
+  ["As long as…","Siempre que…","+ present: <i>as long as you <b>pay</b></i> (not <i>will pay</i>).",'n'],
+  ["Provided that… / On condition that…","Siempre y cuando… / Con la condición de que…","Formal.",'f'],
+  ["If you…, we'll…","Si vosotros…, nosotros…","First conditional.",'n'],
+  ["Unless…","A menos que…","<i>Unless</i> = if… not.",'n']]],
+ ['🙅','4 · Saying no politely','Reject without closing the door.','var(--teal-100)',[
+  ["I'm afraid that's not possible.","Me temo que eso no es posible.","",'n'],
+  ["That would be a bit difficult for us.","Eso nos resultaría algo complicado.","In negotiations, “difficult” often means “no”!",'n'],
+  ["I'm not sure we can go that far.","No sé si podemos llegar tan lejos.","",'n'],
+  ["I'm sorry, but we can't accept that.","Lo siento, pero no podemos aceptarlo.","",'f']]],
+ ['⚖️','5 · Compromising','Both sides give something.','var(--plum-100)',[
+  ["Let's meet halfway.","Lleguemos a un punto intermedio.","",'n'],
+  ["Let's split the difference.","Partamos la diferencia.","Usually with money or prices.",'n'],
+  ["Could we find a compromise?","¿Podríamos llegar a un término medio?","<i>compromise</i> = acuerdo / término medio, not <i>compromiso</i>!",'n'],
+  ["OK, we can agree to that, but in return…","Vale, podemos aceptarlo, pero a cambio…","",'n']]],
+ ['✅','6 · Closing the deal','Confirm and summarise.','var(--plum-100)',[
+  ["So, do we have a deal?","Entonces, ¿trato hecho?","",'n'],
+  ["It's a deal! / Deal!","¡Trato hecho!","",'i'],
+  ["Let me sum up what we've agreed.","Resumo lo que hemos acordado.","",'f'],
+  ["So, just to confirm, …","Entonces, para confirmar, …","",'n'],
+  ["I think we've reached an agreement.","Creo que hemos llegado a un acuerdo.","<i>reach</i> an agreement, not <span class='bad'>arrive to</span>.",'f']]]]
+};
+const REG={n:['neutral','neutral'],f:['formal','formal'],i:['informal','informal']};
+let total=0;
+for(const [key,cols] of Object.entries(G)){
+  const host=document.querySelector(`[data-group="${key}"]`);
+  host.innerHTML=cols.map(([em,title,sub,col,items],ci)=>{total+=items.length;return`<div class="card" ${key==='scale'?`style="border-top-color:${col}"`:''} ${key==='negotiating'?`id="neg${ci}"`:''}>
+    <div class="colhead"><span class="em" style="background:${key==='scale'?'var(--color-surface)':col}">${em}</span><div><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div></div>
+    <ul class="plist">${items.map(([en,es,note,r])=>`<li data-r="${REG[r][0]}"><span class="en">${esc(en)} ${r==='n'?'':`<span class="tag ${REG[r][0]}">${REG[r][1]}</span>`}</span><span class="es">${esc(es)}</span>${note?`<span class="note">${note}</span>`:''}${sayBtn(en)}</li>`).join('')}</ul></div>`}).join('');
+}
+$('road').innerHTML=G.negotiating.map(([em,t],i)=>`<a class="stop" href="#neg${i}" style="text-decoration:none"><span class="em">${em}</span><small>STEP ${i+1}</small><b>${t.replace(/^\d · /,'')}</b></a>`).join('');
+document.querySelector('.filt').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(!b)return;
+  document.querySelectorAll('[data-reg]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.plist li').forEach(li=>li.hidden=b.dataset.reg!=='all'&&li.dataset.r!==b.dataset.reg)});
+$('hideEs').addEventListener('change',function(){document.querySelectorAll('.plist .es').forEach(s=>{s.style.filter=this.checked?'blur(6px)':'';s.title=this.checked?'Click to show':''})});
+document.addEventListener('click',e=>{const s=e.target.closest('.plist .es');if(s&&$('hideEs').checked)s.style.filter=s.style.filter?'':'blur(6px)'});
+
+// Mistakes
+const MI=[
+["I am agree.","I agree.","<i>Agree</i> is a verb, not an adjective. 🇪🇸 Estoy de acuerdo."],
+["I'm not agree.","I don't agree. / I disagree.","Negative with <i>don't</i>, like any other verb."],
+["In my opinion, I think that…","In my opinion, … / I think that…","Choose one. Using both says the same thing twice."],
+["According to me, …","In my opinion, …","<i>According to</i> is for other people or sources: <i>according to the news</i>."],
+["I think yes. / I think no.","I think so. / I don't think so.","🇪🇸 Creo que sí / Creo que no."],
+["You have reason.","You're right.","🇪🇸 Tienes razón."],
+["It depends of the situation.","It depends on the situation.","<i>depend <b>on</b></i>."],
+["We discussed about the problem.","We discussed the problem.","<i>discuss</i> takes no preposition. But: <i>a discussion <b>about</b></i>."],
+["In my point of view, …","From my point of view, …","<b>From</b> my point of view."],
+["I suggest you to call him.","I suggest (that) you call him. / I suggest calling him.","<i>suggest</i> never takes object + to-infinitive."],
+["We arrived to an agreement.","We reached / came to an agreement.","🇪🇸 Llegamos a un acuerdo."],
+["I can't come, I have a compromise.","I can't come, I have plans / another commitment.","<i>compromise</i> = acuerdo intermedio (both sides give something). 🇪🇸 Tengo un compromiso = I have plans."],
+["How do you think about it?","What do you think about it?","<b>What</b> do you think."],
+["— I don't like it. — Me too.","— I don't like it. — Me neither.","After a negative sentence: <i>Me neither / Neither do I</i>."]];
+$('mist').innerHTML=MI.map(([b,g,n])=>`<div class="card"><span class="ic">✏️</span><span class="bad">${b}</span><span class="good">✔ ${g}</span><span class="note">${n}</span></div>`).join('');
+
+// Dialogue
+const DL=[
+['A',"OK, <mark>shall we get started?</mark> We've got €500 for twenty people, so about €25 each."],
+['S',"Right. <mark>For me, the most important thing is</mark> that it's something different. <mark>Why don't we</mark> do an outdoor activity, like kayaking?"],
+['A',"Kayaking? Hmm. <mark>I see what you mean, but</mark> not everyone likes sport. <mark>I'd say</mark> a nice dinner is better for the whole group."],
+['S',"<mark>That's a fair point.</mark> But a dinner is what we always do. <mark>What if we</mark> did something more relaxed, like a picnic in the park?"],
+['A',"<mark>I'm not sure that's the best idea.</mark> It's December. It could rain!"],
+['S',"True. <mark>I hadn't thought of that.</mark> <mark>How about</mark> doing an activity in the afternoon and then going for dinner?"],
+['A',"<mark>That would be a bit difficult</mark> with €25 each. A dinner alone costs about €20."],
+['S',"OK, so <mark>let's meet halfway.</mark> We could do something cheap, like a guided walk around the old town."],
+['A',"<mark>We could accept that as long as</mark> it's short. One hour, maximum."],
+['S',"<mark>Deal.</mark> And <mark>in return</mark>, I'd like to choose the restaurant!"],
+['A',"Ha ha, fine. <mark>So, just to confirm:</mark> a one-hour guided walk, and then dinner at a restaurant you choose, about €25 per person."],
+['S',"Exactly. <mark>I think we've reached an agreement.</mark>"]];
+$('dlg').innerHTML=DL.map(([w,t],i)=>{const plain=t.replace(/<[^>]+>/g,'');return`<div class="line ${w==='S'?'r':''}"><span class="av" style="background:${w==='A'?'var(--color-accent-200)':'var(--teal-100)'}">${w==='A'?'🧑🏻':'👩🏽'}</span><div class="bub">${sayBtn(plain)}<span class="who">${w==='A'?'Alex':'Sam'}</span>${t}</div></div>`}).join('');
+let playing=false;
+function playFrom(i){if(!playing||i>=DL.length){playing=false;return}const plain=DL[i][1].replace(/<[^>]+>/g,'');
+  const u=new SpeechSynthesisUtterance(plain);u.lang='en-GB';u.rate=.92;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  if(vs.length){u.voice=vs[DL[i][0]==='A'?0:Math.min(1,vs.length-1)];u.pitch=DL[i][0]==='A'?.9:1.15}
+  document.querySelectorAll('.bub').forEach((b,k)=>b.style.outline=k===i?'3px solid var(--color-accent)':'');
+  u.onend=()=>playFrom(i+1);speechSynthesis.speak(u)}
+$('playAll').onclick=()=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();playing=true;playFrom(0)};
+$('stopAll').onclick=()=>{playing=false;if(window.speechSynthesis)speechSynthesis.cancel();document.querySelectorAll('.bub').forEach(b=>b.style.outline='')};
+
+// Quiz
+const QZ=[
+{q:'Choose the correct sentence.',opts:['I am agree with you.','I agree with you.','I am agree to you.'],a:1,why:'<i>Agree</i> is a verb: <i>I agree with you</i>.'},
+{q:'Your friend says: “This film is brilliant.” You think it\'s OK, but not brilliant. You say…',opts:['You\'re wrong.','I agree up to a point, but it\'s a bit long.','No way!'],a:1,why:'Partial agreement, then <i>but</i>: polite and natural.'},
+{q:'Which phrase shows <b>strong</b> opinion?',opts:['It seems to me that…','I\'m absolutely convinced that…','I tend to think that…'],a:1,why:'<i>Absolutely convinced</i> = 100% sure.'},
+{q:'“I couldn\'t agree more.” means…',opts:['I disagree completely.','I agree completely.','I\'m not sure.'],a:1,why:'It looks negative, but it means total agreement.'},
+{q:'— Is it going to rain tomorrow? — I think ___.',opts:['yes','so','it'],a:1,why:'<i>I think so</i> / <i>I don\'t think so</i>.'},
+{q:'It depends ___ the price.',opts:['of','on','in'],a:1,why:'<i>depend <b>on</b></i>.'},
+{q:'In a formal meeting, the best way to interrupt is…',opts:['Hang on a second!','If I could just come in here…','Stop!'],a:1,why:'<i>If I could just come in here</i> is polite and formal.'},
+{q:'How about ___ the meeting to Friday?',opts:['move','moving','to move'],a:1,why:'<i>How about</i> + -ing.'},
+{q:'We can give you a discount as long as you ___ today.',opts:['will pay','pay','paid'],a:1,why:'<i>as long as</i> + present simple (like <i>if</i>).'},
+{q:'In a negotiation, “That would be a bit difficult for us” probably means…',opts:['Yes, no problem.','Probably no.','We need more time to think.'],a:1,why:'It\'s a polite way of saying no.'},
+{q:'You and your partner each give something. You have reached a…',opts:['compromise','commitment','compromiso'],a:0,why:'<i>Compromise</i> = acuerdo en el que ambas partes ceden.'},
+{q:'I suggest ___ a taxi.',opts:['you to take','that you take','to you take'],a:1,why:'<i>suggest (that) + subject + verb</i>, or <i>suggest + -ing</i>.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));
+$('qreset').onclick=()=>{qreset=qreset()};
+
+// Speaking questions
+const SQ=[['📱','Should mobile phones be banned in schools?'],['🏠','Is it better to rent or to buy a house?'],['💻','Should companies let employees work from home?'],['🌐','Is social media good or bad for society?'],['🚌','Should public transport be free?'],['🏖️','Is tourism good for the people who live in tourist areas?'],['👩‍💻','Should all children learn to code at school?'],['🎓','Is it better to go to university or to learn a trade?'],['🤖','Will artificial intelligence create more jobs than it destroys?'],['🚗','Should cars be banned from city centres?'],['🧓','Should people be allowed to work after 67 if they want to?'],['📺','Is there too much sport on TV?'],['♻️','Should plastic packaging be banned?'],['🗣️','Is it necessary to speak English to get a good job today?'],['🏙️','Are big cities good places to bring up children?'],['🍔','Should junk food be taxed?']];
+let sqi=-1;function newQ(){let j;do{j=Math.floor(Math.random()*SQ.length)}while(j===sqi&&SQ.length>1);sqi=j;$('qem').textContent=SQ[j][0];$('qq').innerHTML=esc(SQ[j][1])+' '+sayBtn(SQ[j][1])}
+$('newq').onclick=newQ;newQ();
+
+// Role cards
+const RP=[
+{t:'🎉 End-of-course party',a:['🧑🏻','Student A',['You want a dinner at a nice restaurant in the city centre.','Budget: €30 per person maximum.','You can\'t go on Friday.','You can be flexible about the type of restaurant.']],b:['👩🏽','Student B',['You want an activity (bowling, escape room or karaoke).','Budget: €20 per person maximum.','Friday is the best day for you.','You don\'t mind having something to eat afterwards.']]},
+{t:'🚗 Buying a second-hand car',a:['🧔','Seller',['You are selling your 2018 car. It has 90,000 km.','You want €9,000. Your minimum is €8,000.','You could include new tyres (worth €300).','You need to sell it this week.']],b:['👩','Buyer',['You need a car for work. You like this one.','You want to pay €7,500. Your maximum is €8,500.','The car needs new tyres.','You can pay in cash today.']]},
+{t:'🏠 Sharing a flat',a:['🧑','Flatmate A',['You work from home and need silence during the day.','You hate washing up, but you don\'t mind cleaning the bathroom.','You want to get a cat.','You think bills should be split 50/50.']],b:['👱‍♀️','Flatmate B',['You often have friends round in the evening.','You love cooking, but you hate cleaning the bathroom.','You are allergic to cats.','You use less electricity, so you want to pay less.']]},
+{t:'🏖️ Planning a holiday together',a:['👨','Friend A',['You want a beach holiday in the south of Spain.','You can travel in July only.','Budget: €700 maximum.','You would like a hotel with a pool.']],b:['👩‍🦰','Friend B',['You want to visit a city abroad (London, Rome or Berlin).','You prefer September: it\'s cheaper and less hot.','Budget: €500 maximum.','You are happy to stay in an apartment.']]}];
+let rpi=0;
+function renderRP(){$('scen').innerHTML=RP.map((r,i)=>`<button type="button" class="chip" data-rp="${i}" aria-pressed="${i===rpi}">${r.t}</button>`).join('');
+  $('role').innerHTML=[RP[rpi].a,RP[rpi].b].map(([em,who,list],k)=>`<div class="rc"><b style="font-size:18px">${em} ${who}</b><button type="button" class="cover" data-cover="${k}"><span>🙈</span>Only ${who} looks! Click to see your card.</button><ul hidden>${list.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+$('scen').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(b){rpi=+b.dataset.rp;renderRP()}});
+$('role').addEventListener('click',e=>{const c=e.target.closest('[data-cover]');if(c){c.hidden=true;c.nextElementSibling.hidden=false}});
+renderRP();
+document.querySelector('.hero p').textContent=`${total} phrases to give your opinion, agree, disagree politely and reach a deal · with Spanish translations and usage notes · SLP 2`;
+</script>
+</body>
+</html>
