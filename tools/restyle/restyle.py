@@ -44,4 +44,10 @@ for slug,label,anchor in FILES:
         # the saved file contains the already-rendered exercises; the script builds them again
         s=re.sub(r'(<nav aria-label="Exercise sections" id="nav">).*?(</nav>)',r'\1\2',s,flags=re.S)
         s=re.sub(r'(<div id="exercises">).*?(</div><section id="speaking">)',r'\1\2',s,flags=re.S)
+    pj=T.parent/'art'/f'{slug}.patch.js'
+    if pj.exists():
+        code=pj.read_text()
+        for name in ('objects','places','people'):
+            code=code.replace('/*%s_ART*/'%name.upper(),(T.parent/'art'/f'{name}.js').read_text() if (T.parent/'art'/f'{name}.js').exists() else '')
+        i=s.rindex('</body>');s=s[:i]+'<script>'+code+'</script>'+s[i:]
     out=R/'activities'/'speaking'/f'{slug}.html';out.write_text(s);print('ok',slug,len(s))

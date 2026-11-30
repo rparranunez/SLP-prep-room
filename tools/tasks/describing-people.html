@@ -26,6 +26,17 @@
 .links a{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--teal-100);border-radius:18px;padding:16px 18px;border:2px solid transparent}
 .links a:hover{border-color:var(--teal)}
 .links .em{font-size:40px}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.pic{font:inherit;color:inherit;cursor:pointer;background:var(--color-bg);border:1px solid var(--line);border-radius:16px;padding:8px 8px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pic svg.pp{width:96px;height:112px}.pic svg.pf{width:64px;height:128px}
+.pic b{font-size:14.5px;line-height:1.25}.pic .es{font-size:12.5px}
+.pgroup{margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.model .portrait{float:right;width:110px;margin:0 0 6px 12px;background:var(--color-surface);border-radius:16px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start;margin-bottom:26px}@media(max-width:800px){.who{grid-template-columns:1fr}}
+.whoopts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.whoopts button{background:var(--color-bg);border:2px solid var(--line);border-radius:16px;padding:6px;cursor:pointer}
+.whoopts button svg{width:100%;height:auto;display:block}
+.whoopts button.ok{border-color:var(--teal);background:var(--teal-100)}.whoopts button.ko{border-color:var(--color-accent);opacity:.55}
 </style>
 </head>
 <body>
@@ -33,8 +44,10 @@
 <nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
   <a class="tab on" href="#task">🎯 The task</a>
   <a class="tab" href="#vocab">📚 Vocabulary</a>
+  <a class="tab" href="#pictures">👀 Picture it</a>
   <a class="tab" href="#grammar">🧩 Grammar</a>
   <a class="tab" href="#models">🎧 Models</a>
+  <a class="tab" href="#who">🕵️ Who is it?</a>
   <a class="tab" href="#practice">✅ Practice</a>
   <a class="tab" href="#speak">🎙️ Your turn</a>
 </div></nav>
@@ -71,6 +84,11 @@
   <div class="phr" id="phr"></div>
 </section>
 
+<section class="sec" id="pictures">
+  <div class="shead"><span class="bignum">👀</span><div><h2 class="h2">Picture it</h2><p class="intro">Appearance words with pictures. Click a picture to hear the word.</p></div></div>
+  <div id="pics"></div>
+</section>
+
 <section class="sec" id="grammar">
   <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Grammar for descriptions</h2><p class="intro">Small words that make a big difference.</p></div></div>
   <div class="gcards">
@@ -88,8 +106,14 @@
   <div class="models" id="mods"></div>
 </section>
 
+<section class="sec" id="who">
+  <div class="shead"><span class="bignum">🕵️</span><div><h2 class="h2">Who is it?</h2><p class="intro">Read the description and find the person.</p></div></div>
+  <div class="who"><div class="dcard card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker" id="wnum"></span><span class="score">Score: <span id="wscore">0</span></span></div><p id="wtext" style="font-size:18px;line-height:1.6;margin:10px 0"></p><div id="wmsg" style="font-weight:700;min-height:24px"></div><button type="button" class="btn btn-primary" id="wnext" hidden style="margin-top:8px">Next →</button></div><div class="whoopts" id="wopts"></div></div>
+</section>
+
 <section class="sec" id="practice">
   <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Practice</h2><p class="intro">Six sets of ten questions. Choose a set: one at a time.</p></div></div>
+  <h3>📝 Sets of questions</h3>
   <div class="sets" id="sets"></div>
   <div id="setbox"></div>
 </section>
@@ -103,6 +127,8 @@
 <script>
 /*COMMON_JS*/
 /*TASK_JS*/
+/*PEOPLE_ART*/
+
 phrases('phr',[['👀','Appearance',[["She's tall and slim.","Es alta y delgada."],["He has short dark hair and a beard.","Tiene el pelo corto y oscuro y barba."],["She's in her early thirties.","Tiene treinta y pocos."],["He wears glasses.","Lleva gafas."]]],['💛','Personality',[["She's very outgoing and easy-going.","Es muy extrovertida y de trato fácil."],["He can be a bit stubborn.","Puede ser un poco cabezota."],["She's the kind of person who…","Es el tipo de persona que…"],["What I like most about him is…","Lo que más me gusta de él es…"]]],['💼','Work',[["She works as a paramedic.","Trabaja como técnica de emergencias."],["He's responsible for…","Es responsable de…"],["Her job involves + -ing","Su trabajo consiste en…"],["He deals with customers every day.","Trata con clientes a diario."]]]]);
 models('mods',[{k:'A friend',t:'Describe a friend you get on well with.',p:'My friend Luis <mark class="a">is in his early thirties</mark>. He <mark class="a">has short dark hair and a beard</mark>, and his hair is slightly curly. He <mark class="c">works as an engineer for a small company</mark>, and his job <mark class="c">involves solving technical problems</mark>. He\'s very <mark class="b">reliable</mark>: you can always depend on him. <mark class="d">For example</mark>, he helped me move house last week, even though he was busy. In his free time he enjoys hiking. We <mark class="d">get on well because</mark> we have similar interests.',leg:'<span><i style="background:#ffd9cc"></i>appearance</span><span><i style="background:#e3f5f3"></i>personality</span><span><i style="background:#f4eaf8"></i>work</span><span><i style="background:#fff5d9"></i>example & relationship</span>'},
 {k:'Someone you admire',t:'Describe someone you admire.',p:'I really <mark class="d">look up to</mark> my grandmother. She\'s <mark class="a">in her late seventies</mark>, <mark class="a">quite short, with grey hair</mark> that she always <mark class="a">wears in a bun</mark>. She <mark class="c">worked as a teacher in a village school</mark> for forty years. She\'s incredibly <mark class="b">patient and generous</mark>. <mark class="d">For instance</mark>, she still helps the neighbours\' children with their homework every afternoon, and she never asks for anything. She\'s also very <mark class="b">curious</mark>: at seventy-eight she\'s learning to use a tablet! <mark class="d">What I admire most about her is</mark> her energy.',leg:'<span><i style="background:#ffd9cc"></i>appearance</span><span><i style="background:#e3f5f3"></i>personality</span><span><i style="background:#f4eaf8"></i>work</span><span><i style="background:#fff5d9"></i>example & opinion</span>'}]);
@@ -122,6 +148,31 @@ $('sets').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b
 studio('studio',{secs:60,prompts:[['🌟','Describe someone you admire. Include appearance, personality, occupation and an example.'],['🤝','Describe a friend you get on well with. Explain why you enjoy spending time together.'],['💼','Describe a colleague who is good at their job. Give an example of their personality.'],['👪','Describe a family member: appearance, personality, work or studies and interests.'],['🏅','Describe your ideal teammate. Which personality traits matter, and why?'],['💘','Describe a fictional dating candidate. Who would be a good match? Suggest a first date.']],
  plan:['Who? How do you know them?','Appearance','Personality + example','Work, interests, why you get on'],
  check:['I included appearance, personality and work or studies.','I used <b>be / have / wear</b> correctly.','I supported an adjective with an example.','I said why I get on with / admire the person.']});
+
+// ---- Picture it ----
+const PIC=[['💇','Hair',[['short hair','pelo corto',{style:'short'}],['long hair','pelo largo',{style:'long',hair:'dark'}],['shoulder-length hair','pelo por los hombros',{style:'shoulder',hair:'light'}],['wavy hair','pelo ondulado',{style:'wavy',hair:'red'}],['curly hair','pelo rizado',{style:'curly',hair:'black',skin:'brown'}],['a fringe','flequillo',{style:'fringe',hair:'dark'}],['a ponytail','coleta',{style:'ponytail',hair:'blond'}],['a bun','moño',{style:'bun',hair:'dark',skin:'olive'}],['bald','calvo',{style:'bald'}],['a receding hairline','entradas',{style:'receding',hair:'grey'}],['blond hair','pelo rubio',{style:'long',hair:'blond'}],['grey hair','pelo canoso',{style:'short',hair:'grey',old:1}]]],
+['🙂','Face',[['a round face','cara redonda',{shape:'round',style:'short',hair:'black'}],['an oval face','cara ovalada',{shape:'oval',style:'shoulder',hair:'brown'}],['a long face','cara alargada',{shape:'long',style:'short',hair:'dark'}],['a square face','cara cuadrada',{shape:'square',style:'short',hair:'brown'}],['a beard','barba',{style:'short',beard:'beard',hair:'dark'}],['a moustache','bigote',{style:'short',beard:'moustache',hair:'black'}],['stubble','barba de pocos días',{style:'short',beard:'stubble',shape:'square'}],['clean-shaven','bien afeitado',{style:'short',hair:'light'}],['glasses','gafas',{glasses:1,style:'fringe',hair:'black'}],['freckles','pecas',{freckles:1,style:'wavy',hair:'red',skin:'fair'}],['bushy eyebrows','cejas pobladas',{brows:'bushy',style:'short',hair:'black'}],['a scar','una cicatriz',{scar:1,style:'shaved'}],['wrinkles','arrugas',{old:1,style:'receding',hair:'white'}],['rosy cheeks','mejillas sonrosadas',{rosy:1,style:'bun',hair:'blond',skin:'fair'}]]],
+['📏','Build and height',[['tall','alto/a',{h:1.15},1],['short','bajo/a',{h:.82},1],['of average height','de estatura media',{},1],['slim','delgado/a',{w:.8},1],['well-built / muscular','fuerte, musculoso/a',{w:1.2,muscle:1},1],['stocky','bajo/a y corpulento/a',{w:1.3,h:.86},1],['overweight','con sobrepeso',{w:1.55},1]]],
+['🎂','Age',[['a teenager','un/a adolescente',{style:'fringe',hair:'light',shirt:'#e0533d'}],['in his twenties','de veintitantos',{style:'short',hair:'dark',beard:'stubble'}],['middle-aged','de mediana edad',{style:'receding',hair:'grey',glasses:1}],['elderly','mayor, anciano/a',{style:'bun',hair:'white',old:1,glasses:1}]]]];
+$('pics').innerHTML=PIC.map(([e,t,l])=>`<div class="pgroup"><span style="font-size:22px">${e}</span><b>${t}</b></div><div class="pics">${l.map(([en,es,o,b])=>`<button type="button" class="pic" data-say="${en.replace('/',' or ')}">${b?fig({...o,label:en}):face({...o,label:en})}<b>${en}</b><span class="es">${es}</span></button>`).join('')}</div>`).join('');
+// ---- Portraits for the models ----
+const PORT=[face({style:'short',hair:'dark',beard:'beard',shirt:'#11806a',label:'Luis'}),face({style:'bun',hair:'grey',old:1,glasses:1,shirt:'#7a3f8f',label:'The grandmother'})];
+document.querySelectorAll('#mods .model').forEach((m,i)=>{if(PORT[i])m.querySelector('p').insertAdjacentHTML('beforebegin',`<div class="portrait">${PORT[i]}</div>`)});
+// ---- Who is it? ----
+const WHO=[
+ ['She has long blond hair and freckles. She doesn’t wear glasses.',[{style:'long',hair:'blond',freckles:1,skin:'fair'},{style:'long',hair:'blond',glasses:1},{style:'shoulder',hair:'red',freckles:1},{style:'bun',hair:'blond'}]],
+ ['He’s bald and he has a grey beard.',[{style:'bald',beard:'beard',hair:'grey',old:1},{style:'bald',beard:'moustache',hair:'grey'},{style:'receding',beard:'beard',hair:'grey',old:1},{style:'short',beard:'beard',hair:'dark'}]],
+ ['She has curly black hair and she wears glasses.',[{style:'curly',hair:'black',glasses:1,skin:'brown'},{style:'curly',hair:'black',skin:'brown'},{style:'wavy',hair:'black',glasses:1},{style:'ponytail',hair:'black',glasses:1}]],
+ ['He has short dark hair, a moustache and a square face.',[{style:'short',hair:'dark',beard:'moustache',shape:'square'},{style:'short',hair:'dark',beard:'beard',shape:'square'},{style:'short',hair:'dark',beard:'moustache',shape:'round'},{style:'fringe',hair:'dark',shape:'square'}]],
+ ['She’s elderly. She has white hair in a bun.',[{style:'bun',hair:'white',old:1},{style:'shoulder',hair:'white',old:1},{style:'bun',hair:'dark'},{style:'short',hair:'white',old:1,glasses:1}]],
+ ['He has a fringe and stubble. He has bushy eyebrows.',[{style:'fringe',hair:'brown',beard:'stubble',brows:'bushy'},{style:'fringe',hair:'brown',beard:'stubble'},{style:'short',hair:'brown',beard:'stubble',brows:'bushy'},{style:'fringe',hair:'brown',beard:'beard',brows:'bushy'}]],
+ ['She has wavy red hair and rosy cheeks.',[{style:'wavy',hair:'red',rosy:1,skin:'fair'},{style:'long',hair:'red',rosy:1},{style:'wavy',hair:'brown',rosy:1},{style:'curly',hair:'red'}]],
+ ['He has a receding hairline and glasses. He’s clean-shaven.',[{style:'receding',hair:'brown',glasses:1},{style:'receding',hair:'brown',glasses:1,beard:'beard'},{style:'bald',glasses:1},{style:'receding',hair:'brown'}]]];
+let wi=0,ws=0,word=[];
+function drawW(){const[t,opts]=WHO[wi];word=opts.map((o,j)=>j).sort(()=>Math.random()-.5);$('wnum').textContent=`Person ${wi+1} / ${WHO.length}`;$('wtext').textContent=t;$('wmsg').textContent='';$('wnext').hidden=true;
+ $('wopts').innerHTML=word.map(j=>`<button type="button" data-w="${j}" aria-label="Option">${face(opts[j])}</button>`).join('')}
+$('wopts').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||!$('wnext').hidden)return;const ok=b.dataset.w==='0';$('wopts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.w==='0')x.classList.add('ok')});if(!ok)b.classList.add('ko');else ws++;$('wscore').textContent=ws;$('wmsg').textContent=ok?'✅ Well done!':'❌ Not this one. Look at the green one: read the description again.';$('wnext').hidden=false;$('wnext').textContent=wi<WHO.length-1?'Next person →':'Start again ↺'});
+$('wnext').onclick=()=>{if(wi<WHO.length-1)wi++;else{wi=0;ws=0;$('wscore').textContent=0}drawW()};drawW();
 </script>
 </body>
 </html>
