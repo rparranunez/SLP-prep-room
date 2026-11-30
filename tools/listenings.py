@@ -4,28 +4,32 @@ css = (B/'common.css').read_text(); js = (B/'common.js').read_text()
 
 # script: list of (speaker 'p'|'r', [sentences]). Vocabulary: [[word|id]]
 LS = [
-dict(n=1, slug='world-cheese-awards', em='🧀', topic='Food & culture', title="The world's best cheese",
- fmt='Radio news · presenter and reporter', date='19 November 2026', audio='/audio/listening-1-world-cheese-awards.mp3',
- names={'p':'Presenter','r':'Reporter'},
- sources=[('Euronews','https://www.euronews.com/2026/11/19/french-comte-crowned-worlds-best-at-the-2026-world-cheese-awards')],
+dict(n=1, slug='remote-job-offer', em='💻', topic='Work', title='The remote job offer',
+ fmt='Conversation · two friends', date='', audio='/audio/listening-1-remote-job-offer.mp3',
+ names={'p':'Friend','r':'Tom'}, gender={'p':'f','r':'m'},
+ credit='Audio created with ElevenLabs.', kind='Everyday conversation', sources=[],
+ tags=['listening','conversation','work','multiple-choice','vocabulary','slp-listening'],
  script=[
-  ('p',["And finally, some news from the world of food.","This year's World Cheese Awards took place in Córdoba, in southern Spain, and the winner was… French!","Our reporter Emma is there.","Emma, tell us more."]),
-  ('r',["Yes, it was a huge competition.","Over four days, two hundred and seventy judges from fifty-one countries tasted more than five thousand three hundred cheeses.","They gave points for appearance, texture, smell and taste.","In the end, the top prize went to a Comté from the Jura mountains in eastern France.","It was [[aged|v1]] for twenty-four months in the [[cellars|v2]] of an old military fort."]),
-  ('p',["And what did the judges like about it?"]),
-  ('r',["One of them said it was its complexity.","And there was good news for Spain too: a Spanish cheese, Curado Fuente La Sierra, [[made it into|v3]] the final top fourteen."]),
-  ('p',["Emma, thank you."])],
- q=dict(type='Detail', stem='What do we learn about the winning cheese?',
-  opts=[("It was made in Spain.","No: the competition was in Spain, but the winning cheese is <b>French</b>. A Spanish cheese was only in the top 14."),
-        ("It was the oldest cheese in the competition.","The reporter says it was aged for 24 months, but she never compares it with the other cheeses."),
-        ("It got the best score for its appearance.","The judges gave points for appearance, texture, smell and taste, but we don't know its score for each one."),
-        ("It matured in an old fort for two years.","Correct. It was <b>aged for twenty-four months in the cellars of an old military fort</b>. 24 months = two years.")],
-  a=3, hl=[8]),
+  ('p',["So, Tom, did you decide about that job offer?","The one that's fully remote?"]),
+  ('r',["Honestly, I'm still [[torn|v1]].","Working from home sounds great, but I'm worried I'd miss my colleagues."]),
+  ('p',["I get that.","Though you'd save so much time.","No more commute every morning."]),
+  ('r',["True, that's a big plus.","But last year, when I worked from home, I found it hard to [[switch off|v2]] in the evenings."]),
+  ('p',["Really?","I'd have thought it would be the opposite.","Maybe you could set some strict working hours?"]),
+  ('r',["That's a good point.","And the company does offer an [[allowance|v3]] for a co-working space, so I could get out of the house."]),
+  ('p',["Well, that sounds like the best of both worlds, doesn't it?"]),
+  ('r',["It does, actually.","I think I'll accept it, as long as they agree to a trial period."])],
+ q=dict(type='Final decision', stem='What does Tom decide in the end?',
+  opts=[("He will turn down the offer because he would miss his colleagues.","He mentions this worry at the beginning, but it is not his final decision."),
+        ("He will accept the job and work in a co-working space every day.","The company offers money for a co-working space, but Tom never says he will go there every day."),
+        ("He will accept the job if he can try it first for a while.","Correct. He says <b>I think I'll accept it, as long as they agree to a trial period</b>. A trial period is a time to try the job before deciding."),
+        ("He will ask the company to set strict working hours for him.","It's his friend who suggests strict working hours, and the idea is that Tom sets them himself.")],
+  a=2, hl=[16]),
  vocab=[
-  dict(id='v1', q='“It was <b>aged</b> for twenty-four months.” For a cheese or a wine, <i>aged</i> means…', opts=['made','sold','left to mature','eaten'], a=2, es='aged = curado, madurado (queso); envejecido (vino)', why='The cheese is kept for a long time so that its flavour develops. Also <i>matured</i>.'),
-  dict(id='v2', q='<b>Cellars</b> are…', opts=['rooms under a building','kitchens','shops','fields'], a=0, es='cellar = sótano, bodega', why='A <i>wine cellar</i> = una bodega. Don\'t confuse it with <i>seller</i> (vendedor), which sounds the same!'),
-  dict(id='v3', q='“The Spanish cheese <b>made it into</b> the top fourteen” means it…', opts=['was made for the top fourteen','managed to get a place in the top fourteen','won the competition','was rejected'], a=1, es='make it into = conseguir entrar en, colarse en', why='Common in sport and competitions: <i>Spain made it into the final</i>.')]),
+  dict(id='v1', q='“Honestly, I\'m still <b>torn</b>.” This means Tom…', opts=['is very tired','can\'t decide between two options','is angry about the offer','has already said yes'], a=1, es='be torn (between) = estar dividido/a, no decidirse', why='<i>Torn</i> comes from <i>tear</i> (romper): you feel pulled in two directions. <i>I\'m torn between the two jobs.</i>'),
+  dict(id='v2', q='“I found it hard to <b>switch off</b> in the evenings.” Here, <i>switch off</i> means…', opts=['turn off the computer','stop thinking about work and relax','go to bed early','leave the house'], a=1, es='switch off = desconectar', why='Literally it\'s for machines (<i>switch off the light</i>), but we also use it for people who need to relax.'),
+  dict(id='v3', q='The company offers an <b>allowance</b> for a co-working space. An <i>allowance</i> is…', opts=['a permission','an office','an amount of money for a specific purpose','a type of contract'], a=2, es='allowance = asignación, ayuda económica, plus', why='Common at work: <i>a travel allowance</i>, <i>a meal allowance</i>. Don\'t confuse it with <i>allow</i> (permitir).')]),
 ]
-TIPS={'Detail':'In detail questions, the recording often mentions <b>several</b> options. Listen for the exact fact the question asks about, not just a word you recognise.'}
+TIPS={'Final decision':'In conversations, people often change their mind. Listen <b>until the end</b>: the final decision usually comes last, and it may have a condition (<i>if</i>, <i>as long as</i>, <i>unless</i>).','Detail':'In detail questions, the recording often mentions <b>several</b> options. Listen for the exact fact the question asks about, not just a word you recognise.'}
 
 def build(l):
     k=0; parts=[]; plain=[]
@@ -47,17 +51,17 @@ for l in LS:
         secs=round(d/5)*5
     n=l['n']; prev=LS[n-2] if n>1 else None; nxt=LS[n] if n<len(LS) else None
     nav=(f'<a class="btn btn-secondary" href="listening-{prev["n"]}-{prev["slug"]}.html">← Listening {prev["n"]}</a>' if prev else '<span></span>')+(f'<a class="btn btn-primary" href="listening-{nxt["n"]}-{nxt["slug"]}.html">Listening {nxt["n"]} →</a>' if nxt else '<a class="btn btn-primary" href="/#listening">More listening →</a>')
-    data=dict(q=l['q'],vocab=l['vocab'],tip=TIPS[l['q']['type']],audio=l['audio'])
+    data=dict(q=l['q'],vocab=l['vocab'],tip=TIPS[l['q']['type']],audio=l['audio'],names=l['names'],gender=l.get('gender'))
     waves=''.join(f'<i style="animation-delay:{(i*0.13)%1:.2f}s"></i>' for i in range(28))
-    html=(TPL.replace('/*COMMON_CSS*/',css).replace('/*COMMON_JS*/',js).replace('{{N}}',str(n)).replace('{{EM}}',l['em']).replace('{{TOPIC}}',l['topic'])
-      .replace('{{TITLE}}',l['title']).replace('{{FORMAT}}',l['fmt']).replace('{{DATE}}',l['date']).replace('{{SECS}}',str(secs)).replace('{{WAVES}}',waves)
+    html=(TPL.replace('/*COMMON_CSS*/',css).replace('/*COMMON_JS*/',js).replace('{{N}}',str(n)).replace('{{EM}}',l['em']).replace('{{KIND}}',l.get('kind','Current affairs')).replace('{{TOPIC}}',l['topic'])
+      .replace('{{TITLE}}',l['title']).replace('{{FORMAT}}',l['fmt']).replace('{{DATELINE}}',(l['date']+' · ') if l['date'] else '').replace('{{CREDIT}}',l.get('credit') or ('Script written for this site from real news reports: '+' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in l['sources']))).replace('{{SECS}}',str(secs)).replace('{{WAVES}}',waves)
       .replace('{{SCRIPT}}',html_script).replace('{{NAV}}',nav).replace('{{DATA}}',json.dumps(data,ensure_ascii=False))
       .replace('{{SOURCES}}',' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for t,u in l['sources'])))
     out=REPO/'activities'/'listening'/f'listening-{n}-{l["slug"]}.html'; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(html)
     post=dict(title=f'Listening {n}: {l["title"]}', skill='listening', kind='activity', level='SLP 2',
-      tags=['listening','current-affairs','multiple-choice','vocabulary','slp-listening','news'],
-      summary=f'A short radio news item (about {secs} seconds) with one SLP-style question, the transcript and vocabulary practice. Topic: {l["topic"].lower()}.',
-      body=f'A real news story from {l["date"]}, presented as a short radio report, like the recordings in the STANAG listening test.\n\n## Inside\n- **A recording of about {secs} seconds** that you can play **twice**, like in the exam (or as many times as you want in practice mode).\n- **One exam-style question** with four options. When you answer, you see why each option is right or wrong.\n- The **transcript** opens after you answer, with the key sentence highlighted.\n- **Three vocabulary questions** with the Spanish translation.\n\nThe script was written for SLP Prep Room from real news reports; the source is linked on the page.',
+      tags=l.get('tags') or ['listening','current-affairs','multiple-choice','vocabulary','slp-listening','news'],
+      summary=f'{l["fmt"].split(" · ")[0]} of about {secs} seconds with one SLP-style question, the transcript and vocabulary practice. Topic: {l["topic"].lower()}.',
+      body=f'{l["fmt"].split(" · ")[0]} ({l["fmt"].split(" · ")[1]}) like the recordings in the STANAG listening test.\n\n## Inside\n- **A recording of about {secs} seconds** that you can play **twice**, like in the exam (or as many times as you want in practice mode).\n- **One exam-style question** with four options. When you answer, you see why each option is right or wrong.\n- The **transcript** opens after you answer, with the key sentence highlighted.\n- **Three vocabulary questions** with the Spanish translation.\n\n'+(l.get('credit') or 'The script was written for SLP Prep Room from real news reports; the source is linked on the page.'),
       url=f'/activities/listening/listening-{n}-{l["slug"]}.html', date='2026-11-30', pinned=False)
     (REPO/'content'/'posts'/f'2026-11-30-listening-{n}-{l["slug"]}.json').write_text(json.dumps(post,ensure_ascii=False,indent=2))
     print(n, wc, 'words ≈', secs, 's')

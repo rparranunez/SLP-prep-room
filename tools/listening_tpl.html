@@ -85,7 +85,7 @@
     <div>
       <a class="back" href="/#listening">← SLP Prep Room · Listening</a>
       <h1 style="color:#fff">Listening {{N}}: {{TITLE}}</h1>
-      <p style="color:#fff">Current affairs · {{TOPIC}} · SLP 2 listening practice · 1 exam question + vocabulary</p>
+      <p style="color:#fff">{{KIND}} · {{TOPIC}} · SLP 2 listening practice · 1 exam question + vocabulary</p>
     </div>
   </div>
 </header>
@@ -93,7 +93,7 @@
   <div class="layout">
     <div style="display:grid;gap:18px">
       <section class="player" id="player" aria-label="Audio player">
-        <div class="top"><span>📻 {{FORMAT}}</span><span>{{DATE}} · about {{SECS}} seconds</span></div>
+        <div class="top"><span>📻 {{FORMAT}}</span><span>{{DATELINE}}about {{SECS}} seconds</span></div>
         <div class="radio">
           <button type="button" class="playbtn" id="play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
           <div class="waves" aria-hidden="true">{{WAVES}}</div>
@@ -129,7 +129,7 @@
   </div>
   <div class="navrow">{{NAV}}</div>
 </main>
-<footer class="foot"><div class="wrap"><span>SLP Prep Room · Listening · Script written for this site from real news reports: {{SOURCES}}</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Listening · {{CREDIT}}</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
 <script>
 /*COMMON_JS*/
 const D={{DATA}};
@@ -147,10 +147,11 @@ function pickVoices(){
   const score=v=>(/natural|neural|online/i.test(v.name)?10:0)+(/^en[-_]GB/i.test(v.lang)?4:0)+(/google/i.test(v.name)?3:0)+(/(Sonia|Libby|Ryan|Thomas|Daniel|Serena|Kate|Arthur|Martha)/.test(v.name)?3:0);
   const sorted=[...vs].sort((a,b)=>score(b)-score(a));
   const fem=/female|sonia|libby|serena|kate|martha|hazel|susan|zira|aria|jenny|emma|samantha|karen|moira|tessa|fiona/i, male=/male|ryan|thomas|daniel|arthur|george|guy|david|mark|alex|oliver|fred/i;
-  vB=sorted.find(v=>fem.test(v.name)&&!/\bmale\b/i.test(v.name))||sorted[0];
-  vA=sorted.find(v=>male.test(v.name)&&v!==vB&&!/female/i.test(v.name))||sorted.find(v=>v!==vB)||sorted[0];
+  const F=sorted.find(v=>fem.test(v.name)&&!/\bmale\b/i.test(v.name))||sorted[0];
+  const M=sorted.find(v=>male.test(v.name)&&v!==F&&!/female/i.test(v.name))||sorted.find(v=>v!==F)||sorted[0];
+  const g=D.gender||{p:'m',r:'f'};vA=g.p==='f'?F:M;vB=g.r==='f'?F:M;if(vA===vB)vB=sorted.find(v=>v!==vA)||vA;
   const opts=sorted.map((v,i)=>`<option value="${i}">${esc(v.name)}</option>`).join('');
-  $('voicebox').innerHTML=`🔈 Computer voices (they depend on your browser; Chrome and Edge sound best). <label style="display:inline-flex;margin-top:6px">Presenter <select id="selA">${opts}</select></label> <label style="display:inline-flex">Reporter <select id="selB">${opts}</select></label>`;
+  $('voicebox').innerHTML=`🔈 Computer voices (they depend on your browser; Chrome and Edge sound best). <label style="display:inline-flex;margin-top:6px">${esc(D.names.p)} <select id="selA">${opts}</select></label> <label style="display:inline-flex">${esc(D.names.r)} <select id="selB">${opts}</select></label>`;
   $('selA').value=sorted.indexOf(vA);$('selB').value=sorted.indexOf(vB);
   $('selA').onchange=e=>vA=sorted[+e.target.value];$('selB').onchange=e=>vB=sorted[+e.target.value];
 }
