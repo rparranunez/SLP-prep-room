@@ -1,5 +1,5 @@
 {
-  "title": "40+ linkers to make your writing flow",
+  "title": "71 linkers to make your writing flow (with Spanish translations)",
   "skill": "writing",
   "kind": "material",
   "level": "SLP 2",
@@ -9,11 +9,12 @@
     "organisation",
     "emails",
     "essays",
-    "reports"
+    "reports",
+    "punctuation"
   ],
-  "summary": "The linkers you need for emails, essays and reports, grouped by what they do.",
-  "body": "Linkers show the reader how your ideas connect. Use a variety, but don't put one in every sentence.\n\n## Order and sequence\n- Firstly, … / First of all, … / To begin with, …\n- Secondly, … / Then, … / Next, …\n- Finally, … / Lastly, …\n\n## Add an idea\n- In addition, … / Moreover, … / Furthermore, …\n- What is more, … / Besides, …\n- … as well. / … too.\n\n## Contrast\n- However, … / Nevertheless, …\n- On the other hand, … (to move to the other side)\n- Although + clause: *Although the room is large, it is very noisy.*\n- Despite / In spite of + noun or -ing: *Despite the rain, the exercise continued.*\n\n## Cause and result\n- because + clause / because of + noun\n- As a result, … / Therefore, … / Consequently, …\n- This is because…\n\n## Examples and details\n- For example, … / For instance, …\n- such as + noun: *places such as rivers or mountains*\n- To be more precise, …\n\n## Purpose\n- to / in order to / so as to + verb\n- in order not to / so as not to + verb\n- so that + subject + can / could / would\n\n## Conclusion\n- To sum up, … / All in all, … / To conclude, …\n- All things considered, … / Taking everything into account, …\n\n## Watch out\n- **However** goes at the start of a sentence with a comma after it: *However, the situation has not improved.*\n- **Although** joins two ideas in one sentence. Don't write *Although… but…*\n- **Despite** is never followed by a subject and a verb: ~~despite it was late~~ → *despite the late hour* / *although it was late*.",
-  "url": "",
+  "summary": "Every linker you need for emails, essays and reports: translation, grammar, punctuation, register and an example. Plus false friends, flashcards and a quiz.",
+  "body": "Linkers show the reader how your ideas connect, and examiners look for a **variety of linkers used correctly**.\n\n## Inside\n- **71 linkers in 12 groups**: sequence, addition, contrast, cause, result, purpose, examples, clarifying, condition, time, topic and conclusion.\n- For each one: **Spanish translation**, what comes after it (*+ clause*, *+ noun*, *+ -ing*…), **register**, an **example** with its translation and a **usage note**.\n- A **search box**: type in English or Spanish (*sin embargo*, *aunque*…).\n- **Punctuation made easy**: the three families of linkers, with visual diagrams.\n- **Traps and false friends**: *actually*, *eventually*, *in case*, *although… but*, *despite of*…\n- A **model essay** with the linkers highlighted by colour.\n- **Flashcards** (Spanish → English) and a **14-question quiz**.",
+  "url": "/activities/writing/linkers.html",
   "date": "2026-11-30",
   "pinned": false
 }

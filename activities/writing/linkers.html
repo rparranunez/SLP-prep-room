@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linkers for writing · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--color-neutral-400);border-radius:999px;padding:6px 16px;background:var(--color-bg)}
+.search input{border:0;outline:0;background:transparent;flex:1;font-size:16px;min-width:0}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.group{margin-bottom:26px}
+.ghead{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ghead .em{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:32px;flex:none}
+.ghead h3{margin:0;font-size:24px}
+.ghead p{margin:0;font-size:15px;color:var(--color-neutral-700)}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.lc{background:var(--color-bg);border:1px solid var(--line);border-left:6px solid var(--gc);border-radius:16px;padding:14px 16px;display:grid;gap:5px;align-content:start}
+.lc .top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.lc .w{font-size:20px;font-weight:800;line-height:1.25}
+.lc .badges{display:flex;flex-wrap:wrap;gap:5px}
+.fb{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:800;line-height:1.8;background:var(--color-surface);color:var(--color-neutral-700);font-family:ui-monospace,Menlo,monospace}
+.lc .exa{font-size:16px;margin-top:2px}
+.lc .exa b{background:color-mix(in srgb,var(--gc) 22%,transparent);border-radius:4px;padding:0 3px}
+.lc .say{width:30px;height:30px}
+.empty{padding:30px;text-align:center;color:var(--color-neutral-700)}
+/* punctuation */
+.pat{display:grid;gap:14px}
+.pat .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center}
+@media (max-width:760px){.pat .card{grid-template-columns:1fr}}
+.blocks{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-weight:700;font-size:15px}
+.blk{padding:6px 12px;border-radius:10px;background:var(--color-neutral-300)}
+.blk.l{background:var(--color-text);color:var(--color-bg)}
+.blk.p{background:transparent;padding:0 2px;font-size:24px;font-weight:800;color:var(--color-accent-700)}
+.blocks+.blocks{margin-top:8px}
+.pat .es{display:block;margin-top:6px}
+/* flashcards */
+.flash{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.fcard{perspective:1000px;height:220px;border:0;background:none;padding:0;width:100%}
+.fin{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .fin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:grid;place-items:center;text-align:center;padding:20px;gap:6px}
+.face.f1{background:linear-gradient(150deg,#ffd9cc,#ff9a7c);color:#22192f}
+.face.f2{background:linear-gradient(150deg,#22192f,#4a3a60);color:#fff;transform:rotateY(180deg)}
+.face .big{font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.2}
+.face small{font-weight:700;opacity:.75;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.flash{grid-template-columns:1fr}}
+/* model */
+.essay{font-size:17.5px;line-height:1.85}
+.essay b{border-radius:5px;padding:1px 4px;font-weight:700}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:14px}
+.leg span{display:inline-flex;gap:6px;align-items:center}
+.leg i{width:18px;height:12px;border-radius:4px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffc58f"/></linearGradient></defs>
+    <rect width="1200" height="230" fill="url(#sky)"/>
+    <path d="M0 200 C 250 180, 500 210, 700 196 S 1000 180, 1200 200 L1200 230 L0 230Z" fill="#e8705f"/>
+    <g font-family="Lexend,sans-serif" font-weight="800" font-size="20">
+      <g class="float"><rect x="640" y="46" width="150" height="56" rx="14" fill="#fff"/><text x="715" y="81" text-anchor="middle" fill="#22192f">idea 1</text></g>
+      <g class="float2"><rect x="830" y="56" width="140" height="44" rx="22" fill="#22192f"/><text x="900" y="84" text-anchor="middle" fill="#ffd9cc" font-size="18">However,</text></g>
+      <g class="float"><rect x="1010" y="46" width="150" height="56" rx="14" fill="#fff"/><text x="1085" y="81" text-anchor="middle" fill="#22192f">idea 2</text></g>
+      <path d="M790 78 h40 M970 78 h40" stroke="#22192f" stroke-width="5" stroke-linecap="round"/>
+      <g class="float2"><rect x="700" y="130" width="140" height="44" rx="22" fill="#fff" opacity=".9"/><text x="770" y="158" text-anchor="middle" fill="#b8321a" font-size="18">Moreover,</text></g>
+      <g class="float"><rect x="880" y="140" width="160" height="44" rx="22" fill="#22192f" opacity=".9"/><text x="960" y="168" text-anchor="middle" fill="#fff" font-size="18">As a result,</text></g>
+    </g>
+  </svg>
+  <div class="wrap">
+    <a class="back" href="/">← SLP Prep Room</a>
+    <h1>Linkers &amp; connectors</h1>
+    <p id="herop">Linkers grouped by what they do, with Spanish translations, punctuation and usage notes · Writing · SLP 2</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#list">📚 All linkers</a>
+  <a class="tab" href="#punct">✏️ Punctuation</a>
+  <a class="tab" href="#traps">⚠️ Traps</a>
+  <a class="tab" href="#model">📝 Model text</a>
+  <a class="tab" href="#flash">🃏 Flashcards</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="list">
+  <div class="tip"><span class="ico">🧭</span><div><small>What are linkers?</small>Linkers (also called <i>connectors</i> or <i>discourse markers</i>) are signposts: they tell the reader where your text is going. In the STANAG writing exam, examiners look for <b>a variety of linkers used correctly</b>. But don't put one in every sentence: too many linkers make a text heavy. 🇪🇸 <span style="color:var(--color-neutral-700)">Son los conectores: indican al lector cómo se relacionan tus ideas.</span></div></div>
+  <div class="tools">
+    <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search in English or Spanish: however, sin embargo, aunque…" aria-label="Search linkers"></label>
+    <label class="chip" style="cursor:pointer"><input type="checkbox" id="hideEs" style="accent-color:var(--color-accent)"> Hide Spanish</label>
+  </div>
+  <div class="fchips" id="fchips" role="group" aria-label="Filter by function"></div>
+  <div class="note" style="margin:-10px 0 18px">Key: <span class="fb">+ clause</span> subject + verb · <span class="fb">+ noun</span> noun / pronoun · <span class="fb">+ -ing</span> gerund · <span class="fb">+ verb</span> infinitive · <span class="tag formal">formal</span> essays, reports, formal emails · <span class="tag informal">informal</span> informal emails, speaking</div>
+  <div id="groups"></div>
+</section>
+
+<section class="sec" id="punct">
+  <div class="shead"><span class="bignum">✏️</span><div><h2 class="h2">Punctuation made easy</h2><p class="intro">Linkers belong to three families. Each family has its own grammar and punctuation. Learn the pattern and you will never put a comma in the wrong place again.</p></div></div>
+  <div class="pat">
+    <div class="card"><div><div class="kicker">Family 1 · Sentence linkers</div><h3>However, Therefore, Moreover, As a result, In addition…</h3><p class="note">They connect two <b>separate sentences</b>. They usually go at the start, followed by a <b>comma</b>.</p></div>
+      <div><div class="blocks"><span class="blk">The flat is small</span><span class="blk p">.</span><span class="blk l">However,</span><span class="blk">it is very bright</span><span class="blk p">.</span></div>
+      <div class="blocks"><span class="blk">The flat is small</span><span class="blk p">;</span><span class="blk l">however,</span><span class="blk">it is very bright</span><span class="blk p">.</span></div>
+      <span class="es">El piso es pequeño. Sin embargo, es muy luminoso.</span></div></div>
+    <div class="card"><div><div class="kicker" style="color:var(--teal)">Family 2 · Clause linkers (conjunctions)</div><h3>although, because, while, whereas, so that, unless, if, when…</h3><p class="note">They join two ideas in <b>one sentence</b>. They are followed by a <b>subject + verb</b>. If the linker comes first, put a comma between the two parts.</p></div>
+      <div><div class="blocks"><span class="blk l">Although</span><span class="blk">the flat is small</span><span class="blk p">,</span><span class="blk">it is very bright</span><span class="blk p">.</span></div>
+      <div class="blocks"><span class="blk">It is very bright</span><span class="blk l">although</span><span class="blk">the flat is small</span><span class="blk p">.</span></div>
+      <span class="es">Aunque el piso es pequeño, es muy luminoso.</span></div></div>
+    <div class="card"><div><div class="kicker" style="color:var(--plum)">Family 3 · Prepositions</div><h3>despite, in spite of, because of, due to, in addition to, apart from…</h3><p class="note">They are followed by a <b>noun</b> or an <b>-ing form</b>, never by subject + verb.</p></div>
+      <div><div class="blocks"><span class="blk l">Despite</span><span class="blk">its size</span><span class="blk p">,</span><span class="blk">the flat is very bright</span><span class="blk p">.</span></div>
+      <div class="blocks"><span class="blk l">Despite</span><span class="blk">being small</span><span class="blk p">,</span><span class="blk">the flat is very bright</span><span class="blk p">.</span></div>
+      <span class="es">A pesar de su tamaño / de ser pequeño, el piso es muy luminoso.</span></div></div>
+  </div>
+  <div class="tip" style="margin-top:18px"><span class="ico">🔁</span><div><small>Same meaning, different family</small><b>Although</b> the weather was bad, we went out. → <b>Despite</b> the bad weather, we went out. → The weather was bad. <b>However</b>, we went out.<br><span class="es">Aunque hacía mal tiempo… / A pesar del mal tiempo… / Hacía mal tiempo. Sin embargo…</span><br>Transforming sentences like this is excellent practice, and it adds variety to your writing.</div></div>
+</section>
+
+<section class="sec" id="traps">
+  <div class="shead"><span class="bignum">⚠️</span><div><h2 class="h2">Traps and false friends</h2><p class="intro">These are the mistakes I see most often in your writing. Check your texts for them before you hand them in!</p></div></div>
+  <div class="mist grid" id="mist"></div>
+</section>
+
+<section class="sec" id="model">
+  <div class="shead"><span class="bignum">📝</span><div><h2 class="h2">Linkers in action</h2><p class="intro">A model opinion essay of about 200 words. The linkers are highlighted by colour. Notice that they are <b>varied</b> and <b>not in every sentence</b>.</p></div></div>
+  <div class="card" style="max-width:900px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><div class="kicker">Should people work from home?</div><button type="button" class="btn btn-secondary" id="playEssay">🔊 Listen</button></div>
+    <div class="essay" id="essay"></div>
+    <div class="leg" id="leg"></div>
+  </div>
+</section>
+
+<section class="sec" id="flash">
+  <div class="shead"><span class="bignum">🃏</span><div><h2 class="h2">Flashcards</h2><p class="intro">See the Spanish, say the English linker out loud, then click the card to check. Choose a group to focus on one type.</p></div></div>
+  <div class="fchips" id="fgroups" role="group" aria-label="Flashcard group"></div>
+  <div class="flash">
+    <button type="button" class="fcard" id="fcard" aria-label="Flip card"><div class="fin"><div class="face f1"><div><small id="fgrp"></small><div class="big" id="fes"></div><small style="display:block;margin-top:10px">Click to see the English</small></div></div><div class="face f2"><div><small>English</small><div class="big" id="fen"></div><div id="fex" style="margin-top:8px;font-size:15px;opacity:.85"></div></div></div></div></button>
+    <div style="display:grid;gap:8px"><button type="button" class="btn btn-primary" id="fnext">Next card →</button><button type="button" class="btn btn-secondary" id="flip">↻ Flip</button><span class="note" id="fcount" style="text-align:center"></span></div>
+  </div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">✅</span><div><h2 class="h2">Practice</h2><p class="intro">Choose the correct linker. Think about meaning <b>and</b> grammar: what comes after the gap?</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Writing · 🇪🇸 Translations show the meaning, not a word-for-word equivalent.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// highlight the tab of the section in view
+(function(){const tabs=[...document.querySelectorAll('.tab[href^="#"]')];if(!tabs.length||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+en.target.id));const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.scrollIntoView&&on.parentElement.scrollWidth>on.parentElement.clientWidth){on.parentElement.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}})},{rootMargin:'-40% 0px -55% 0px'});
+tabs.forEach(t=>{const s=document.querySelector(t.getAttribute('href'));if(s)io.observe(s)})})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+// group: [id, emoji, title, subtitle, colour, items]
+// item: [linker, spanish, follows, register (n/f/i), example (with **linker**), example translation, note]
+const L=[
+['seq','🔢','Order and sequence','Put your points or steps in order.','#ff7a52',[
+ ['Firstly, / First of all,','En primer lugar,','sentence','n','**First of all,** we need to agree on a date.','En primer lugar, tenemos que acordar una fecha.','<i>Firstly</i> is more typical of essays; <i>First of all</i> also works in speaking.'],
+ ['To begin with,','Para empezar,','sentence','n','**To begin with,** the hotel was too far from the centre.','Para empezar, el hotel estaba demasiado lejos del centro.','Good to introduce the first of several reasons.'],
+ ['Secondly, / Thirdly,','En segundo / tercer lugar,','sentence','n','**Secondly,** public transport is cheaper.','En segundo lugar, el transporte público es más barato.',''],
+ ['Then, / Next,','Luego, / Después,','sentence','n','Fill in the form. **Then,** send it to the office.','Rellena el formulario. Luego, envíalo a la oficina.','Perfect for instructions and stories.'],
+ ['After that,','Después de eso,','sentence','n','We had lunch. **After that,** we visited the museum.','Comimos. Después, visitamos el museo.','<i>After</i> alone is a preposition/conjunction: <i>after lunch</i>, <i>after we had lunch</i>.'],
+ ['Finally, / Lastly,','Por último, / Finalmente,','sentence','n','**Finally,** I would like to thank you for your help.','Por último, me gustaría agradecerle su ayuda.','For the last point in a list. Not the same as <i>At last</i> (see Traps).']]],
+['add','➕','Adding ideas','Give more information or another argument.','#2fa596',[
+ ['also','también','mid','n','The room was dirty. The staff were **also** very rude.','La habitación estaba sucia. Además, el personal fue muy maleducado.','Goes <b>before</b> the main verb and <b>after</b> <i>be</i>: <i>I <b>also</b> think…</i> / <i>It is <b>also</b> cheap</i>.'],
+ ['too / as well','también','end','i','I\'d like a coffee **too**. / She speaks French **as well**.','Yo también quiero un café. / Ella también habla francés.','At the end of the sentence. More common in informal English.'],
+ ['In addition,','Además,','sentence','f','**In addition,** the course includes two exams.','Además, el curso incluye dos exámenes.','Safe and formal: excellent in reports and formal emails.'],
+ ['Moreover, / Furthermore,','Además, / Es más,','sentence','f','**Moreover,** the new system is easier to use.','Además, el nuevo sistema es más fácil de usar.','Formal. Use them for a <b>stronger</b> extra argument.'],
+ ['What is more,','Es más, / Lo que es más,','sentence','n','It\'s cheap. **What is more,** it\'s very close to the station.','Es barato. Es más, está muy cerca de la estación.','<i>What\'s more</i> in informal writing.'],
+ ['Besides,','Además, / Aparte de eso,','sentence','i','I don\'t want to go out. **Besides,** it\'s raining.','No quiero salir. Además, está lloviendo.','Common in speaking, often for an extra reason. Don\'t confuse with <i>beside</i> (= al lado de).'],
+ ['In addition to / As well as','Además de','prep','n','**In addition to** English, she speaks German.','Además de inglés, habla alemán.','+ noun or -ing: <i>as well as <b>working</b>, he studies</i>.'],
+ ['Apart from','Aparte de','prep','n','**Apart from** the price, everything was perfect.','Aparte del precio, todo fue perfecto.','Can mean <i>además de</i> or <i>excepto</i>, depending on the context.'],
+ ['not only… but also…','no solo… sino también…','mid','f','The plan is **not only** cheap **but also** effective.','El plan no solo es barato, sino también eficaz.','Elegant in essays. At the start of a sentence it needs inversion: <i>Not only <b>is it</b> cheap…</i> (C1).']]],
+['con','↔️','Contrast','Show a difference or an unexpected idea.','#e0452a',[
+ ['but','pero','clause','n','The hotel was nice, **but** it was expensive.','El hotel estaba bien, pero era caro.','Usually <b>not</b> at the start of a sentence in formal writing: use <i>However,</i> instead.'],
+ ['However,','Sin embargo,','sentence','n','The plan is good. **However,** it is too expensive.','El plan es bueno. Sin embargo, es demasiado caro.','The most useful contrast linker for writing. Comma after it!'],
+ ['Nevertheless, / Nonetheless,','No obstante, / Aun así,','sentence','f','It was raining. **Nevertheless,** the event went ahead.','Estaba lloviendo. No obstante, el evento se celebró.','Formal. The second idea is surprising after the first.'],
+ ['Although / Even though','Aunque','clause','n','**Although** he was tired, he finished the report.','Aunque estaba cansado, terminó el informe.','<i>Even though</i> is stronger. Never <span class="bad">Although… but</span>.'],
+ ['though','aunque / sin embargo','end','i','The food was great. The service was slow, **though**.','La comida era genial. El servicio fue lento, eso sí.','At the end of a sentence = however. Very common in speaking.'],
+ ['Despite / In spite of','A pesar de','prep','n','**Despite** the rain, we went for a walk.','A pesar de la lluvia, salimos a pasear.','+ noun or -ing. Never <span class="bad">despite of</span> or <span class="bad">in spite the</span>.'],
+ ['Despite the fact that','A pesar de que','clause','f','**Despite the fact that** it was late, they kept working.','A pesar de que era tarde, siguieron trabajando.','Use it when you need subject + verb after <i>despite</i>.'],
+ ['On the other hand,','Por otro lado,','sentence','n','Cities are exciting. **On the other hand,** they are noisy.','Las ciudades son emocionantes. Por otro lado, son ruidosas.','Compares two sides of the same topic. Ideal for pros and cons essays.'],
+ ['whereas / while','mientras que','clause','f','I love the sea, **whereas** my sister prefers the mountains.','A mí me encanta el mar, mientras que mi hermana prefiere la montaña.','Compares two different things or people.'],
+ ['In contrast, / By contrast,','En cambio, / Por el contrario,','sentence','f','Spain is warm. **In contrast,** Norway is cold most of the year.','España es cálida. En cambio, Noruega es fría casi todo el año.',''],
+ ['On the contrary,','Al contrario,','sentence','n','It wasn\'t boring. **On the contrary,** it was fascinating.','No fue aburrido. Al contrario, fue fascinante.','Only to say the opposite of something negative just mentioned. Not = <i>on the other hand</i>!']]],
+['cau','👉','Cause and reason','Explain why something happens.','#2357a8',[
+ ['because','porque','clause','n','I stayed at home **because** I was ill.','Me quedé en casa porque estaba enfermo/a.','+ subject + verb.'],
+ ['because of','por / a causa de','prep','n','The flight was cancelled **because of** the fog.','El vuelo se canceló por la niebla.','+ noun. <span class="bad">because the fog</span>.'],
+ ['due to / owing to','debido a','prep','f','**Due to** heavy traffic, the bus arrived late.','Debido al tráfico denso, el autobús llegó tarde.','Formal versions of <i>because of</i>.'],
+ ['as / since','como / ya que','clause','n','**As** it was late, we took a taxi.','Como era tarde, cogimos un taxi.','Often at the start of the sentence. <i>Since</i> also means <i>desde</i> (time).'],
+ ['This is because…','Esto se debe a que…','sentence','n','Many people work from home. **This is because** it saves time.','Mucha gente trabaja desde casa. Esto se debe a que ahorra tiempo.','Great for explaining a point in an essay.'],
+ ['The reason (why)… is that…','La razón por la que… es que…','sentence','n','**The reason why** I\'m writing **is that** my order hasn\'t arrived.','El motivo por el que escribo es que mi pedido no ha llegado.','Not <span class="bad">is because</span> in formal writing.']]],
+['res','➡️','Result and consequence','Show what happens because of something.','#7a3f8f',[
+ ['so','así que / por lo que','clause','n','It was raining, **so** we stayed at home.','Estaba lloviendo, así que nos quedamos en casa.','Comma before <i>so</i>. More typical of informal writing.'],
+ ['Therefore,','Por lo tanto,','sentence','f','The company lost money. **Therefore,** it closed two shops.','La empresa perdió dinero. Por lo tanto, cerró dos tiendas.','Formal. Can also go after the subject: <i>It <b>therefore</b> closed…</i>'],
+ ['As a result,','Como resultado, / En consecuencia,','sentence','n','He didn\'t study. **As a result,** he failed the exam.','No estudió. Como resultado, suspendió el examen.','Very safe and clear.'],
+ ['Consequently, / As a consequence,','Por consiguiente, / En consecuencia,','sentence','f','Prices rose. **Consequently,** sales fell.','Los precios subieron. Por consiguiente, las ventas bajaron.','Formal.'],
+ ['That is why…','Por eso…','sentence','n','I love languages. **That is why** I study English.','Me encantan los idiomas. Por eso estudio inglés.','<i>That\'s why</i> in informal writing.'],
+ ['so… that / such a… that','tan… que','mid','n','The test was **so** difficult **that** nobody finished.','El examen era tan difícil que nadie lo terminó.','<i>so</i> + adjective; <i>such (a)</i> + noun: <i>such a difficult test that…</i>']]],
+['pur','🎯','Purpose','Explain what something is for.','#9a6a00',[
+ ['to + verb','para','verb','n','I\'m writing **to** complain about the service.','Le escribo para quejarme del servicio.','Never <span class="bad">for complain</span> or <span class="bad">for to complain</span>.'],
+ ['in order to / so as to','con el fin de / para','verb','f','We left early **in order to** avoid the traffic.','Salimos temprano para evitar el tráfico.','More formal than <i>to</i>.'],
+ ['in order not to / so as not to','para no','verb','f','I set two alarms **so as not to** oversleep.','Puse dos alarmas para no quedarme dormido/a.','<span class="bad">in order to not</span> is less correct in formal writing.'],
+ ['so that','para que','clause','n','I\'ll send you the file **so that** you can check it.','Te enviaré el archivo para que puedas revisarlo.','+ subject + <i>can / could / will / would</i>.']]],
+['exa','💡','Examples','Support your ideas with concrete examples.','#0f7b74',[
+ ['For example, / For instance,','Por ejemplo,','sentence','n','There are many ways to save. **For example,** you can cook at home.','Hay muchas formas de ahorrar. Por ejemplo, puedes cocinar en casa.','<i>e.g.</i> is the written abbreviation, but avoid it in exams.'],
+ ['such as','como','prep','n','I enjoy outdoor sports **such as** hiking and cycling.','Me gustan los deportes al aire libre como el senderismo y el ciclismo.','+ noun. Introduces examples inside a sentence.'],
+ ['like','como','prep','i','I love cities **like** Rome and Paris.','Me encantan ciudades como Roma y París.','Informal version of <i>such as</i>.'],
+ ['In particular, / Especially','En particular, / Especialmente','sentence','n','I like Italian food, **especially** pasta.','Me gusta la comida italiana, especialmente la pasta.','Not <span class="bad">specially</span> in this sense.']]],
+['cla','🔍','Clarifying and emphasising','Explain an idea better or make it stronger.','#5c5160',[
+ ['In other words,','En otras palabras, / Es decir,','sentence','n','The project is over budget. **In other words,** we need more money.','El proyecto supera el presupuesto. Es decir, necesitamos más dinero.',''],
+ ['That is (to say),','Es decir,','sentence','f','I\'ll be there in a week, **that is**, on Monday.','Estaré allí dentro de una semana, es decir, el lunes.','Written <i>i.e.</i>, but avoid it in exams.'],
+ ['In fact, / Actually,','De hecho, / En realidad,','sentence','n','It wasn\'t cheap. **In fact,** it was the most expensive hotel in town.','No era barato. De hecho, era el hotel más caro de la ciudad.','<i>Actually</i> ≠ <i>actualmente</i> (see Traps).'],
+ ['Indeed,','Efectivamente, / En efecto,','sentence','f','The situation is serious. **Indeed,** it is getting worse.','La situación es grave. De hecho, está empeorando.','Formal. Confirms and strengthens the idea before.'],
+ ['Clearly, / Obviously,','Claramente, / Evidentemente,','sentence','n','**Clearly,** something needs to change.','Evidentemente, algo tiene que cambiar.','Don\'t overuse them: they can sound arrogant.']]],
+['con2','❓','Condition','Say what happens in certain situations.','#b8321a',[
+ ['if','si','clause','n','**If** you need help, call me.','Si necesitas ayuda, llámame.','No <i>will</i> after <i>if</i> in first conditional: <span class="bad">If it will rain</span>.'],
+ ['unless','a menos que / si no','clause','n','We\'ll go out **unless** it rains.','Saldremos a menos que llueva.','= <i>if… not</i>. The verb is affirmative: <span class="bad">unless it doesn\'t rain</span>.'],
+ ['as long as / provided (that)','siempre que / siempre y cuando','clause','f','You can borrow my car **as long as** you drive carefully.','Puedes coger mi coche siempre que conduzcas con cuidado.','+ present simple, not <i>will</i>.'],
+ ['otherwise','si no / de lo contrario','sentence','n','Hurry up. **Otherwise,** we\'ll miss the bus.','Date prisa. Si no, perderemos el autobús.',''],
+ ['in case','por si (acaso)','clause','n','Take an umbrella **in case** it rains.','Coge un paraguas por si llueve.','≠ <i>en caso de que</i> (= <i>if</i>). See Traps.']]],
+['tim','⏱️','Time','Show when things happen. Essential for stories and reports.','#0f7b74',[
+ ['when','cuando','clause','n','**When** I arrived, the meeting had started.','Cuando llegué, la reunión había empezado.','No <i>will</i> after <i>when</i> for the future: <span class="bad">when I will arrive</span>.'],
+ ['while','mientras','clause','n','**While** I was cooking, the phone rang.','Mientras cocinaba, sonó el teléfono.','Often with past continuous.'],
+ ['as soon as','en cuanto / tan pronto como','clause','n','I\'ll call you **as soon as** I get home.','Te llamaré en cuanto llegue a casa.','Present simple for the future.'],
+ ['until','hasta (que)','clause','n','Wait here **until** I come back.','Espera aquí hasta que vuelva.','<i>until</i> = time; <i>as far as</i> = distance (<i>hasta la estación</i>).'],
+ ['before / after + -ing','antes de / después de','prep','n','Read the task carefully **before writing**.','Lee la tarea con atención antes de escribir.','<span class="bad">before to write</span>.'],
+ ['during','durante','prep','n','I fell asleep **during** the film.','Me quedé dormido/a durante la película.','+ noun. <span class="bad">during I was…</span> → <i>while I was…</i>'],
+ ['Meanwhile,','Mientras tanto,','sentence','n','I booked the hotel. **Meanwhile,** Ana bought the tickets.','Yo reservé el hotel. Mientras tanto, Ana compró las entradas.',''],
+ ['Eventually,','Al final, / Finalmente,','sentence','n','We waited for hours. **Eventually,** the train arrived.','Esperamos horas. Al final, llegó el tren.','≠ <i>eventualmente</i>! See Traps.']]],
+['top','📌','Referring to a topic','Introduce what you are writing about. Very useful in emails.','#2357a8',[
+ ['Regarding / With regard to','En cuanto a / Con respecto a','prep','f','**With regard to** your question, the course starts in May.','Con respecto a su pregunta, el curso empieza en mayo.','Perfect for formal emails.'],
+ ['As for','En cuanto a','prep','n','**As for** the price, it\'s quite reasonable.','En cuanto al precio, es bastante razonable.','Changes to a new topic.'],
+ ['As far as … is concerned','En lo que respecta a…','mid','f','**As far as** the timetable **is concerned**, there are no changes.','En lo que respecta al horario, no hay cambios.','Formal.']]],
+['end','🏁','Conclusion','Close your text and sum up your opinion.','#22192f',[
+ ['To sum up, / In short,','En resumen, / Resumiendo,','sentence','n','**To sum up,** the advantages are greater than the disadvantages.','En resumen, las ventajas son mayores que los inconvenientes.',''],
+ ['In conclusion, / To conclude,','En conclusión, / Para concluir,','sentence','f','**In conclusion,** I believe the plan should go ahead.','En conclusión, creo que el plan debería seguir adelante.','The classic essay ending. Don\'t use it in an informal email!'],
+ ['All in all, / Overall,','En definitiva, / En general,','sentence','n','**All in all,** it was a great experience.','En definitiva, fue una gran experiencia.','Good for both essays and informal emails.'],
+ ['All things considered, / Taking everything into account,','Teniéndolo todo en cuenta,','sentence','f','**All things considered,** working from home is a good option.','Teniéndolo todo en cuenta, trabajar desde casa es una buena opción.','Sounds mature and balanced: perfect for SLP 2 essays.']]]
+];
+const FOL={sentence:'Linker, + sentence',clause:'+ clause',prep:'+ noun / -ing',verb:'+ verb',mid:'mid-sentence',end:'end of sentence'};
+const REG={n:'',f:'<span class="tag formal">formal</span>',i:'<span class="tag informal">informal</span>'};
+const strip=s=>s.replace(/\*\*/g,'').replace(/<[^>]+>/g,'');
+const norm=s=>strip(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let fgrp='all',total=L.reduce((n,g)=>n+g[5].length,0);
+$('herop').textContent=`${total} linkers grouped by what they do, with Spanish translations, punctuation and usage notes · Writing · SLP 2`;
+function renderChips(){$('fchips').innerHTML=[['all','🗂️','All']].concat(L.map(g=>[g[0],g[1],g[2]])).map(([id,e,t])=>`<button type="button" class="chip" data-g="${id}" aria-pressed="${id===fgrp}">${e} ${t}</button>`).join('')}
+function renderList(){
+  const q=norm($('q').value.trim());let shown=0;
+  $('groups').innerHTML=L.filter(g=>fgrp==='all'||g[0]===fgrp).map(([id,em,title,sub,col,items])=>{
+    const its=items.filter(it=>!q||norm(it[0]+' '+it[1]+' '+it[4]).includes(q));shown+=its.length;if(!its.length)return'';
+    return`<div class="group" style="--gc:${col}"><div class="ghead"><span class="em" style="background:color-mix(in srgb,${col} 18%,transparent)">${em}</span><div><h3>${title}</h3><p>${sub}</p></div></div><div class="lk">${its.map(([w,es,f,r,ex,exes,note])=>`<div class="lc"><div class="top"><span class="w">${esc(w)}</span>${sayBtn(strip(ex))}</div><div class="badges"><span class="fb">${FOL[f]}</span>${REG[r]}</div><span class="es">${esc(es)}</span><div class="exa">${esc(ex).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div><span class="es ex2">${esc(exes)}</span>${note?`<span class="note">💬 ${note}</span>`:''}</div>`).join('')}</div></div>`}).join('')||'<div class="empty">No linkers found. Try another word.</div>';
+  applyHide();
+}
+function applyHide(){document.querySelectorAll('#groups .es').forEach(s=>{s.style.filter=$('hideEs').checked?'blur(6px)':'';s.style.cursor=$('hideEs').checked?'pointer':''})}
+$('fchips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;fgrp=b.dataset.g;renderChips();renderList()});
+$('q').addEventListener('input',renderList);
+$('hideEs').addEventListener('change',applyHide);
+$('groups').addEventListener('click',e=>{const s=e.target.closest('.es');if(s&&$('hideEs').checked)s.style.filter=s.style.filter?'':'blur(6px)'});
+renderChips();renderList();
+
+// Traps
+const TR=[
+['🪤','Although…, but…','Although it was late, we went out. / It was late, but we went out.','Use <b>one</b> linker, not two. 🇪🇸 En español tampoco decimos <i>aunque… pero</i>.'],
+['🪤','Despite of the rain / Despite it was raining','Despite the rain / Although it was raining','<i>Despite</i> has no <i>of</i> and is never followed by subject + verb.'],
+['🎭','Actually = actualmente','Actually = en realidad / de hecho. Actualmente = currently, nowadays, at the moment.','<i>Currently, I work in Madrid. Actually, I live in Toledo.</i>'],
+['🎭','Eventually = eventualmente','Eventually = al final, finalmente. Eventualmente = occasionally / possibly.','<i>We eventually found the hotel</i> = Al final encontramos el hotel.'],
+['🎭','In case = en caso de que','In case = por si acaso. En caso de que = if.','<i>Take a coat <b>in case</b> it gets cold</i> (por si). <i><b>If</b> it gets cold, take a coat</i> (en caso de que).'],
+['⏳','Finally we arrived! (after a long wait)','At last, we arrived!','<i>At last</i> = por fin (after waiting / impatience). <i>Finally</i> = por último in a list, or <i>al final</i>.'],
+['🔀','On the contrary, cities are noisy.','On the other hand, cities are noisy.','<i>On the other hand</i> = the other side of the topic. <i>On the contrary</i> = the opposite is true.'],
+['🪤','However the plan is good.','However, the plan is good.','Sentence linkers need a comma after them.'],
+['🪤','I went there for to see my friend.','I went there to see my friend.','Purpose: <i>to + verb</i>. Never <i>for to</i>.'],
+['🪤','Because of it was late…','Because it was late… / Because of the late hour…','<i>because</i> + clause; <i>because of</i> + noun.'],
+['🪤','Besides of that…','Besides, … / Apart from that, …','<i>Besides</i> has no <i>of</i>.'],
+['🎯','Moreover, moreover, moreover…','In addition, … What is more, … Also, …','Repetition makes your writing sound mechanical. Vary your linkers!']];
+$('mist').innerHTML=TR.map(([i,b,g,n])=>`<div class="card"><span class="ic">${i}</span><span class="bad">${b}</span><span class="good">✔ ${g}</span><span class="note">${n}</span></div>`).join('');
+
+// Model essay  [text, group id]
+const ES=[['Nowadays, more and more companies allow their employees to work from home. ',''],['However,','con'],[' is this really a good idea? ',''],['In my opinion,','x'],[' it has more advantages than disadvantages.\n\n',''],['First of all,','seq'],[' working from home saves time and money ',''],['because','cau'],[' people do not need to commute. ',''],['For example,','exa'],[' someone who spends an hour on the bus every day gains five hours a week. ',''],['In addition,','add'],[' many workers say they can concentrate better at home ',''],['since','cau'],[' there are fewer interruptions. ',''],['As a result,','res'],[' they are often more productive. ',''],['What is more,','add'],[' they can spend more time with their families, which improves their quality of life.\n\n',''],['On the other hand,','con'],[' there are some drawbacks. ',''],['Although','con'],[' technology helps us stay in contact, some people feel isolated ',''],['when','tim'],[' they do not see their colleagues. ',''],['Moreover,','add'],[' it can be difficult to separate work and free time, so some employees end up working longer hours than before. ',''],['In order to','pur'],[' avoid these problems, companies could offer a mix of home and office days.\n\n',''],['All things considered,','end'],[' I believe working from home is a positive change, ',''],['as long as','con2'],[' it is well organised. ',''],['In fact,','cla'],[' a flexible model may be the best solution for both workers and employers.','']];
+const COL=Object.fromEntries(L.map(g=>[g[0],g[4]]));COL.x='#ff7a52';
+$('essay').innerHTML=ES.map(([t,g])=>g?`<b style="background:color-mix(in srgb,${COL[g]} 22%,transparent)">${esc(t)}</b>`:esc(t)).join('').replace(/\n\n/g,'<br><br>');
+const used=[...new Set(ES.map(e=>e[1]).filter(g=>g&&g!=='x'))];
+$('leg').innerHTML=used.map(g=>{const gr=L.find(x=>x[0]===g);return`<span><i style="background:color-mix(in srgb,${gr[4]} 35%,transparent)"></i>${gr[1]} ${gr[2]}</span>`}).join('')+`<span><i style="background:color-mix(in srgb,#ff7a52 35%,transparent)"></i>💭 Opinion</span>`;
+$('playEssay').addEventListener('click',function(){speak(ES.map(e=>e[0]).join(''),this)});
+$('essay').insertAdjacentHTML('afterend',`<p class="note" style="margin-top:10px">${ES.map(e=>e[0]).join('').trim().split(/\s+/).length} words · Opinion essay · SLP 2</p>`);
+
+// Flashcards
+let fg='all',deck=[],fi=0;
+function fDeck(){deck=[];L.forEach(g=>{if(fg==='all'||g[0]===fg)g[5].forEach(it=>deck.push([g,it]))});for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}fi=0;fShow()}
+function fShow(){const [g,it]=deck[fi];$('fcard').classList.remove('flip');setTimeout(()=>{$('fgrp').textContent=g[1]+' '+g[2];$('fes').textContent=it[1];$('fen').textContent=it[0];$('fex').textContent=strip(it[4])},150);$('fcount').textContent=`${fi+1} / ${deck.length}`}
+$('fgroups').innerHTML=[['all','🗂️','All']].concat(L.map(g=>[g[0],g[1],g[2]])).map(([id,e,t])=>`<button type="button" class="chip" data-fg="${id}" aria-pressed="${id==='all'}">${e} ${t}</button>`).join('');
+$('fgroups').addEventListener('click',e=>{const b=e.target.closest('[data-fg]');if(!b)return;fg=b.dataset.fg;$('fgroups').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));fDeck()});
+$('fcard').onclick=$('flip').onclick=()=>$('fcard').classList.toggle('flip');
+$('fnext').onclick=()=>{fi=(fi+1)%deck.length;fShow()};
+fDeck();
+
+// Quiz
+const QZ=[
+{q:'The hotel was expensive. ___, the rooms were small.',opts:['Moreover','However','Therefore'],a:0,why:'We add another negative point: <i>Moreover</i>.'},
+{q:'___ the bad weather, the event was a success.',opts:['Although','Despite','However'],a:1,why:'+ noun (<i>the bad weather</i>): <i>Despite</i>.'},
+{q:'___ it was raining, we went for a walk.',opts:['Despite','In spite of','Although'],a:2,why:'+ subject + verb: <i>Although</i>.'},
+{q:'I\'m writing ___ complain about my order.',opts:['for','to','for to'],a:1,why:'Purpose: <i>to</i> + verb.'},
+{q:'The train was cancelled ___ a strike.',opts:['because','because of','so'],a:1,why:'+ noun: <i>because of</i>.'},
+{q:'He didn\'t study. ___, he failed the exam.',opts:['As a result','Although','In case'],a:0,why:'Consequence: <i>As a result</i>.'},
+{q:'Take some water ___ you get thirsty.',opts:['in case','unless','although'],a:0,why:'<i>in case</i> = por si acaso.'},
+{q:'We\'ll start at 9 ___ there is a problem.',opts:['if','unless','as long as'],a:1,why:'<i>unless</i> = if… not: we start at 9 if there isn\'t a problem.'},
+{q:'I love the city, ___ my wife prefers the countryside.',opts:['whereas','therefore','for example'],a:0,why:'Contrast between two people: <i>whereas</i>.'},
+{q:'“Actually, I live in Toledo.” In Spanish:',opts:['Actualmente vivo en Toledo.','En realidad, vivo en Toledo.','Eventualmente vivo en Toledo.'],a:1,why:'<i>Actually</i> = en realidad. <i>Actualmente</i> = currently.'},
+{q:'We waited for two hours and ___ the bus arrived.',opts:['eventually','actually','on the contrary'],a:0,why:'<i>eventually</i> = al final.'},
+{q:'I\'ll send you the link ___ you can join the meeting.',opts:['in order to','so that','because of'],a:1,why:'+ subject + can: <i>so that</i>.'},
+{q:'___ your email of 3 May, I am pleased to confirm your place.',opts:['With regard to','Because','Despite'],a:0,why:'Formal email, referring to a topic: <i>With regard to</i>.'},
+{q:'Which is the best way to end a formal essay?',opts:['So, that\'s it.','All things considered, …','Anyway, …'],a:1,why:'<i>All things considered</i> is formal and balanced.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));
+$('qreset').onclick=()=>{qreset=qreset()};
+</script>
+</body>
+</html>
