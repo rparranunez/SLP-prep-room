@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+.hero{height:auto;padding-bottom:24px;background:#11806a}
+.hero h1,.hero p{color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--color-neutral-400);border-radius:999px;padding:6px 16px;background:var(--color-bg)}
+.search input{border:0;outline:0;background:transparent;flex:1;font-size:16px;min-width:0}
+.legend{font-size:14.5px;color:var(--color-neutral-700);margin:-6px 0 18px}
+.star{color:#d98a00;font-weight:800}
+.vgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.vg{background:var(--color-bg);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.vg .vh{display:flex;align-items:center;gap:12px;padding:14px 18px;background:color-mix(in srgb,#11806a 10%,var(--color-bg))}
+.vg .vh .em{font-size:28px;width:48px;height:48px;border-radius:14px;background:var(--color-bg);display:grid;place-items:center;flex:none}
+.vg .vh b{font-size:12px;letter-spacing:.08em;color:#11806a;display:block}
+.vg .vh h3{margin:0;font-size:19px}
+.vg table{width:100%;border-collapse:collapse;font-size:15.5px}
+.vg td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.vg td.w{font-weight:700;width:38%}
+.vg td.w .es{display:block;font-weight:400;font-size:13.5px}
+.vg td.w .es::before{content:""}
+.vg td.d{color:var(--color-neutral-700)}
+.vg tr.hard td.w{color:#9a5a00}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--color-surface);border-radius:8px;padding:2px 9px;font-weight:600;font-size:15px}
+.chips span.hard{background:#fff1d6;color:#7a4b00}
+.chips span small{font-weight:400;color:var(--color-neutral-700)}
+.box{border-radius:18px;padding:18px 20px;margin:18px 0;border:2px dashed color-mix(in srgb,#11806a 40%,transparent);background:color-mix(in srgb,#11806a 6%,var(--color-bg))}
+.box h3{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#11806a;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px;display:grid;gap:5px}
+.hidden-row{display:none}
+.printhead{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:11pt}
+  .hero,.tabs,.toolbar,.legend-screen,#practice,#speak,.foot,.say,.noprint{display:none!important}
+  .printhead{display:block;border-bottom:3px solid #11806a;margin-bottom:10px}
+  .printhead h1{font-size:20pt;margin:0}.printhead p{margin:2px 0 6px;color:#444}
+  .sec{padding:0;border:0}
+  .vgroups{display:block}
+  .vg{break-inside:avoid;margin:0 0 8px;border-color:#bbb;border-radius:8px}
+  .vg .vh{padding:5px 10px;background:#eaf5f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .vg .vh .em{width:auto;height:auto;font-size:14pt;background:none}
+  .vg .vh h3{font-size:12pt}
+  .vg td{padding:3px 8px;font-size:9.5pt}
+  .hidden-row{display:table-row!important}
+  .box{break-inside:avoid;padding:8px 12px;margin:8px 0;border-color:#9bc}
+  .chips span{font-size:9.5pt;padding:0 5px;background:#f2f2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">{{EM}}</span><div><a class="back" href="/#language">← SLP Prep Room · Grammar &amp; vocab</a><h1>{{TITLE}}</h1><p>{{SUB}}</p></div></div></header>
+<nav class="tabs noprint" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#list">📚 Word list</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Use it</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="list">
+  <div class="printhead"><h1>{{TITLE}} · Vocabulary bank</h1><p>SLP Prep Room · B1–B2 · ★ = more challenging vocabulary</p></div>
+  <div class="tip noprint"><span class="ico">🎯</span><div><small>When will you need this?</small>{{WHEN}}</div></div>
+  <div class="toolbar">
+    <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search in English or Spanish…" aria-label="Search the word list"></label>
+    <label class="chip" style="cursor:pointer"><input type="checkbox" id="hideEs" style="accent-color:#11806a"> Hide Spanish</label>
+    <button type="button" class="btn btn-primary" id="print">🖨️ Print / save as PDF</button>
+  </div>
+  <p class="legend legend-screen"><span class="star">★</span> = more challenging vocabulary (B2) · 🇪🇸 Spanish translation in grey · Click 🔊 to hear the word.</p>
+  <div class="vgroups" id="groups"></div>
+  <div id="boxes"></div>
+</section>
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">✅</span><div><h2 class="h2">Practice</h2><p class="intro">{{PRACTICE_INTRO}}</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">🎙️</span><div><h2 class="h2">Use it</h2><p class="intro">Vocabulary sticks when you use it. Try these with a partner.</p></div></div>
+  <div class="grid">{{SPEAK}}</div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Vocabulary bank · B1–B2</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+const DATA={{DATA}};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function render(){
+  const q=norm($('q').value.trim());
+  $('groups').innerHTML=DATA.groups.map(([em,title,rows],gi)=>{
+    const body=rows.map(r=>{const hit=!q||norm(r.join(' ')).includes(q);
+      if(DATA.mode==='words'){const [w,es,d,hard]=r;return`<tr class="${hard?'hard ':''}${hit?'':'hidden-row'}" ${hit?'':'hidden'}><td class="w">${hard?'<span class="star">★</span> ':''}${esc(w)} ${sayBtn(w.replace(/ \/ /g,', '))}<span class="es">${esc(es)}</span></td><td class="d">${esc(d)}</td></tr>`}
+      const [cat,items]=r;return`<tr class="${hit?'':'hidden-row'}" ${hit?'':'hidden'}><td class="w">${esc(cat)}</td><td><div class="chips">${items.map(([w,es])=>`<span class="${es?'hard':''}">${es?'★ ':''}${esc(w)}${es?` <small class="es">(${esc(es)})</small>`:''}</span>`).join('')}</div></td></tr>`}).join('');
+    return`<div class="vg"><div class="vh"><span class="em">${em}</span><div><b>${String(gi+1).padStart(2,'0')}</b><h3>${esc(title)}</h3></div></div><table>${body}</table></div>`}).join('');
+  $('boxes').innerHTML=DATA.boxes.map(([t,items])=>`<div class="box"><h3>${esc(t)}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  hideEs();
+}
+function hideEs(){document.querySelectorAll('#groups .es').forEach(s=>s.style.visibility=$('hideEs').checked?'hidden':'')}
+$('q').addEventListener('input',render);$('hideEs').addEventListener('change',hideEs);
+$('print').onclick=()=>{$('q').value='';$('hideEs').checked=false;render();window.print()};
+render();
+let qreset=quiz($('quiz'),DATA.quiz,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+</script>
+</body>
+</html>

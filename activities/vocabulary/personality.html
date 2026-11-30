@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personality · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+
+.hero{height:auto;padding-bottom:24px;background:#11806a}
+.hero h1,.hero p{color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--color-neutral-400);border-radius:999px;padding:6px 16px;background:var(--color-bg)}
+.search input{border:0;outline:0;background:transparent;flex:1;font-size:16px;min-width:0}
+.legend{font-size:14.5px;color:var(--color-neutral-700);margin:-6px 0 18px}
+.star{color:#d98a00;font-weight:800}
+.vgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;align-items:start}
+.vg{background:var(--color-bg);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.vg .vh{display:flex;align-items:center;gap:12px;padding:14px 18px;background:color-mix(in srgb,#11806a 10%,var(--color-bg))}
+.vg .vh .em{font-size:28px;width:48px;height:48px;border-radius:14px;background:var(--color-bg);display:grid;place-items:center;flex:none}
+.vg .vh b{font-size:12px;letter-spacing:.08em;color:#11806a;display:block}
+.vg .vh h3{margin:0;font-size:19px}
+.vg table{width:100%;border-collapse:collapse;font-size:15.5px}
+.vg td{padding:9px 14px;border-top:1px solid var(--line);vertical-align:top}
+.vg td.w{font-weight:700;width:38%}
+.vg td.w .es{display:block;font-weight:400;font-size:13.5px}
+.vg td.w .es::before{content:""}
+.vg td.d{color:var(--color-neutral-700)}
+.vg tr.hard td.w{color:#9a5a00}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--color-surface);border-radius:8px;padding:2px 9px;font-weight:600;font-size:15px}
+.chips span.hard{background:#fff1d6;color:#7a4b00}
+.chips span small{font-weight:400;color:var(--color-neutral-700)}
+.box{border-radius:18px;padding:18px 20px;margin:18px 0;border:2px dashed color-mix(in srgb,#11806a 40%,transparent);background:color-mix(in srgb,#11806a 6%,var(--color-bg))}
+.box h3{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#11806a;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px;display:grid;gap:5px}
+.hidden-row{display:none}
+.printhead{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:11pt}
+  .hero,.tabs,.toolbar,.legend-screen,#practice,#speak,.foot,.say,.noprint{display:none!important}
+  .printhead{display:block;border-bottom:3px solid #11806a;margin-bottom:10px}
+  .printhead h1{font-size:20pt;margin:0}.printhead p{margin:2px 0 6px;color:#444}
+  .sec{padding:0;border:0}
+  .vgroups{display:block}
+  .vg{break-inside:avoid;margin:0 0 8px;border-color:#bbb;border-radius:8px}
+  .vg .vh{padding:5px 10px;background:#eaf5f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .vg .vh .em{width:auto;height:auto;font-size:14pt;background:none}
+  .vg .vh h3{font-size:12pt}
+  .vg td{padding:3px 8px;font-size:9.5pt}
+  .hidden-row{display:table-row!important}
+  .box{break-inside:avoid;padding:8px 12px;margin:8px 0;border-color:#9bc}
+  .chips span{font-size:9.5pt;padding:0 5px;background:#f2f2f2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🧠</span><div><a class="back" href="/#language">← SLP Prep Room · Grammar &amp; vocab</a><h1>Personality</h1><p>Money, work, relationships, kindness, emotions, honesty and more · B1–B2 vocabulary bank with Spanish translations</p></div></div></header>
+<nav class="tabs noprint" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#list">📚 Word list</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Use it</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="list">
+  <div class="printhead"><h1>Personality · Vocabulary bank</h1><p>SLP Prep Room · B1–B2 · ★ = more challenging vocabulary</p></div>
+  <div class="tip noprint"><span class="ico">🎯</span><div><small>When will you need this?</small>Describing people comes up mainly in <b>speaking</b> (<i>Describe a friend / a colleague / someone you admire</i>), and it can also appear in <b>writing</b>, for example in an <b>informal email</b> where you tell a friend about someone you have met. Learn a few words from each group and practise using them with examples.</div></div>
+  <div class="toolbar">
+    <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search in English or Spanish…" aria-label="Search the word list"></label>
+    <label class="chip" style="cursor:pointer"><input type="checkbox" id="hideEs" style="accent-color:#11806a"> Hide Spanish</label>
+    <button type="button" class="btn btn-primary" id="print">🖨️ Print / save as PDF</button>
+  </div>
+  <p class="legend legend-screen"><span class="star">★</span> = more challenging vocabulary (B2) · 🇪🇸 Spanish translation in grey · Click 🔊 to hear the word.</p>
+  <div class="vgroups" id="groups"></div>
+  <div id="boxes"></div>
+</section>
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">✅</span><div><h2 class="h2">Practice</h2><p class="intro">Choose the right adjective. Watch out for false friends like <i>sensible</i> and <i>sympathetic</i>!</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">🎙️</span><div><h2 class="h2">Use it</h2><p class="intro">Vocabulary sticks when you use it. Try these with a partner.</p></div></div>
+  <div class="grid"><div class="card"><h3>🧑‍🤝‍🧑 Describe someone you know</h3><p>Choose three adjectives for a friend or family member. For each one, give an example: <i>She’s really thoughtful. For example, she always…</i></p></div><div class="card"><h3>🪞 And you?</h3><p>Describe your own personality, positive and negative: <i>I’m fairly organised, but I can be a bit impatient when…</i></p></div><div class="card"><h3>💼 The perfect colleague</h3><p>Which five qualities make a good colleague or teammate? Agree on a top five with your partner and explain why.</p></div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Vocabulary bank · B1–B2</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// highlight the tab of the section in view
+(function(){const tabs=[...document.querySelectorAll('.tab[href^="#"]')];if(!tabs.length||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+en.target.id));const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.scrollIntoView&&on.parentElement.scrollWidth>on.parentElement.clientWidth){on.parentElement.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}})},{rootMargin:'-40% 0px -55% 0px'});
+tabs.forEach(t=>{const s=document.querySelector(t.getAttribute('href'));if(s)io.observe(s)})})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+const DATA={"mode": "words", "groups": [["💰", "Money and possessions", [["generous", "generoso/a", "Happy to give or share.", false], ["mean", "tacaño/a", "Unwilling to spend money or share it.", false], ["greedy", "codicioso/a, avaricioso/a", "Always wanting more money, food or possessions.", false], ["careful with money", "cuidadoso/a con el dinero", "Thinks carefully before spending.", false], ["thrifty", "ahorrador/a", "Uses money carefully and avoids waste.", 1], ["stingy", "tacaño/a", "Unwilling to spend or give money; negative.", 1], ["materialistic", "materialista", "Places too much importance on money and possessions.", 1]]], ["💼", "Work, study and responsibility", [["hard-working", "trabajador/a", "Puts a lot of effort into work.", false], ["lazy", "vago/a", "Avoids work or effort.", false], ["ambitious", "ambicioso/a", "Wants to achieve a lot.", false], ["reliable / unreliable", "fiable / poco fiable", "Can / cannot be depended on.", false], ["responsible / irresponsible", "responsable / irresponsable", "Takes / does not take duties seriously.", false], ["organised / disorganised", "organizado/a / desorganizado/a", "Plans things well / struggles to keep things in order.", false], ["punctual", "puntual", "Arrives on time.", false], ["careful / careless", "cuidadoso/a / descuidado/a", "Pays attention / makes mistakes through lack of attention.", false], ["conscientious", "concienzudo/a", "Works carefully and wants to do things properly.", 1]]], ["🗣️", "Social relationships and communication", [["friendly / unfriendly", "simpático/a / antipático/a", "Pleasant / unpleasant towards others.", false], ["sociable", "sociable", "Enjoys being with other people.", false], ["outgoing", "extrovertido/a", "Confident and comfortable meeting people.", false], ["shy", "tímido/a", "Nervous or uncomfortable in social situations.", false], ["quiet / talkative", "callado/a / hablador/a", "Speaks little / speaks a lot.", false], ["polite / rude", "educado/a / maleducado/a", "Shows / does not show good manners.", false], ["funny", "gracioso/a", "Makes people laugh.", false], ["reserved", "reservado/a", "Does not easily share feelings or personal information.", 1], ["charming", "encantador/a", "Pleasant and attractive in the way they behave.", 1]]], ["💛", "Kindness and consideration", [["kind / unkind", "amable / poco amable", "Treats others well / badly.", false], ["helpful", "servicial, dispuesto/a a ayudar", "Willing to help.", false], ["caring", "cariñoso/a, atento/a", "Shows concern for other people.", false], ["thoughtful", "atento/a, detallista", "Thinks about other people’s needs.", false], ["selfish", "egoísta", "Thinks mainly about themselves.", false], ["supportive", "que apoya, comprensivo/a", "Gives encouragement and help.", false], ["considerate / inconsiderate", "considerado/a / desconsiderado/a", "Thinks / does not think about how their actions affect others.", 1], ["sympathetic", "comprensivo/a", "Shows understanding when someone has a problem.", 1]]], ["🧗", "Danger, challenges and decisions", [["brave", "valiente", "Faces danger or difficulty despite being afraid.", false], ["adventurous", "aventurero/a", "Enjoys trying new and exciting experiences.", false], ["confident", "seguro/a de sí mismo/a", "Believes in their own abilities.", false], ["cautious", "prudente, cauteloso/a", "Acts carefully to avoid danger or mistakes.", false], ["sensible", "sensato/a", "Makes practical, reasonable decisions.", false], ["reckless", "temerario/a", "Takes risks without considering the consequences.", 1], ["impulsive", "impulsivo/a", "Acts suddenly without thinking first.", 1], ["cowardly", "cobarde", "Lacks courage; strongly negative.", 1]]], ["🧠", "Mind, ideas and learning", [["intelligent / clever", "inteligente / listo/a", "Learns, understands or solves problems well.", false], ["curious", "curioso/a", "Wants to learn and find things out.", false], ["creative", "creativo/a", "Produces original ideas.", false], ["imaginative", "imaginativo/a", "Can easily think of new ideas or situations.", false], ["practical", "práctico/a", "Good at finding useful, realistic solutions.", false], ["open-minded", "de mente abierta", "Willing to consider different ideas.", false], ["narrow-minded", "de mente cerrada", "Unwilling to consider different ideas.", 1], ["quick-witted", "ágil de mente; ingenioso/a", "Thinks and responds quickly, often humorously.", 1]]], ["🌦️", "Emotions and temperament", [["calm", "tranquilo/a, sereno/a", "Does not easily become worried or angry.", false], ["relaxed", "relajado/a", "Does not worry much.", false], ["cheerful", "alegre", "Usually happy and positive.", false], ["sensitive", "sensible", "Easily affected emotionally; may also notice others’ feelings.", false], ["patient / impatient", "paciente / impaciente", "Can / cannot wait calmly.", false], ["moody", "de humor cambiante", "Has frequent changes of mood.", false], ["optimistic / pessimistic", "optimista / pesimista", "Expects good / bad things to happen.", false], ["bad-tempered", "de mal genio", "Easily annoyed or angry.", 1], ["easy-going", "de trato fácil; tranquilo/a", "Relaxed and easy to get along with.", 1]]], ["🤝", "Honesty and trust", [["honest / dishonest", "honrado/a / deshonesto/a", "Tells the truth / lies or deceives.", false], ["loyal", "leal", "Continues to support friends or people they believe in.", false], ["fair / unfair", "justo/a / injusto/a", "Treats people equally and reasonably / does not.", false], ["trustworthy", "de confianza", "Can be trusted.", 1], ["sincere", "sincero/a", "Expresses feelings and beliefs honestly.", 1], ["two-faced", "falso/a; de dos caras", "Appears friendly but criticises or betrays people behind their backs.", 1]]], ["🎯", "Independence and determination", [["independent", "independiente", "Can do things without needing help.", false], ["determined", "decidido/a", "Keeps trying to achieve something.", false], ["stubborn", "testarudo/a, cabezota", "Refuses to change their mind.", false], ["bossy", "mandón/a", "Keeps telling other people what to do.", false], ["competitive", "competitivo/a", "Strongly wants to win or do better than others.", false], ["flexible", "flexible", "Willing to change plans or adapt.", false], ["assertive", "asertivo/a", "Expresses needs and opinions clearly and confidently.", 1], ["arrogant", "arrogante", "Believes they are better or more important than others.", 1]]]], "boxes": [["💬 Give an example", ["<i>I’d say she’s quite <b>thoughtful</b> because she always remembers people’s birthdays.</i>", "Try: <i>He can be a bit ___. / She seems quite ___. / I’m fairly ___, but I can be ___.</i>"]], ["⚠️ Don’t mix these up", ["<b>sensible</b> / <b>sensitive</b>: good judgement / easily affected emotionally.", "<b>funny</b> / <b>fun</b>: makes you laugh / enjoyable to spend time with.", "<b>sympathetic</b> / <b>friendly</b>: understands your problems / pleasant towards you.", "<b>confident</b> / <b>arrogant</b>: believes in themselves / thinks they are superior.", "<b>determined</b> / <b>stubborn</b>: keeps working towards a goal / refuses to reconsider."]]], "quiz": [{"q": "Lucía always arrives on time. She is…", "opts": ["punctual", "patient", "practical"], "a": 0, "why": "<i>Punctual</i> = arrives on time."}, {"q": "He never wants to pay for anything. He’s a bit…", "opts": ["generous", "mean", "thrifty"], "a": 1, "why": "<i>Mean</i> (or <i>stingy</i>) is negative. <i>Thrifty</i> is positive: careful, not wasteful."}, {"q": "She chose the cheaper flat and saved the rest. That was very…", "opts": ["sensitive", "sensible", "sympathetic"], "a": 1, "why": "<i>Sensible</i> = sensato/a. <i>Sensitive</i> = sensible. A classic false friend!"}, {"q": "My friend understood how sad I was and listened to me. She was very…", "opts": ["sympathetic", "friendly", "funny"], "a": 0, "why": "<i>Sympathetic</i> = comprensivo/a, not <i>simpático</i> (that’s <i>friendly</i> or <i>nice</i>)."}, {"q": "He drives far too fast and never thinks about the danger. He is…", "opts": ["cautious", "reckless", "brave"], "a": 1, "why": "<i>Reckless</i> = takes risks without thinking about the consequences."}, {"q": "She’s nice to you, but she criticises you when you’re not there. She’s…", "opts": ["two-faced", "reserved", "loyal"], "a": 0, "why": "<i>Two-faced</i> = falso/a."}, {"q": "He keeps telling everybody what to do. He’s so…", "opts": ["bossy", "assertive", "independent"], "a": 0, "why": "<i>Bossy</i> is negative. <i>Assertive</i> is positive: you say what you need clearly and respectfully."}, {"q": "She won’t change her mind, even when she’s clearly wrong. She’s…", "opts": ["determined", "stubborn", "flexible"], "a": 1, "why": "<i>Determined</i> is positive (keeps working towards a goal). <i>Stubborn</i> refuses to reconsider."}, {"q": "The party was great: we laughed and danced all night. It was really…", "opts": ["funny", "fun", "sociable"], "a": 1, "why": "<i>Fun</i> = enjoyable. <i>Funny</i> = makes you laugh."}, {"q": "Which is the opposite of <i>outgoing</i>?", "opts": ["shy", "talkative", "charming"], "a": 0, "why": "<i>Outgoing</i> (extrovertido/a) ↔ <i>shy</i> or <i>reserved</i>."}, {"q": "One minute he’s happy, the next he’s angry. He’s very…", "opts": ["cheerful", "moody", "calm"], "a": 1, "why": "<i>Moody</i> = de humor cambiante."}, {"q": "You can tell her your secrets: she’ll never tell anyone. She’s…", "opts": ["trustworthy", "curious", "competitive"], "a": 0, "why": "<i>Trustworthy</i> = de confianza."}]};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function render(){
+  const q=norm($('q').value.trim());
+  $('groups').innerHTML=DATA.groups.map(([em,title,rows],gi)=>{
+    const body=rows.map(r=>{const hit=!q||norm(r.join(' ')).includes(q);
+      if(DATA.mode==='words'){const [w,es,d,hard]=r;return`<tr class="${hard?'hard ':''}${hit?'':'hidden-row'}" ${hit?'':'hidden'}><td class="w">${hard?'<span class="star">★</span> ':''}${esc(w)} ${sayBtn(w.replace(/ \/ /g,', '))}<span class="es">${esc(es)}</span></td><td class="d">${esc(d)}</td></tr>`}
+      const [cat,items]=r;return`<tr class="${hit?'':'hidden-row'}" ${hit?'':'hidden'}><td class="w">${esc(cat)}</td><td><div class="chips">${items.map(([w,es])=>`<span class="${es?'hard':''}">${es?'★ ':''}${esc(w)}${es?` <small class="es">(${esc(es)})</small>`:''}</span>`).join('')}</div></td></tr>`}).join('');
+    return`<div class="vg"><div class="vh"><span class="em">${em}</span><div><b>${String(gi+1).padStart(2,'0')}</b><h3>${esc(title)}</h3></div></div><table>${body}</table></div>`}).join('');
+  $('boxes').innerHTML=DATA.boxes.map(([t,items])=>`<div class="box"><h3>${esc(t)}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  hideEs();
+}
+function hideEs(){document.querySelectorAll('#groups .es').forEach(s=>s.style.visibility=$('hideEs').checked?'hidden':'')}
+$('q').addEventListener('input',render);$('hideEs').addEventListener('change',hideEs);
+$('print').onclick=()=>{$('q').value='';$('hideEs').checked=false;render();window.print()};
+render();
+let qreset=quiz($('quiz'),DATA.quiz,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+</script>
+</body>
+</html>
