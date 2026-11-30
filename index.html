@@ -154,12 +154,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
 .about-head h2{margin:0 0 4px}
 .contact{margin-top:26px;border:1px solid var(--line);border-radius:18px;padding:20px;background:color-mix(in srgb,var(--W) 6%,var(--bg))}
 .contact h3{margin:0 0 4px}.contact p{margin:0 0 12px;color:var(--soft)}
-.contact label{display:block;font-weight:600;margin:10px 0 4px}
-.contact input,.contact textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--bg);color:inherit}
-.contact textarea{min-height:120px;resize:vertical}
-.contact .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.contact .row2{grid-template-columns:1fr}}
-.contact .hp{position:absolute;left:-9999px}
-.contact .msg{margin-top:10px;font-weight:600}
+
 @media(max-width:1100px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab{min-height:88px}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tab,.panel{transition:none}}
@@ -349,14 +344,10 @@ function openAbout(){
   pan.innerHTML=`<button class="btn close" type="button" data-close>✕ Close</button><div class="rdin" style="padding-top:40px">
   <div class="about-head">${avatar("av")}<div><h2>${esc(about.title||"About me")}</h2>${about.intro?`<p style="color:var(--soft);margin:0">${esc(about.intro)}</p>`:""}</div></div>
   <div class="body vb">${md(about.body||"")}</div>
-  <form class="contact" id="contactForm" name="contact" method="POST"><h3>📬 Send me a message</h3><p>Questions, suggestions or a resource you'd like to see here? Write to me!</p>
-  <input type="hidden" name="form-name" value="contact"><p class="hp"><label>Don't fill this in: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-  <div class="row2"><div><label for="cName">Your name</label><input id="cName" name="name" required maxlength="100"></div><div><label for="cEmail">Your email (if you want a reply)</label><input id="cEmail" name="email" type="email" maxlength="200"></div></div>
-  <label for="cMsg">Message</label><textarea id="cMsg" name="message" required maxlength="3000"></textarea>
-  <button class="btn" type="submit" style="margin-top:12px;background:var(--W);color:#fff;border-color:var(--W);font-weight:600">Send message ✉️</button><div class="msg" id="cMsgOut" role="status"></div></form></div>`;
-  $("#contactForm").addEventListener("submit",e=>{e.preventDefault();const f=e.target,out=$("#cMsgOut"),b=f.querySelector("button");b.disabled=true;out.textContent="Sending…";
-    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
-    .then(r=>{if(!r.ok)throw 0;f.reset();out.textContent="✅ Thank you! Your message has been sent."}).catch(()=>{out.textContent="Sorry, the message couldn't be sent. Please try again later."}).finally(()=>{b.disabled=false})});
+  <div class="contact"><h3>📬 Write to me</h3><p>Questions, suggestions or a resource you'd like to see here? Send me an email!</p>
+  <a class="btn" href="mailto:rparranunez@gmail.com?subject=SLP%20Prep%20Room" style="display:inline-flex;align-items:center;gap:8px;background:var(--W);color:#fff;border-color:var(--W);font-weight:600;text-decoration:none">✉️ rparranunez@gmail.com</a>
+  <button class="btn" type="button" id="copyMail" style="margin-left:6px">Copy address</button></div></div>`;
+  $("#copyMail").onclick=e=>{navigator.clipboard&&navigator.clipboard.writeText("rparranunez@gmail.com").then(()=>{e.target.textContent="✅ Copied!"})};
   $("#veil").classList.add("on");pan.classList.add("on");pan.scrollTop=0;document.body.classList.add("reading");
   history.replaceState(null,"","#about");
 }
@@ -401,6 +392,5 @@ fetch("/posts.json").then(r=>r.json()).then(list=>{posts=list.map(norm);render()
 if(window.netlifyIdentity){netlifyIdentity.on("init",u=>{if(!u)netlifyIdentity.on("login",()=>{document.location.href="/admin/"})})}
 }
 </script>
-<form name="contact" netlify netlify-honeypot="bot-field" hidden><input name="name"><input name="email" type="email"><textarea name="message"></textarea><input name="bot-field"></form>
 </body>
 </html>
