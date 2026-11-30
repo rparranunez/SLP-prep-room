@@ -1,0 +1,18 @@
+{
+  "title": "Guess the word: three clues",
+  "skill": "games",
+  "kind": "activity",
+  "level": "SLP 2",
+  "tags": [
+    "games",
+    "vocabulary",
+    "definitions",
+    "reading",
+    "class-game"
+  ],
+  "summary": "Read the clues from difficult to easy and guess the word. Fewer clues, more points.",
+  "body": "Three clues for each word: the first one is difficult, the last one is easy. The fewer clues you need, the more points you get.\n\n## How to play\n- **As a class**: project it, students shout their guesses, and you reveal clues one by one.\n- **On your own**: type the answer and press Enter. Can you build a long streak?\n- You can ask for the **first letter** for free, but use it wisely!\n\n## Your turn\nChoose a word and write three clues for a partner: difficult, medium and easy.",
+  "url": "/activities/games/guess-the-word.html",
+  "date": "2026-11-30",
+  "pinned": false
+}

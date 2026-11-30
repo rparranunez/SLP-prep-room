@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the word · SLP Prep Room Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*GAME_CSS*/
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:12px;width:min(760px,100%);text-align:left}
+.cl li{display:flex;gap:14px;align-items:center;background:#f4eefb;border-radius:16px;padding:14px 18px;font-size:clamp(19px,2.3vw,27px);font-weight:600;animation:flipin .35s}
+.cl li b{flex:none;width:44px;height:44px;border-radius:50%;background:#c2187a;color:#fff;display:grid;place-items:center;font-size:20px}
+.cl li.locked{background:repeating-linear-gradient(45deg,#f1e7f7 0 14px,#faf6fd 14px 28px);color:#9a8aa8;font-weight:700;animation:none}
+.cl li.locked b{background:#d9cde3}
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px}
+.slots span{width:clamp(28px,4vw,44px);height:clamp(36px,5vw,54px);border-bottom:4px solid #c2187a;display:grid;place-items:center;font-size:clamp(22px,3vw,34px);font-weight:800;text-transform:uppercase}
+.slots span.sp{border:0;width:16px}
+.ans{display:flex;gap:8px;width:min(560px,100%);margin-top:18px}
+.ans input{flex:1;border:2px solid #d9cde3;border-radius:14px;padding:12px 16px;font:inherit;font-size:20px;font-weight:700}
+.msg{min-height:28px;font-weight:800;font-size:19px;margin-top:10px}
+.msg.good{color:#11806a}.msg.nope{color:#c2185b}
+.big{font-size:clamp(40px,6vw,72px);font-weight:800;color:#c2187a;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🕵️</span><div><a class="back" href="/#games">← SLP Prep Room · Games</a><h1>Guess the word</h1><p>Three clues, from difficult to easy. The fewer clues you need, the more points you win · B2 · class or alone</p></div></div></header>
+<main class="wrap gwrap">
+  <section class="stage" id="stage" aria-label="Game">
+    <div class="bar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill">⭐ Score <b id="score">0</b></span><span class="pill">🔥 Streak <b id="streak">0</b></span><span class="pill">🧩 Word <span id="num"></span></span></div>
+      <button type="button" class="gbtn g-ghost" id="fs" style="min-height:44px;padding:8px 14px;font-size:15px">⛶ Full screen</button>
+    </div>
+    <div class="bigcard" id="card" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" class="gbtn g-skip" id="more">💡 Next clue</button>
+      <button type="button" class="gbtn g-ghost" id="letter">🔤 First letter</button>
+      <button type="button" class="gbtn g-no" id="reveal">👀 Show the answer</button>
+      <button type="button" class="gbtn g-main" id="next">Next word →</button>
+    </div>
+    <div class="kbdhint">3 points with one clue · 2 with two · 1 with three. The first letter costs nothing, but use it wisely!</div>
+  </section>
+  <div class="howto">
+    <div class="card"><span class="em">🏫</span><div><h3>As a class</h3><p>Project the game. Students shout or write their guesses. Reveal another clue if nobody gets it.</p></div></div>
+    <div class="card"><span class="em">🧑‍💻</span><div><h3>On your own</h3><p>Type your answer in the box and press Enter. Build a streak without using the answer button!</p></div></div>
+    <div class="card"><span class="em">✍️</span><div><h3>Make your own</h3><p>Choose a word and write three clues for your partner: a difficult one, a medium one and an easy one.</p></div></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Games</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*GAME_JS*/
+const W=[
+['umbrella','It can be long or folding.','People often forget it on the bus.','You open it when it rains.'],
+['dentist','Most people feel a bit nervous when they visit this person.','They often tell you to use dental floss.','This doctor looks after your teeth.'],
+['library','It is usually very quiet.','You need a card to use it.','You can borrow books there for free.'],
+['alarm clock','Many people hate its sound.','You can press "snooze".','It wakes you up in the morning.'],
+['suitcase','It sometimes gets lost at the airport.','It often has wheels.','You put your clothes in it when you travel.'],
+['lottery','Millions of people play, but very few win.','You choose some numbers.','If you are lucky, you become a millionaire.'],
+['volcano','It can sleep for hundreds of years.','Etna and Teide are examples.','It is a mountain that can erupt.'],
+['recipe','Grandmothers often have secret ones.','It has a list of ingredients.','It tells you how to cook a dish.'],
+['queue','British people are famous for respecting it.','You join it and wait for your turn.','It is a line of people waiting.'],
+['thermometer','It used to contain mercury.','Doctors and weather forecasters use it.','It measures temperature.'],
+['lighthouse','It is usually tall, and sometimes has stripes.','Sailors look for it at night.','It is a tower with a strong light by the sea.'],
+['password','You shouldn\'t share it with anyone.','It should have letters, numbers and symbols.','You type it to open your email or bank account.'],
+['wallet','You usually keep it in a pocket or a bag.','It holds cards and ID.','You keep your money in it.'],
+['penguin','It looks like it is wearing a suit.','It swims very well, but it can\'t fly.','It is a black and white bird that lives in cold places.'],
+['mirror','Vampires don\'t appear in it.','You look at it before going out.','You see your reflection in it.'],
+['traffic jam','It makes people late for work.','It happens a lot during rush hour.','There are so many cars that they can\'t move.'],
+['vegetarian','Some people choose to be one for health or for the animals.','They might eat eggs and cheese.','This person doesn\'t eat meat.'],
+['ladder','Painters and firefighters use it.','Some people think it is bad luck to walk under it.','You climb it to reach high places.'],
+['neighbour','You might borrow sugar from this person.','You sometimes hear them through the wall.','This person lives next to you.'],
+['honeymoon','It usually happens just once (hopefully!).','Couples often go somewhere romantic.','It is the holiday after a wedding.'],
+['subtitles','Some people use them to learn languages.','They usually appear at the bottom of the screen.','They show the words of a film in writing.'],
+['fireworks','Dogs are often scared of them.','They are common on New Year\'s Eve.','They explode in the sky with colours and noise.'],
+['calendar','Some people still have a paper one on the wall.','It has twelve pages, one for each month.','You check it to see the date.'],
+['desert','It can be very cold at night.','Camels can live there.','It is a very dry place with lots of sand.'],
+['scarf','Football fans wear one in their team colours.','You wear it in winter.','You put it around your neck to keep warm.'],
+['pillow','You can have a fight with it.','It is soft and usually rectangular.','You put your head on it when you sleep.'],
+['battery','It is never full when you need it.','Your phone needs it.','It stores energy.'],
+['waiter','A good one remembers your order without writing it down.','In many countries you give them a tip.','This person serves food in a restaurant.'],
+['rainbow','People say there is gold at the end of it.','It has seven colours.','You see it in the sky after rain, when the sun comes out.'],
+['headache','Too much screen time can give you one.','You might take a pill for it.','It is a pain in your head.'],
+['earthquake','Japan and Chile have a lot of them.','It is measured on a scale.','The ground shakes.'],
+['microwave','You shouldn\'t put metal in it.','It makes a "ping" sound.','It heats food very quickly.'],
+['interview','You should dress well and arrive early.','Someone asks you questions about your experience.','You usually have one before you get a job.'],
+['ghost','People say some old castles have one.','It says "Boo!"','It is the spirit of a dead person.'],
+['bargain','Everyone loves finding one in the sales.','It is cheaper than you expected.','It is something you buy for a very good price.'],
+['snail','It carries its house on its back.','The French eat them.','It is a very slow animal.'],
+['sunscreen','You should use it even when it is cloudy.','It has a number called SPF.','You put it on your skin to protect it from the sun.'],
+['flatmate','You might argue about washing the dishes.','You share the rent with this person.','This person lives in the same flat as you.'],
+['compass','Explorers and hikers carry one.','Its needle is magnetic.','It shows you where north is.'],
+['nightmare','Horror films can give you one.','You wake up scared.','It is a bad dream.'],
+['passport','It has a photo and a number.','You need it to cross some borders.','It is the official document you take when you travel abroad.'],
+['vacuum cleaner','It is noisy and some cats hate it.','It sucks things up.','You use it to clean the floor and the carpets.']];
+const st={deck:shuffle(W),i:0,shown:1,letter:false,done:false,score:0,streak:0};
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+function slots(word,showAll){return word.split('').map((c,i)=>c===' '?'<span class="sp"></span>':`<span>${showAll||(st.letter&&i===0)?c:''}</span>`).join('')}
+function paint(){const [w,...c]=st.deck[st.i];const pts=4-st.shown;
+  $('card').innerHTML=`<div class="slots">${slots(w,st.done)}</div><ul class="cl">${c.map((x,k)=>k<st.shown||st.done?`<li><b>${k+1}</b>${esc(x)}</li>`:`<li class="locked"><b>${k+1}</b>Clue ${k+1} · locked</li>`).join('')}</ul>
+  ${st.done?`<p class="big">${esc(w)}</p>`:`<form class="ans" id="ans" autocomplete="off"><input id="guess" placeholder="Your answer… (${pts} point${pts>1?'s':''})" aria-label="Your answer"><button class="gbtn g-main" style="background:#c2187a;color:#fff;min-height:50px">Check</button></form>`}<div class="msg" id="msg"></div>`;
+  $('more').disabled=st.done||st.shown>=3;$('letter').disabled=st.done||st.letter;$('reveal').disabled=st.done;
+  $('score').textContent=st.score;$('streak').textContent=st.streak;$('num').textContent=`${st.i+1} / ${st.deck.length}`;
+  const f=$('ans');if(f)f.addEventListener('submit',e=>{e.preventDefault();check($('guess').value)});
+}
+function check(g){if(st.done||!g.trim())return;const w=st.deck[st.i][0];
+  if(norm(g)===norm(w)){const pts=4-st.shown;st.score+=pts;st.streak++;st.done=true;paint();$('msg').className='msg good';$('msg').textContent=`✅ Yes! +${pts} point${pts>1?'s':''}`;confetti($('stage'));beep(1000,2)}
+  else{$('msg').className='msg nope';$('msg').textContent='❌ Not quite. Try again or ask for another clue.';$('guess').select()}}
+$('more').onclick=()=>{if(st.shown<3){st.shown++;paint()}};
+$('letter').onclick=()=>{st.letter=true;paint()};
+$('reveal').onclick=()=>{st.done=true;st.streak=0;paint();$('msg').className='msg';$('msg').textContent='No points this time.'};
+$('next').onclick=()=>{st.i++;if(st.i>=st.deck.length){st.deck=shuffle(W);st.i=0}st.shown=1;st.letter=false;st.done=false;paint();const g=$('guess');if(g)g.focus()};
+$('fs').onclick=()=>fsToggle($('stage'));
+paint();
+</script>
+</body>
+</html>

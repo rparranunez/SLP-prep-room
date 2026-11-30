@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taboo · SLP Prep Room Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*GAME_CSS*/
+.word{font-size:clamp(40px,7vw,84px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 6px}
+.dont{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#c2187a;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+.taboo{list-style:none;padding:0;margin:0;display:grid;gap:8px;width:min(420px,100%)}
+.taboo li{background:#ffe3ef;color:#7a0e4b;border-radius:12px;padding:8px 14px;font-size:clamp(19px,2.4vw,26px);font-weight:700;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#ff5a8a}
+.stage:fullscreen .taboo li{font-size:3.2vh}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🤐</span><div><a class="back" href="/#games">← SLP Prep Room · Games</a><h1>Taboo</h1><p>Explain the word without saying it, or the five forbidden words · B2 · teams</p></div></div></header>
+<main class="wrap gwrap">
+  <section class="stage" id="stage" aria-label="Game">
+    <div class="bar">
+      <div class="teams" id="teams"></div>
+      <div style="display:flex;gap:10px;align-items:center"><span class="pill">🃏 <span id="left"></span></span><span class="timer" id="timer"></span><button type="button" class="gbtn g-ghost" id="fs" style="min-height:44px;padding:8px 14px;font-size:15px">⛶ Full screen</button></div>
+    </div>
+    <div class="bigcard" id="card" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" class="gbtn g-ok" id="ok">✅ Correct <small>+1</small></button>
+      <button type="button" class="gbtn g-no" id="no">🚫 Taboo! <small>−1</small></button>
+      <button type="button" class="gbtn g-skip" id="skip">⏭ Pass <small>0</small></button>
+    </div>
+    <div class="kbdhint">Keyboard: <kbd>→</kbd> correct · <kbd>X</kbd> taboo · <kbd>P</kbd> pass · <kbd>F</kbd> full screen</div>
+    <div class="overlay" id="ov"></div>
+  </section>
+  <div class="howto">
+    <div class="card"><span class="em">👥</span><div><h3>Two teams</h3><p>Click a team name to change it. Teams take turns. One player explains, the rest of the team guesses.</p></div></div>
+    <div class="card"><span class="em">🤐</span><div><h3>Don't say it!</h3><p>Explain the word in English without saying it or any of the five words in pink. No gestures, no translations, no "it sounds like…".</p></div></div>
+    <div class="card"><span class="em">⏱️</span><div><h3>Beat the clock</h3><p>Guess as many words as you can before time runs out. The other team watches for taboo words and shouts "Taboo!"</p></div></div>
+    <div class="card"><span class="em">🗣️</span><div><h3>Useful language</h3><p><i>It's a kind of… / It's something you use to… / It's the opposite of… / You do it when… / It's a person who…</i></p></div></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Games</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*GAME_JS*/
+const CARDS=[
+['holiday','vacation','travel','beach','summer','hotel'],['airport','plane','flight','fly','passport','travel'],['breakfast','morning','eat','food','coffee','meal'],
+['smartphone','phone','call','mobile','apps','screen'],['birthday','cake','party','age','candles','presents'],['teacher','school','students','class','teach','lesson'],
+['umbrella','rain','wet','open','weather','protect'],['hospital','doctor','nurse','ill','sick','patient'],['library','books','read','borrow','quiet','study'],
+['supermarket','shop','food','buy','shopping','trolley'],['football','ball','goal','team','play','match'],['wedding','marry','bride','married','ring','ceremony'],
+['neighbour','house','next','door','live','street'],['password','secret','computer','log in','letters','account'],['lazy','work','tired','sofa','effort','nothing'],
+['headache','head','pain','hurt','pill','aspirin'],['traffic jam','cars','road','stuck','slow','rush hour'],['weekend','Saturday','Sunday','days','rest','week'],
+['job interview','job','questions','answer','candidate','nervous'],['salary','money','job','month','pay','earn'],['volunteer','free','help','money','charity','work'],
+['recipe','cook','ingredients','food','kitchen','instructions'],['mountain','high','climb','snow','top','hill'],['waiter','restaurant','food','order','tip','serve'],
+['alarm clock','wake up','morning','ring','sleep','time'],['museum','art','paintings','history','visit','exhibition'],['suitcase','travel','clothes','pack','bag','holiday'],
+['jealous','envy','want','feel','partner','angry'],['dentist','teeth','tooth','doctor','mouth','pain'],['vegetarian','meat','eat','vegetables','food','animals'],
+['deadline','date','time','finish','work','late'],['gym','exercise','fit','sport','weights','training'],['camping','tent','outdoors','sleep','nature','fire'],
+['selfie','photo','picture','phone','camera','yourself'],['lottery','win','money','ticket','numbers','luck'],['shy','talk','people','quiet','nervous','embarrassed'],
+['fridge','cold','kitchen','food','keep','freezer'],['homework','school','teacher','home','exercises','students'],['rush hour','traffic','busy','morning','work','cars'],
+['honeymoon','wedding','married','holiday','couple','trip'],['traffic light','red','green','road','stop','cars'],['podcast','listen','episode','audio','radio','internet'],
+['flatmate','share','live','flat','house','rent'],['retirement','work','old','age','stop','pension'],['bargain','cheap','price','buy','shop','money'],
+['ghost','dead','scary','haunted','invisible','spirit'],['passport','travel','country','document','border','photo'],['compliment','nice','say','praise','someone','polite'],
+['nightmare','dream','sleep','bad','scary','night'],['landlord','rent','house','flat','owner','money'],['gossip','talk','people','secrets','rumours','others'],
+['mosquito','insect','bite','summer','fly','blood'],['insurance','car','pay','accident','money','company'],['sunscreen','sun','beach','skin','burn','cream'],
+['procrastinate','later','delay','tomorrow','work','lazy'],['Wi-Fi','internet','connection','password','network','signal'],['heatwave','hot','summer','temperature','weather','sun'],
+['queue','wait','line','people','shop','turn'],['chef','cook','kitchen','restaurant','food','cuisine'],['cinema','film','movie','watch','screen','popcorn'],
+['snore','sleep','noise','night','bed','nose'],['jet lag','plane','tired','time','travel','sleep'],['influencer','social media','Instagram','followers','famous','videos'],
+['earthquake','ground','shake','disaster','building','Japan'],['wallet','money','cards','pocket','leather','purse'],['vacuum cleaner','clean','floor','dust','machine','carpet'],
+['coffee','drink','cup','morning','caffeine','black'],['sunglasses','eyes','sun','summer','wear','dark'],['email','send','message','computer','inbox','write'],
+['grandmother','mother','father','old','family','grandchildren']];
+const st={teams:[{n:'Team A',s:0},{n:'Team B',s:0}],cur:0,deck:shuffle(CARDS),i:0,turn:0,playing:false};
+const TURN=60;
+const timer=makeTimer($('timer'),TURN,()=>endTurn());
+function renderTeams(){$('teams').innerHTML=st.teams.map((t,i)=>`<div class="team${i===st.cur?' on':''}"><input value="${esc(t.n)}" data-t="${i}" aria-label="Team name"><b>${t.s}</b></div>`).join('')}
+$('teams').addEventListener('input',e=>{const i=e.target.dataset.t;if(i!==undefined)st.teams[i].n=e.target.value});
+function showCard(){if(st.i>=st.deck.length){st.deck=shuffle(CARDS);st.i=0}const [w,...t]=st.deck[st.i];$('card').innerHTML=`<p class="word">${esc(w)}</p><p class="dont">🚫 Don't say</p><ul class="taboo">${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;$('card').classList.remove('flip');void $('card').offsetWidth;$('card').classList.add('flip');$('left').textContent=`${st.deck.length-st.i} cards`}
+function act(d){if(!st.playing)return;st.teams[st.cur].s+=d;st.turn+=d;st.i++;renderTeams();showCard();if(d>0)beep(1000,1)}
+function overlay(html){$('ov').innerHTML=html;$('ov').hidden=false}
+function startTurn(){$('ov').hidden=true;st.playing=true;st.turn=0;timer.reset(TURN);timer.start();showCard();renderTeams()}
+function endTurn(){st.playing=false;const t=st.teams[st.cur];const next=st.teams[1-st.cur];
+  overlay(`<span style="font-size:60px">⏰</span><h2>Time's up!</h2><p><b>${esc(t.n)}</b> got <b>${st.turn}</b> point${st.turn===1?'':'s'} this turn.</p><p>Score: ${esc(st.teams[0].n)} ${st.teams[0].s} – ${st.teams[1].s} ${esc(st.teams[1].n)}</p><button type="button" class="gbtn g-main" data-start>▶ ${esc(next.n)}, your turn!</button>`);
+  if(st.turn>0)confetti($('stage'));st.cur=1-st.cur;st.i++;renderTeams()}
+$('stage').addEventListener('click',e=>{if(e.target.closest('[data-start]'))startTurn()});
+$('ok').onclick=()=>act(1);$('no').onclick=()=>act(-1);$('skip').onclick=()=>act(0);$('fs').onclick=()=>fsToggle($('stage'));
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;const k=e.key.toLowerCase();
+  if(k==='arrowright'||k==='enter'){e.preventDefault();if(!st.playing&&!$('ov').hidden)startTurn();else act(1)}else if(k==='x')act(-1);else if(k==='p')act(0);else if(k==='f')fsToggle($('stage'))});
+renderTeams();$('card').innerHTML='<p class="word">Taboo</p>';$('left').textContent=`${CARDS.length} cards`;
+overlay(`<span style="font-size:60px">🤐</span><h2>Ready?</h2><p>${CARDS.length} cards · ${TURN} seconds per turn. Explain the word without saying it or the five words below it.</p><button type="button" class="gbtn g-main" data-start>▶ Start: ${esc(st.teams[0].n)}</button>`);
+</script>
+</body>
+</html>

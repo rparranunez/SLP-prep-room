@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangman · SLP Prep Room Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*GAME_CSS*/
+.hm{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:20px;align-items:center;flex:1}
+@media (max-width:760px){.hm{grid-template-columns:1fr}}
+.draw{background:#fff;border-radius:22px;padding:14px;aspect-ratio:1/1.05}
+.draw svg{width:100%;height:100%}
+.draw .p{opacity:0;transition:opacity .3s}
+.draw .p.on{opacity:1}
+.cat{display:inline-flex;gap:8px;align-items:center;background:#ffd166;color:#3a2a00;border-radius:999px;padding:6px 16px;font-weight:800;font-size:17px}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.slots span{width:clamp(30px,4.2vw,52px);height:clamp(42px,5.6vw,66px);border-bottom:5px solid #fff;display:grid;place-items:center;font-size:clamp(26px,3.6vw,44px);font-weight:800;text-transform:uppercase}
+.slots span.sp{border:0;width:18px}
+.slots span.miss{color:#ff8a8a}
+.kb{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+@media (max-width:600px){.kb{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.kb button{font:inherit;font-weight:800;font-size:clamp(15px,1.8vw,20px);border:0;border-radius:10px;min-height:46px;background:#fff;color:#2b1d3d;text-transform:uppercase}
+.kb button:disabled{cursor:default}
+.kb button.y{background:#2fc28e;color:#10261d}
+.kb button.n{background:rgb(255 255 255 / .12);color:rgb(255 255 255 / .35)}
+.lives{display:flex;gap:4px;font-size:22px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🔤</span><div><a class="back" href="/#games">← SLP Prep Room · Games</a><h1>Hangman</h1><p>Guess the word letter by letter before the drawing is finished · B2 vocabulary by topic</p></div></div></header>
+<main class="wrap gwrap">
+  <section class="stage" id="stage" aria-label="Game">
+    <div class="bar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="pill">🏆 Won <b id="won">0</b></span><span class="pill">💀 Lost <b id="lost">0</b></span><span class="lives" id="lives" aria-label="Lives"></span></div>
+      <div style="display:flex;gap:10px"><select id="topic" class="pill" style="border:0;color:#fff;font:inherit;font-weight:700" aria-label="Topic"></select><button type="button" class="gbtn g-ghost" id="fs" style="min-height:44px;padding:8px 14px;font-size:15px">⛶ Full screen</button></div>
+    </div>
+    <div class="hm">
+      <div class="draw"><svg viewBox="0 0 200 210" fill="none" stroke="#2b1d3d" stroke-width="6" stroke-linecap="round" aria-hidden="true">
+        <path d="M20 200h120M50 200V15h90v25"/>
+        <circle class="p" cx="140" cy="58" r="18"/>
+        <path class="p" d="M140 76v58"/>
+        <path class="p" d="M140 92l-26 22"/>
+        <path class="p" d="M140 92l26 22"/>
+        <path class="p" d="M140 134l-22 36"/>
+        <path class="p" d="M140 134l22 36"/>
+        <g class="p" stroke-width="3"><path d="M132 52l6 6M138 52l-6 6M142 52l6 6M148 52l-6 6"/><path d="M133 68q7-5 14 0"/></g>
+      </svg></div>
+      <div>
+        <span class="cat" id="cat"></span>
+        <div class="slots" id="slots" aria-live="polite"></div>
+        <div class="kb" id="kb"></div>
+      </div>
+    </div>
+    <div class="kbdhint">You can also use your keyboard. 7 mistakes and the drawing is complete!</div>
+    <div class="overlay" id="ov" hidden></div>
+  </section>
+  <div class="howto">
+    <div class="card"><span class="em">🔠</span><div><h3>Start with vowels</h3><p>Try <b>E, A, O, I</b> first, then common consonants like <b>T, N, S, R</b>.</p></div></div>
+    <div class="card"><span class="em">🏷️</span><div><h3>Use the topic</h3><p>The topic tells you what kind of word it is. Think of words you know about it.</p></div></div>
+    <div class="card"><span class="em">🗣️</span><div><h3>In class</h3><p>Play in teams: each team says one letter. Spell it with the English alphabet: <i>"Is there an E?"</i></p></div></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Games</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*GAME_JS*/
+const T={
+'🍎 Food':['breakfast','sandwich','strawberry','vegetables','cucumber','chocolate','pineapple','mushroom','dessert','omelette'],
+'💼 Jobs':['firefighter','journalist','plumber','lawyer','engineer','scientist','electrician','receptionist','pharmacist','mechanic'],
+'✈️ Travel':['passport','suitcase','luggage','airport','souvenir','sightseeing','accommodation','backpack','itinerary','destination'],
+'🏠 Home':['wardrobe','cupboard','kitchen','bathroom','curtains','staircase','furniture','bookshelf','balcony','neighbour'],
+'😊 Feelings':['jealous','embarrassed','grateful','confident','disappointed','nervous','relieved','exhausted','curious','frightened'],
+'🌋 Nature':['mountain','waterfall','thunderstorm','volcano','rainbow','earthquake','island','desert','hurricane','glacier'],
+'💻 Technology':['keyboard','password','battery','download','software','charger','website','smartphone','headphones','printer'],
+'🩺 Health':['headache','stomach','shoulder','ankle','eyebrow','medicine','appointment','temperature','prescription','injury']};
+const MAX=7,st={topic:'all',word:'',cat:'',guessed:new Set(),miss:0,won:0,lost:0,over:false};
+$('topic').innerHTML=['<option value="all" style="color:#22192f">🎲 All topics</option>'].concat(Object.keys(T).map(k=>`<option value="${esc(k)}" style="color:#22192f">${esc(k)}</option>`)).join('');
+$('topic').onchange=e=>{st.topic=e.target.value;newGame()};
+function newGame(){const cats=st.topic==='all'?Object.keys(T):[st.topic];st.cat=cats[Math.floor(Math.random()*cats.length)];const list=T[st.cat];let w;do{w=list[Math.floor(Math.random()*list.length)]}while(w===st.word&&list.length>1);st.word=w;st.guessed=new Set();st.miss=0;st.over=false;$('ov').hidden=true;paint()}
+function paint(){
+  $('cat').textContent=st.cat;
+  $('slots').innerHTML=st.word.split('').map(c=>c===' '?'<span class="sp"></span>':`<span class="${st.over&&!st.guessed.has(c)?'miss':''}">${st.guessed.has(c)||st.over?c:''}</span>`).join('');
+  $('kb').innerHTML='abcdefghijklmnopqrstuvwxyz'.split('').map(l=>{const g=st.guessed.has(l);return`<button type="button" data-l="${l}" class="${g?(st.word.includes(l)?'y':'n'):''}" ${g||st.over?'disabled':''}>${l}</button>`}).join('');
+  document.querySelectorAll('.draw .p').forEach((p,i)=>p.classList.toggle('on',i<st.miss));
+  $('lives').innerHTML='❤️'.repeat(MAX-st.miss)+'🤍'.repeat(st.miss);$('won').textContent=st.won;$('lost').textContent=st.lost;
+}
+function guess(l){if(st.over||st.guessed.has(l))return;st.guessed.add(l);if(!st.word.includes(l))st.miss++;
+  const done=[...st.word].every(c=>c===' '||st.guessed.has(c));
+  if(done){st.over=true;st.won++;paint();confetti($('stage'));beep(1000,2);end(true)}else if(st.miss>=MAX){st.over=true;st.lost++;paint();beep(300,2);end(false)}else paint()}
+function end(win){setTimeout(()=>{$('ov').innerHTML=`<span style="font-size:60px">${win?'🎉':'💀'}</span><h2>${win?'Well done!':'Oh no!'}</h2><p>The word was <b style="font-size:28px">${esc(st.word)}</b>.</p><button type="button" class="gbtn g-main" data-new>New word →</button>`;$('ov').hidden=false},900)}
+$('kb').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)guess(b.dataset.l)});
+$('stage').addEventListener('click',e=>{if(e.target.closest('[data-new]'))newGame()});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(/^[a-z]$/i.test(e.key))guess(e.key.toLowerCase());else if(e.key==='Enter'&&st.over)newGame()});
+$('fs').onclick=()=>fsToggle($('stage'));
+newGame();
+</script>
+</body>
+</html>

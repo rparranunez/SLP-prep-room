@@ -26,6 +26,7 @@ collections:
       - { label: Reading, field: skill, pattern: reading }
       - { label: Writing, field: skill, pattern: writing }
       - { label: Grammar & vocab, field: skill, pattern: language }
+      - { label: Games, field: skill, pattern: games }
       - { label: Exam info, field: skill, pattern: exam }
     fields:
       - { label: "Título", name: title, widget: string }
@@ -39,6 +40,7 @@ collections:
           - { label: Reading, value: reading }
           - { label: Writing, value: writing }
           - { label: "Grammar & vocab", value: language }
+          - { label: "Games", value: games }
           - { label: "Exam info", value: exam }
       - label: "Tipo"
         name: kind

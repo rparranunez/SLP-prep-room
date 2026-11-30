@@ -1,0 +1,7 @@
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function fsToggle(el){if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen()}
+function beep(f=880,n=2){try{const a=new (window.AudioContext||window.webkitAudioContext)();for(let k=0;k<n;k++){const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+k*.25;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.2)}}catch(e){}}
+function confetti(host){const c=document.createElement('div');c.className='confetti';const cols=['#ffd166','#2fc28e','#ff5a5a','#7fb8ff','#ff8ad8'];for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=Math.random()*.5+'s';c.appendChild(s)}host.appendChild(c);setTimeout(()=>c.remove(),2300)}
+// countdown timer: makeTimer(el, seconds, onEnd)
+function makeTimer(el,secs,onEnd){let left=secs,id=null;const paint=()=>{el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;el.classList.toggle('low',left<=10&&left>0)};paint();
+  return{start(){if(id)return;id=setInterval(()=>{left--;paint();if(left<=0){clearInterval(id);id=null;beep(660,3);onEnd&&onEnd()}},1000)},stop(){clearInterval(id);id=null},reset(s){this.stop();left=s??secs;paint()},get running(){return!!id},get left(){return left}}}

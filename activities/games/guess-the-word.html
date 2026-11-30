@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the word · SLP Prep Room Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+
+.hero{height:auto;padding-bottom:22px;background:#c2187a}
+.hero h1{color:#fff;font-size:clamp(30px,4vw,50px)}
+.hero p{color:#fff}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.gwrap{padding:24px 0 30px}
+.stage{position:relative;background:linear-gradient(160deg,#2b1d3d,#4a2a5e);color:#fff;border-radius:26px;padding:clamp(16px,2.5vw,28px);min-height:520px;display:flex;flex-direction:column;gap:16px}
+.stage:fullscreen{border-radius:0;padding:4vh 4vw;justify-content:center}
+.stage:fullscreen .bigcard{min-height:62vh}
+.stage .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255 / .12);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.gbtn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:14px 22px;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;cursor:pointer;transition:transform .1s}
+.gbtn:active{transform:scale(.97)}
+.gbtn:disabled{opacity:.4;cursor:not-allowed}
+.g-ok{background:#2fc28e;color:#10261d}.g-no{background:#ff5a5a;color:#2b0b0b}.g-skip{background:#ffd166;color:#3a2a00}.g-main{background:#fff;color:#2b1d3d}.g-ghost{background:rgb(255 255 255 / .14);color:#fff}
+.gbtn small{font-weight:600;opacity:.75;font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bigcard{flex:1;background:#fff;color:#22192f;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(18px,3vw,34px);min-height:340px;box-shadow:0 14px 40px rgb(0 0 0 / .35)}
+.flip{animation:flipin .35s ease-out}
+@keyframes flipin{from{transform:rotateY(80deg) scale(.95);opacity:.3}}
+.teams{display:flex;gap:10px;flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:10px;background:rgb(255 255 255 / .1);border-radius:16px;padding:8px 14px;border:2px solid transparent}
+.team.on{border-color:#ffd166;background:rgb(255 209 102 / .18)}
+.team input{background:transparent;border:0;color:#fff;font:inherit;font-weight:800;width:110px}
+.team b{font-size:26px;min-width:36px;text-align:right}
+.timer{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;min-width:86px;text-align:center}
+.timer.low{color:#ff8a8a;animation:pulse .6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.howto .card{display:flex;gap:12px;align-items:flex-start}
+.howto .em{font-size:30px;line-height:1;flex:none}
+.howto h3{font-size:18px;margin-bottom:4px}
+.howto p{font-size:15.5px;margin:0}
+.kbdhint{text-align:center;font-size:13.5px;opacity:.7}
+kbd{background:rgb(255 255 255 / .16);border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:700}
+.overlay{position:absolute;inset:0;background:rgb(30 18 44 / .94);border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;z-index:5}
+.overlay h2{font-size:clamp(28px,4vw,44px);margin:0}
+.overlay p{margin:0;font-size:18px;opacity:.9;max-width:520px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(700px) rotate(540deg);opacity:0}}
+
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:12px;width:min(760px,100%);text-align:left}
+.cl li{display:flex;gap:14px;align-items:center;background:#f4eefb;border-radius:16px;padding:14px 18px;font-size:clamp(19px,2.3vw,27px);font-weight:600;animation:flipin .35s}
+.cl li b{flex:none;width:44px;height:44px;border-radius:50%;background:#c2187a;color:#fff;display:grid;place-items:center;font-size:20px}
+.cl li.locked{background:repeating-linear-gradient(45deg,#f1e7f7 0 14px,#faf6fd 14px 28px);color:#9a8aa8;font-weight:700;animation:none}
+.cl li.locked b{background:#d9cde3}
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0 16px}
+.slots span{width:clamp(28px,4vw,44px);height:clamp(36px,5vw,54px);border-bottom:4px solid #c2187a;display:grid;place-items:center;font-size:clamp(22px,3vw,34px);font-weight:800;text-transform:uppercase}
+.slots span.sp{border:0;width:16px}
+.ans{display:flex;gap:8px;width:min(560px,100%);margin-top:18px}
+.ans input{flex:1;border:2px solid #d9cde3;border-radius:14px;padding:12px 16px;font:inherit;font-size:20px;font-weight:700}
+.msg{min-height:28px;font-weight:800;font-size:19px;margin-top:10px}
+.msg.good{color:#11806a}.msg.nope{color:#c2185b}
+.big{font-size:clamp(40px,6vw,72px);font-weight:800;color:#c2187a;margin:6px 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🕵️</span><div><a class="back" href="/#games">← SLP Prep Room · Games</a><h1>Guess the word</h1><p>Three clues, from difficult to easy. The fewer clues you need, the more points you win · B2 · class or alone</p></div></div></header>
+<main class="wrap gwrap">
+  <section class="stage" id="stage" aria-label="Game">
+    <div class="bar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill">⭐ Score <b id="score">0</b></span><span class="pill">🔥 Streak <b id="streak">0</b></span><span class="pill">🧩 Word <span id="num"></span></span></div>
+      <button type="button" class="gbtn g-ghost" id="fs" style="min-height:44px;padding:8px 14px;font-size:15px">⛶ Full screen</button>
+    </div>
+    <div class="bigcard" id="card" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" class="gbtn g-skip" id="more">💡 Next clue</button>
+      <button type="button" class="gbtn g-ghost" id="letter">🔤 First letter</button>
+      <button type="button" class="gbtn g-no" id="reveal">👀 Show the answer</button>
+      <button type="button" class="gbtn g-main" id="next">Next word →</button>
+    </div>
+    <div class="kbdhint">3 points with one clue · 2 with two · 1 with three. The first letter costs nothing, but use it wisely!</div>
+  </section>
+  <div class="howto">
+    <div class="card"><span class="em">🏫</span><div><h3>As a class</h3><p>Project the game. Students shout or write their guesses. Reveal another clue if nobody gets it.</p></div></div>
+    <div class="card"><span class="em">🧑‍💻</span><div><h3>On your own</h3><p>Type your answer in the box and press Enter. Build a streak without using the answer button!</p></div></div>
+    <div class="card"><span class="em">✍️</span><div><h3>Make your own</h3><p>Choose a word and write three clues for your partner: a difficult one, a medium one and an easy one.</p></div></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Games</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// highlight the tab of the section in view
+(function(){const tabs=[...document.querySelectorAll('.tab[href^="#"]')];if(!tabs.length||!window.IntersectionObserver)return;
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+en.target.id));const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.scrollIntoView&&on.parentElement.scrollWidth>on.parentElement.clientWidth){on.parentElement.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}}})},{rootMargin:'-40% 0px -55% 0px'});
+tabs.forEach(t=>{const s=document.querySelector(t.getAttribute('href'));if(s)io.observe(s)})})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function fsToggle(el){if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen()}
+function beep(f=880,n=2){try{const a=new (window.AudioContext||window.webkitAudioContext)();for(let k=0;k<n;k++){const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+k*.25;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.2)}}catch(e){}}
+function confetti(host){const c=document.createElement('div');c.className='confetti';const cols=['#ffd166','#2fc28e','#ff5a5a','#7fb8ff','#ff8ad8'];for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cols[i%cols.length];s.style.animationDelay=Math.random()*.5+'s';c.appendChild(s)}host.appendChild(c);setTimeout(()=>c.remove(),2300)}
+// countdown timer: makeTimer(el, seconds, onEnd)
+function makeTimer(el,secs,onEnd){let left=secs,id=null;const paint=()=>{el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;el.classList.toggle('low',left<=10&&left>0)};paint();
+  return{start(){if(id)return;id=setInterval(()=>{left--;paint();if(left<=0){clearInterval(id);id=null;beep(660,3);onEnd&&onEnd()}},1000)},stop(){clearInterval(id);id=null},reset(s){this.stop();left=s??secs;paint()},get running(){return!!id},get left(){return left}}}
+
+const W=[
+['umbrella','It can be long or folding.','People often forget it on the bus.','You open it when it rains.'],
+['dentist','Most people feel a bit nervous when they visit this person.','They often tell you to use dental floss.','This doctor looks after your teeth.'],
+['library','It is usually very quiet.','You need a card to use it.','You can borrow books there for free.'],
+['alarm clock','Many people hate its sound.','You can press "snooze".','It wakes you up in the morning.'],
+['suitcase','It sometimes gets lost at the airport.','It often has wheels.','You put your clothes in it when you travel.'],
+['lottery','Millions of people play, but very few win.','You choose some numbers.','If you are lucky, you become a millionaire.'],
+['volcano','It can sleep for hundreds of years.','Etna and Teide are examples.','It is a mountain that can erupt.'],
+['recipe','Grandmothers often have secret ones.','It has a list of ingredients.','It tells you how to cook a dish.'],
+['queue','British people are famous for respecting it.','You join it and wait for your turn.','It is a line of people waiting.'],
+['thermometer','It used to contain mercury.','Doctors and weather forecasters use it.','It measures temperature.'],
+['lighthouse','It is usually tall, and sometimes has stripes.','Sailors look for it at night.','It is a tower with a strong light by the sea.'],
+['password','You shouldn\'t share it with anyone.','It should have letters, numbers and symbols.','You type it to open your email or bank account.'],
+['wallet','You usually keep it in a pocket or a bag.','It holds cards and ID.','You keep your money in it.'],
+['penguin','It looks like it is wearing a suit.','It swims very well, but it can\'t fly.','It is a black and white bird that lives in cold places.'],
+['mirror','Vampires don\'t appear in it.','You look at it before going out.','You see your reflection in it.'],
+['traffic jam','It makes people late for work.','It happens a lot during rush hour.','There are so many cars that they can\'t move.'],
+['vegetarian','Some people choose to be one for health or for the animals.','They might eat eggs and cheese.','This person doesn\'t eat meat.'],
+['ladder','Painters and firefighters use it.','Some people think it is bad luck to walk under it.','You climb it to reach high places.'],
+['neighbour','You might borrow sugar from this person.','You sometimes hear them through the wall.','This person lives next to you.'],
+['honeymoon','It usually happens just once (hopefully!).','Couples often go somewhere romantic.','It is the holiday after a wedding.'],
+['subtitles','Some people use them to learn languages.','They usually appear at the bottom of the screen.','They show the words of a film in writing.'],
+['fireworks','Dogs are often scared of them.','They are common on New Year\'s Eve.','They explode in the sky with colours and noise.'],
+['calendar','Some people still have a paper one on the wall.','It has twelve pages, one for each month.','You check it to see the date.'],
+['desert','It can be very cold at night.','Camels can live there.','It is a very dry place with lots of sand.'],
+['scarf','Football fans wear one in their team colours.','You wear it in winter.','You put it around your neck to keep warm.'],
+['pillow','You can have a fight with it.','It is soft and usually rectangular.','You put your head on it when you sleep.'],
+['battery','It is never full when you need it.','Your phone needs it.','It stores energy.'],
+['waiter','A good one remembers your order without writing it down.','In many countries you give them a tip.','This person serves food in a restaurant.'],
+['rainbow','People say there is gold at the end of it.','It has seven colours.','You see it in the sky after rain, when the sun comes out.'],
+['headache','Too much screen time can give you one.','You might take a pill for it.','It is a pain in your head.'],
+['earthquake','Japan and Chile have a lot of them.','It is measured on a scale.','The ground shakes.'],
+['microwave','You shouldn\'t put metal in it.','It makes a "ping" sound.','It heats food very quickly.'],
+['interview','You should dress well and arrive early.','Someone asks you questions about your experience.','You usually have one before you get a job.'],
+['ghost','People say some old castles have one.','It says "Boo!"','It is the spirit of a dead person.'],
+['bargain','Everyone loves finding one in the sales.','It is cheaper than you expected.','It is something you buy for a very good price.'],
+['snail','It carries its house on its back.','The French eat them.','It is a very slow animal.'],
+['sunscreen','You should use it even when it is cloudy.','It has a number called SPF.','You put it on your skin to protect it from the sun.'],
+['flatmate','You might argue about washing the dishes.','You share the rent with this person.','This person lives in the same flat as you.'],
+['compass','Explorers and hikers carry one.','Its needle is magnetic.','It shows you where north is.'],
+['nightmare','Horror films can give you one.','You wake up scared.','It is a bad dream.'],
+['passport','It has a photo and a number.','You need it to cross some borders.','It is the official document you take when you travel abroad.'],
+['vacuum cleaner','It is noisy and some cats hate it.','It sucks things up.','You use it to clean the floor and the carpets.']];
+const st={deck:shuffle(W),i:0,shown:1,letter:false,done:false,score:0,streak:0};
+const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+function slots(word,showAll){return word.split('').map((c,i)=>c===' '?'<span class="sp"></span>':`<span>${showAll||(st.letter&&i===0)?c:''}</span>`).join('')}
+function paint(){const [w,...c]=st.deck[st.i];const pts=4-st.shown;
+  $('card').innerHTML=`<div class="slots">${slots(w,st.done)}</div><ul class="cl">${c.map((x,k)=>k<st.shown||st.done?`<li><b>${k+1}</b>${esc(x)}</li>`:`<li class="locked"><b>${k+1}</b>Clue ${k+1} · locked</li>`).join('')}</ul>
+  ${st.done?`<p class="big">${esc(w)}</p>`:`<form class="ans" id="ans" autocomplete="off"><input id="guess" placeholder="Your answer… (${pts} point${pts>1?'s':''})" aria-label="Your answer"><button class="gbtn g-main" style="background:#c2187a;color:#fff;min-height:50px">Check</button></form>`}<div class="msg" id="msg"></div>`;
+  $('more').disabled=st.done||st.shown>=3;$('letter').disabled=st.done||st.letter;$('reveal').disabled=st.done;
+  $('score').textContent=st.score;$('streak').textContent=st.streak;$('num').textContent=`${st.i+1} / ${st.deck.length}`;
+  const f=$('ans');if(f)f.addEventListener('submit',e=>{e.preventDefault();check($('guess').value)});
+}
+function check(g){if(st.done||!g.trim())return;const w=st.deck[st.i][0];
+  if(norm(g)===norm(w)){const pts=4-st.shown;st.score+=pts;st.streak++;st.done=true;paint();$('msg').className='msg good';$('msg').textContent=`✅ Yes! +${pts} point${pts>1?'s':''}`;confetti($('stage'));beep(1000,2)}
+  else{$('msg').className='msg nope';$('msg').textContent='❌ Not quite. Try again or ask for another clue.';$('guess').select()}}
+$('more').onclick=()=>{if(st.shown<3){st.shown++;paint()}};
+$('letter').onclick=()=>{st.letter=true;paint()};
+$('reveal').onclick=()=>{st.done=true;st.streak=0;paint();$('msg').className='msg';$('msg').textContent='No points this time.'};
+$('next').onclick=()=>{st.i++;if(st.i>=st.deck.length){st.deck=shuffle(W);st.i=0}st.shown=1;st.letter=false;st.done=false;paint();const g=$('guess');if(g)g.focus()};
+$('fs').onclick=()=>fsToggle($('stage'));
+paint();
+</script>
+</body>
+</html>

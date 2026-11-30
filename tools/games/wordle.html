@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordle · SLP Prep Room Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*GAME_CSS*/
+.board{display:grid;grid-template-rows:repeat(6,1fr);gap:7px;width:min(340px,80vw);margin:0 auto}
+.stage:fullscreen .board{width:min(46vh,80vw)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.row.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tile{aspect-ratio:1;border:3px solid rgb(255 255 255 / .25);border-radius:10px;display:grid;place-items:center;font-size:clamp(26px,4vw,38px);font-weight:800;text-transform:uppercase}
+.tile.f{border-color:rgb(255 255 255 / .6);animation:pop .1s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.tile.g,.tile.y,.tile.x{border-color:transparent;animation:turn .45s both}
+.tile.g{background:#2fb36b}.tile.y{background:#e3b23c}.tile.x{background:#4b4057}
+@keyframes turn{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.kb{display:grid;gap:6px;width:min(560px,100%);margin:0 auto}
+.kb div{display:flex;gap:5px;justify-content:center}
+.kb button{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:8px;min-height:52px;flex:1;max-width:46px;background:rgb(255 255 255 / .85);color:#2b1d3d;text-transform:uppercase}
+.kb button.wide{max-width:78px;font-size:13px}
+.kb button.g{background:#2fb36b;color:#fff}.kb button.y{background:#e3b23c;color:#fff}.kb button.x{background:#4b4057;color:#9d93a8}
+.toast{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:#fff;color:#2b1d3d;font-weight:800;border-radius:12px;padding:10px 18px;z-index:6}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:18px;height:18px;border-radius:4px;display:inline-block}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🟩</span><div><a class="back" href="/#games">← SLP Prep Room · Games</a><h1>Wordle</h1><p>Guess the five-letter word in six tries. The colours tell you how close you are · B1–B2</p></div></div></header>
+<main class="wrap gwrap">
+  <section class="stage" id="stage" aria-label="Game">
+    <div class="bar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="pill">🏆 Won <b id="won">0</b></span><span class="pill">🔥 Streak <b id="streak">0</b></span></div>
+      <div style="display:flex;gap:10px"><button type="button" class="gbtn g-ghost" id="newg" style="min-height:44px;padding:8px 14px;font-size:15px">🔄 New word</button><button type="button" class="gbtn g-ghost" id="fs" style="min-height:44px;padding:8px 14px;font-size:15px">⛶ Full screen</button></div>
+    </div>
+    <div class="board" id="board" aria-live="polite"></div>
+    <div class="legend"><span><i style="background:#2fb36b"></i>right letter, right place</span><span><i style="background:#e3b23c"></i>in the word, wrong place</span><span><i style="background:#4b4057"></i>not in the word</span></div>
+    <div class="kb" id="kb"></div>
+    <div class="overlay" id="ov" hidden></div>
+  </section>
+  <div class="howto">
+    <div class="card"><span class="em">🎯</span><div><h3>How to play</h3><p>Type any five-letter English word and press Enter. Use the colours to find the secret word in six tries or fewer.</p></div></div>
+    <div class="card"><span class="em">💡</span><div><h3>Good first words</h3><p>Start with words that have common letters, like <b>HEART</b>, <b>STONE</b> or <b>AUDIO</b>.</p></div></div>
+    <div class="card"><span class="em">📖</span><div><h3>Learn the word</h3><p>When the game ends, you see what the word means. Try to use it in a sentence!</p></div></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Games</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*GAME_JS*/
+const W={apple:'a round fruit, red or green',beach:'the sandy area next to the sea',bread:'food made from flour, water and yeast',brain:'the organ inside your head that you think with',chair:'a seat for one person',clock:'it shows you the time',cloud:'white or grey thing in the sky that can bring rain',dance:'to move your body to music',dream:'images in your mind while you sleep',earth:'the planet we live on',field:'an area of land with grass, often on a farm',fruit:'apples, oranges and bananas are examples',ghost:'the spirit of a dead person',glass:'you drink water from it',grass:'green plant that covers parks and gardens',heart:'it pumps blood around your body',horse:'a large animal that people ride',house:'a building where people live',juice:'drink made from fruit',knife:'you cut food with it',laugh:'what you do when something is funny',lemon:'a sour yellow fruit',light:'the sun gives us this; the opposite of dark',money:'what you use to buy things',mouth:'you eat and speak with it',music:'songs and melodies',night:'the dark part of the day',ocean:'a very large sea',party:'a celebration with friends',peace:'a time without war or fighting',phone:'you use it to call people',piano:'a big musical instrument with black and white keys',plane:'it flies people from one country to another',plant:'a living thing that grows in soil',queen:'a female king',river:'water that flows to the sea',salad:'a dish of cold vegetables',sheep:'a farm animal that gives us wool',shirt:'clothing with buttons and a collar',smile:'what your face does when you are happy',snake:'a long animal with no legs',sport:'football, tennis and swimming are examples',storm:'very bad weather with wind and rain',sugar:'it makes food and drinks sweet',table:'furniture you eat at',teeth:'the white things in your mouth',tiger:'a big orange cat with black stripes',train:'it travels on rails',truth:'what is real and correct; the opposite of a lie',voice:'the sound you make when you speak',watch:'a small clock you wear on your wrist',water:'the liquid in rivers and seas',whale:'the largest animal in the sea',world:'all the countries and people on Earth',write:'to put words on paper or on a screen',young:'not old',angry:'feeling very annoyed',brave:'not afraid of danger',happy:'feeling good',quiet:'with very little noise',early:'before the usual time; not late',funny:'it makes you laugh',heavy:'difficult to lift',quick:'fast',sweet:'with a taste like sugar',tired:'needing to rest or sleep',crazy:'very strange or silly',empty:'with nothing inside',enjoy:'to like doing something',guess:'to give an answer without being sure',learn:'to get new knowledge or skills',speak:'to say words',sleep:'to rest with your eyes closed at night',think:'to use your mind',build:'to make a house or other structure',catch:'to take something that is moving through the air',drive:'to control a car',teach:'to help people learn',visit:'to go and see a person or place',leave:'to go away from a place',towel:'you dry yourself with it',lunch:'the meal in the middle of the day',dress:'clothing for women; one piece from the shoulders to the legs',award:'a prize for doing something well',guest:'a person you invite to your home or event',coach:'a person who trains a sports team; also a long-distance bus',noise:'a loud or unpleasant sound',price:'how much something costs',hotel:'a place where you pay to sleep when you travel',smell:'what your nose does'};
+const WORDS=Object.keys(W);
+const st={ans:'',row:0,col:0,grid:[],over:false,won:0,streak:0,keys:{}};
+const KB=['qwertyuiop','asdfghjkl','⏎zxcvbnm⌫'];
+function build(){$('board').innerHTML=[...Array(6)].map((_,r)=>`<div class="row" id="r${r}">${[...Array(5)].map((_,c)=>`<div class="tile" id="t${r}${c}"></div>`).join('')}</div>`).join('');
+  $('kb').innerHTML=KB.map(r=>`<div>${r.split('').map(k=>`<button type="button" data-k="${k}" class="${k==='⏎'||k==='⌫'?'wide':''}">${k==='⏎'?'Enter':k==='⌫'?'⌫':k}</button>`).join('')}</div>`).join('')}
+function newGame(){let a;do{a=WORDS[Math.floor(Math.random()*WORDS.length)]}while(a===st.ans);st.ans=a;st.row=0;st.col=0;st.grid=[...Array(6)].map(()=>[]);st.over=false;st.keys={};$('ov').hidden=true;build()}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('stage').appendChild(d);setTimeout(()=>d.remove(),1300)}
+function type(k){if(st.over)return;
+  if(k==='⌫'||k==='backspace'){if(st.col>0){st.col--;st.grid[st.row].pop();const t=$(`t${st.row}${st.col}`);t.textContent='';t.classList.remove('f')}return}
+  if(k==='⏎'||k==='enter'){submit();return}
+  if(/^[a-z]$/.test(k)&&st.col<5){st.grid[st.row].push(k);const t=$(`t${st.row}${st.col}`);t.textContent=k;t.classList.add('f');st.col++}}
+function submit(){if(st.col<5){$('r'+st.row).classList.remove('shake');void $('r'+st.row).offsetWidth;$('r'+st.row).classList.add('shake');toast('Not enough letters');return}
+  const g=st.grid[st.row],a=st.ans.split(''),res=Array(5).fill('x'),left={};
+  a.forEach((c,i)=>{if(g[i]===c)res[i]='g';else left[c]=(left[c]||0)+1});
+  g.forEach((c,i)=>{if(res[i]!=='g'&&left[c]){res[i]='y';left[c]--}});
+  res.forEach((r,i)=>{const t=$(`t${st.row}${i}`);setTimeout(()=>{t.classList.add(r)},i*180);const rank={g:3,y:2,x:1};if(!st.keys[g[i]]||rank[r]>rank[st.keys[g[i]]])st.keys[g[i]]=r});
+  setTimeout(()=>{document.querySelectorAll('.kb button').forEach(b=>{const k=b.dataset.k;b.classList.remove('g','y','x');if(st.keys[k])b.classList.add(st.keys[k])})},950);
+  const win=res.every(r=>r==='g');st.row++;st.col=0;
+  if(win){st.over=true;st.won++;st.streak++;setTimeout(()=>{confetti($('stage'));beep(1000,2);end(true)},1000)}
+  else if(st.row>=6){st.over=true;st.streak=0;setTimeout(()=>end(false),1000)}
+  $('won').textContent=st.won;$('streak').textContent=st.streak}
+function end(win){const tries=st.row;$('ov').innerHTML=`<span style="font-size:60px">${win?'🎉':'🤔'}</span><h2>${win?(tries===1?'Incredible!':tries<=3?'Brilliant!':'Well done!'):'So close!'}</h2><p>The word was <b style="font-size:30px;text-transform:uppercase;letter-spacing:.08em">${st.ans}</b></p><p>📖 <i>${esc(W[st.ans])}</i></p><button type="button" class="gbtn g-main" data-new>Play again →</button>`;$('ov').hidden=false;$('won').textContent=st.won;$('streak').textContent=st.streak}
+$('kb').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)type(b.dataset.k)});
+$('stage').addEventListener('click',e=>{if(e.target.closest('[data-new]'))newGame()});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(st.over&&k==='enter'){newGame();return}if(k==='enter'||k==='backspace'||/^[a-z]$/.test(k)){e.preventDefault();type(k)}});
+$('newg').onclick=()=>{st.streak=0;newGame()};$('fs').onclick=()=>fsToggle($('stage'));
+newGame();
+</script>
+</body>
+</html>
