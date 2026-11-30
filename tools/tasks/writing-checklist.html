@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--OUT:writing-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing checklist · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*TASK_CSS*/
+.hero{background:#2f6fb5}.hero h1,.hero p,.hero .back{color:#fff}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:14px;align-items:start}
+.cat{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cat .ch{display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,#2f6fb5 10%,var(--color-bg))}
+.cat .ch .em{font-size:24px}.cat .ch h3{margin:0;font-size:18px;flex:1}.cat .ch .cnt{font-weight:700;font-size:14px;color:#2f6fb5}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 16px;border-top:1px solid var(--line);align-items:center}
+.it .iq{font-weight:600;font-size:15.5px;line-height:1.4}
+.it .h{grid-column:1/2;font-size:13.5px;color:var(--color-neutral-700);line-height:1.4}
+.yn{display:flex;gap:6px;grid-row:1/3;grid-column:2}
+.yn button{font:inherit;font-weight:700;font-size:14px;border-radius:10px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);padding:6px 10px;min-width:52px;cursor:pointer}
+.yn button.on[data-v="y"]{background:#dff3ea;border-color:#11806a;color:#11806a}
+.yn button.on[data-v="n"]{background:#fde3df;border-color:#c0392b;color:#c0392b}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.prog{flex:1 1 220px;height:12px;border-radius:99px;background:var(--color-surface);overflow:hidden}.prog i{display:block;height:100%;background:#2f6fb5;width:0;transition:width .3s}
+.fix{display:grid;gap:10px}
+.fix .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 18px}
+.fix .card .em{font-size:24px;grid-row:1/3}
+.fix .card b{display:block}.fix .card p{margin:0;color:var(--color-neutral-700)}
+.ex{display:block;margin-top:4px;font-size:14.5px}.ex s{color:#c0392b}.ex ins{color:#11806a;text-decoration:none;font-weight:600}
+@media print{
+  @page{size:A4;margin:10mm}
+  .hero,.tabs,.bar,.foot,.pager,#results,.tip,.noprint{display:none!important}
+  #check{display:block!important;padding:0;min-height:0!important}
+  .shead{display:none!important}body{background:#fff!important}
+  .cats{display:block;columns:2;column-gap:6mm}
+  .cat{break-inside:avoid;display:inline-block;width:100%;margin:0 0 3mm;border-radius:6px;border-color:#999}
+  .cat .ch{padding:3px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cat .ch h3{font-size:10pt}.cat .ch .em{font-size:11pt}.cat .ch .cnt{display:none}
+  .it{padding:3px 8px;gap:0 6px}.it .iq{font-size:8.5pt}.it .h{font-size:7.5pt}
+  .yn button{font-size:7.5pt;padding:1px 4px;min-width:0;border-width:1px}
+  .printhead{display:block!important}
+}
+.printhead{display:none;border-bottom:2px solid #2f6fb5;margin-bottom:6px}.printhead h1{font-size:15pt;margin:0}.printhead p{margin:0;font-size:8pt;color:#444}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">✍️</span><div><a class="back" href="/#writing">← SLP Prep Room · Writing</a><h1>Writing checklist</h1><p>Check your text before you hand it in: 22 yes/no questions · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#check">✅ Check your text</a>
+  <a class="tab" href="#results">🛠️ What to fix</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="check">
+  <div class="printhead"><h1>Writing checklist</h1><p>SLP Prep Room · SLP 2 · Answer every question Yes / No · Created by Raquel Parra Núñez</p></div>
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">Check your text</h2><p class="intro">Read your text again and answer every question honestly: <b>Yes</b> or <b>No</b>. Then go to <b>What to fix</b>.</p></div></div>
+  <div class="bar"><div class="prog" aria-hidden="true"><i id="pbar"></i></div><span class="score" id="pnum"></span><button type="button" class="btn btn-secondary" id="reset" style="min-height:38px">↺ New text</button><button type="button" class="btn btn-secondary" id="print" style="min-height:38px">🖨️ Print the checklist</button></div>
+  <div class="cats" id="cats"></div>
+</section>
+<section class="sec" id="results">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">What to fix</h2><p class="intro" id="rintro"></p></div></div>
+  <div class="fix" id="fix"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Writing</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+const C=[
+['🎯','Task',[
+ ['Do you answer the task?','All the points/questions; the right format (e.g. an email has a greeting and a closing); if they ask for your opinion, you give it, you don’t just summarise.','Read the instructions again and tick every point in your text. A missing point costs a lot.'],
+ ['Do you use the correct register?','Formal or informal, depending on who you are writing to.','Formal: no contractions, <i>I would like to…</i>, <i>Yours faithfully</i>. Informal: contractions, <i>Hi Tom</i>, <i>Take care</i>.<span class="ex"><s>Hi Mr Smith, I wanna complain…</s> → <ins>Dear Mr Smith, I am writing to complain…</ins></span>'],
+ ['Are you close to the word count?','Not too short, not much too long.','Count your words. Too short: add an example or a reason. Too long: cut repetitions.']]],
+['💡','Content',[
+ ['Is the first sentence strong and interesting?','It tells the reader why you are writing, or catches their attention.','Start with the purpose or a hook.<span class="ex"><s>I write you this email for…</s> → <ins>I’m writing to tell you about my new job.</ins></span>'],
+ ['Are your ideas in a logical order?','The reader can follow you easily.','Plan before you write: introduction → one idea per paragraph → conclusion.'],
+ ['Do you avoid repeating ideas?','Each sentence adds something new.','If two sentences say the same thing, delete one and add an example instead.']]],
+['🔗','Cohesion and coherence',[
+ ['Is your text divided into paragraphs?','Not one big block of text.','Leave a line between paragraphs: one paragraph = one main idea.'],
+ ['Are your paragraphs relevant?','Each one has a clear, different idea: a topic sentence and arguments that support it.','Underline the first sentence of each paragraph: does it say what the paragraph is about?'],
+ ['Do you use good connectors?','Check their meaning, use a variety and match the register.','Not only <i>and, but, because</i>. Try <i>however, as a result, in addition, although</i>. Formal: <i>furthermore</i>; informal: <i>anyway, by the way</i>.<span class="ex"><s>In the other hand</s> → <ins>On the other hand</ins></span>'],
+ ['Is it clear what every pronoun refers to?','<i>it, they, this, he, which…</i>','If a pronoun could refer to two things, repeat the noun.<span class="ex"><s>I spoke to Tom and his brother and he said…</s> → <ins>… and Tom said…</ins></span>']]],
+['📚','Vocabulary',[
+ ['Do you use specific vocabulary?','Avoid empty words like <i>thing, good, stuff, nice, like</i>.','Change general words for precise ones.<span class="ex"><s>It was a good thing.</s> → <ins>It was a useful experience.</ins></span>'],
+ ['Have you included an idiom or expression?','A natural expression makes your text sound more advanced.','Use one or two, not more, and check they match the register.<span class="ex"><ins>It was a piece of cake. / I’m over the moon.</ins></span>'],
+ ['Does your vocabulary match the register?','No slang in a formal text; not too formal with a friend.','<span class="ex"><s>The hotel was crap.</s> → <ins>The hotel was not up to standard.</ins></span>']]],
+['⚙️','Grammar',[
+ ['Is there a good balance of long and short sentences?','Not all very short, not endless sentences.','Join short sentences with <i>which, who, although, because</i>. Split sentences longer than three lines.'],
+ ['Does every sentence have a subject?','A classic mistake for Spanish speakers!','<span class="ex"><s>Is very important.</s> → <ins>It is very important.</ins> · <s>Are many people.</s> → <ins>There are many people.</ins></span>'],
+ ['Have you checked word order?','Statements, negatives and questions; adjectives before nouns; the order of adverbs.','<span class="ex"><s>a car red</s> → <ins>a red car</ins> · <s>I like very much football.</s> → <ins>I like football very much.</ins> · <s>Where you live?</s> → <ins>Where do you live?</ins></span>'],
+ ['Are your verb tenses correct and consistent?','Don’t jump from past to present in a story.','<span class="ex"><s>I live here since 2020.</s> → <ins>I have lived here since 2020.</ins></span>'],
+ ['Are your prepositions correct?','<i>in / on / at, depend on, interested in…</i>','<span class="ex"><s>depend of</s> → <ins>depend on</ins> · <s>married with</s> → <ins>married to</ins> · <s>arrive to</s> → <ins>arrive in / at</ins></span>']]],
+['🔤','Spelling and punctuation',[
+ ['Have you checked the spelling of difficult words?','Names, dates, numbers and words you always doubt.','Typical: <i>accommodation, necessary, recommend, government, environment, beginning</i>.'],
+ ['Does every sentence start with a capital letter and end with a full stop (or ? / !)?','','Read the text aloud: where you stop, put a full stop.'],
+ ['Do you use capital letters correctly?','Days, months, nationalities, languages, countries… and <i>I</i>.','<span class="ex"><s>on monday in january, i met a spanish friend</s> → <ins>On Monday in January, I met a Spanish friend</ins></span>'],
+ ['Is your text easy to read?','Clear handwriting in the exam; no crossed-out paragraphs.','Leave five minutes at the end to read the whole text again.']]]];
+const N=C.reduce((n,c)=>n+c[2].length,0);
+let ans={};try{ans=JSON.parse(localStorage.getItem('slp-wchk')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('slp-wchk',JSON.stringify(ans))}catch(e){}};
+function draw(){
+  $('cats').innerHTML=C.map(([em,t,items],ci)=>`<div class="cat"><div class="ch"><span class="em">${em}</span><h3>${t}</h3><span class="cnt" id="cnt${ci}"></span></div>${items.map(([q,h],ii)=>{const k=ci+'-'+ii;return`<div class="it"><div class="iq">${q}</div>${h?`<div class="h">${h}</div>`:''}<div class="yn" role="group" aria-label="${esc(q.replace(/<[^>]+>/g,''))}"><button type="button" data-k="${k}" data-v="y" class="${ans[k]==='y'?'on':''}">Yes</button><button type="button" data-k="${k}" data-v="n" class="${ans[k]==='n'?'on':''}">No</button></div></div>`}).join('')}</div>`).join('');
+  paint()}
+function paint(){const done=Object.keys(ans).length,yes=Object.values(ans).filter(v=>v==='y').length;
+  $('pbar').style.width=(done/N*100)+'%';$('pnum').textContent=`${done} / ${N} answered · ${yes} Yes`;
+  C.forEach((c,ci)=>{const ks=c[2].map((_,ii)=>ci+'-'+ii);$('cnt'+ci).textContent=`${ks.filter(k=>ans[k]==='y').length} / ${ks.length} ✓`});
+  const no=[];C.forEach(([em,t,items],ci)=>items.forEach(([q,h,fix],ii)=>{if(ans[ci+'-'+ii]==='n')no.push([em,t,q,fix])}));
+  $('rintro').innerHTML=done<N?`You have answered ${done} of ${N} questions. Every <b>No</b> appears here with an idea to fix it.`:no.length?`<b>${no.length}</b> thing${no.length>1?'s':''} to improve. Fix them and check again!`:'🎉 All Yes! Your text is ready to hand in.';
+  $('fix').innerHTML=no.length?no.map(([em,t,q,fix])=>`<div class="card"><span class="em">${em}</span><b>${q} <span style="font-weight:500;color:var(--color-neutral-700);font-size:14px">· ${t}</span></b><p>${fix}</p></div>`).join(''):done<N?'<p class="note">No “No” answers yet.</p>':''}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;ans[k]=ans[k]===b.dataset.v?undefined:b.dataset.v;if(!ans[k])delete ans[k];save();
+  b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',ans[k]===x.dataset.v));paint()});
+$('reset').onclick=()=>{ans={};save();draw()};
+$('print').onclick=()=>{const keep=ans;ans={};draw();window.print();ans=keep;draw()};
+draw();
+</script>
+</body>
+</html>

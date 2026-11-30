@@ -1,17 +1,19 @@
 {
-  "title": "SLP 2 writing: email and short report checklist",
+  "title": "Writing checklist: 22 questions to check your text",
   "skill": "writing",
-  "kind": "material",
+  "kind": "activity",
   "level": "SLP 2",
   "tags": [
-    "emails",
-    "reports",
+    "writing",
     "checklist",
-    "exam-tips"
+    "proofreading",
+    "exam-tips",
+    "emails",
+    "reports"
   ],
-  "summary": "Ten things to check before you hand in a writing task.",
-  "body": "Use this list for every writing task, in class and in the exam.\n\n## Task\n- Have I answered **every** point in the instructions?\n- Is the register right (formal email, informal note, report)?\n- Am I close to the word count?\n\n## Organisation\n- Clear opening: why am I writing?\n- One idea per paragraph.\n- Linkers: however, as a result, in addition, finally.\n- Clear closing: what happens next / what do I need?\n\n## Language\n- Past, present and future used correctly.\n- No repeated words in every line — vary your vocabulary.\n- Check spelling of names, dates and numbers.",
-  "url": "",
+  "summary": "Check any text before you hand it in: task, content, cohesion, vocabulary, grammar and spelling. Yes/No questions with tips to fix every “No”.",
+  "body": "Use this checklist for **every writing task**, in class and in the exam.\n\n## How it works\n- **22 Yes/No questions** in six groups: task, content, cohesion and coherence, vocabulary, grammar, and spelling and punctuation.\n- Every **No** goes to *What to fix*, with an idea and an example to correct it.\n- Your answers are saved in your browser. Press *New text* to start again.\n- You can **print** a paper version to use in class.\n\n## The six groups\n- **Task**: all the points, the right register and the word count.\n- **Content**: a strong first sentence, a logical order and no repetition.\n- **Cohesion and coherence**: paragraphs, connectors and pronouns.\n- **Vocabulary**: specific words, an expression or idiom, the right register.\n- **Grammar**: subjects, word order, tenses and prepositions.\n- **Spelling and punctuation**: difficult words, full stops and capital letters.",
+  "url": "/activities/writing/writing-checklist.html",
   "date": "2026-11-20",
   "pinned": false
 }

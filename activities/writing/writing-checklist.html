@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<!--OUT:writing-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing checklist · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.paged .sec{border-bottom:0;min-height:50vh}
+
+.hero{height:auto;padding-bottom:24px;background:#e0533d}
+.hero h1,.hero p{color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 6px}
+.where .card{display:flex;gap:12px;align-items:flex-start;padding:16px}
+.where .em{font-size:30px;line-height:1}
+.where b{display:block}
+.freq{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-top:4px}
+.freq.hi{background:#e3f5f3;color:#0f7b74}.freq.mid{background:#fff5d9;color:#9a6a00}.freq.lo{background:#efe7e2;color:#5c5160}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px}
+.steps div{flex:1 1 150px;text-align:center;padding:6px;position:relative}
+.steps div::after{content:"";position:absolute;top:31px;left:calc(50% + 32px);right:calc(-50% + 32px);border-top:3px dashed var(--color-accent-300)}
+.steps div:last-child::after{display:none}
+.steps .n{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;background:var(--color-accent-100);border:3px solid var(--color-accent)}
+.steps b{display:block;font-size:15px}
+.steps span{font-size:13.5px;color:var(--color-neutral-700)}
+@media(max-width:700px){.steps div::after{display:none}}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.gc{background:var(--color-bg);border:1px solid var(--line);border-top:6px solid var(--gcol,var(--color-accent));border-radius:18px;padding:18px 20px}
+.gc .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.gc .top .em{font-size:28px}
+.gc .form{font-size:18px;font-weight:800;margin:0}
+.gc .use{font-weight:700;color:var(--gcol,var(--color-accent-700));font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.gc .ex{margin:8px 0 2px;font-size:16px}
+.gc .ex b{background:color-mix(in srgb,var(--gcol,#ff5a3c) 18%,transparent);border-radius:4px;padding:0 3px}
+.gc .note{margin-top:6px}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.phr .card h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.phr .card h3 span{font-size:26px}
+.phr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.phr li{display:grid;grid-template-columns:1fr auto;gap:0 6px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.phr li:last-child{border-bottom:0}
+.phr li .en{font-weight:600}
+.phr li .say{grid-row:1/span 2;grid-column:2}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.model{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.model .mh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.model p{font-size:17px;line-height:1.8}
+.model mark{border-radius:4px;padding:0 3px}
+.model mark.a{background:#ffd9cc}.model mark.b{background:#e3f5f3}.model mark.c{background:#f4eaf8}.model mark.d{background:#fff5d9}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.prompt{background:var(--color-surface);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.prompt .em{font-size:52px;line-height:1}
+.prompt .pq{font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.3}
+.notes{width:100%;min-height:70px;border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;background:var(--color-bg);color:var(--color-text)}
+.tbox{text-align:center}
+.tbox .t{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums}
+.tbox .t.low{color:var(--color-accent-700)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15.5px}
+.checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--color-accent)}
+.order{display:grid;gap:8px;margin:10px 0}
+.order .it{display:flex;gap:10px;align-items:center;background:var(--color-bg);border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:8px 10px;font-size:16px}
+.order .it.ok{border-color:var(--teal);background:var(--teal-100)}
+.order .it.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.order .it .mv{display:flex;flex-direction:column;gap:2px}
+.order .it .mv button{border:0;background:var(--color-surface);border-radius:6px;width:30px;height:22px;font-size:12px;line-height:1}
+.order .it .num{font-weight:800;color:var(--color-accent-700);width:22px}
+
+.hero{background:#2f6fb5}.hero h1,.hero p,.hero .back{color:#fff}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:14px;align-items:start}
+.cat{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cat .ch{display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,#2f6fb5 10%,var(--color-bg))}
+.cat .ch .em{font-size:24px}.cat .ch h3{margin:0;font-size:18px;flex:1}.cat .ch .cnt{font-weight:700;font-size:14px;color:#2f6fb5}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 16px;border-top:1px solid var(--line);align-items:center}
+.it .iq{font-weight:600;font-size:15.5px;line-height:1.4}
+.it .h{grid-column:1/2;font-size:13.5px;color:var(--color-neutral-700);line-height:1.4}
+.yn{display:flex;gap:6px;grid-row:1/3;grid-column:2}
+.yn button{font:inherit;font-weight:700;font-size:14px;border-radius:10px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);padding:6px 10px;min-width:52px;cursor:pointer}
+.yn button.on[data-v="y"]{background:#dff3ea;border-color:#11806a;color:#11806a}
+.yn button.on[data-v="n"]{background:#fde3df;border-color:#c0392b;color:#c0392b}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.prog{flex:1 1 220px;height:12px;border-radius:99px;background:var(--color-surface);overflow:hidden}.prog i{display:block;height:100%;background:#2f6fb5;width:0;transition:width .3s}
+.fix{display:grid;gap:10px}
+.fix .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 18px}
+.fix .card .em{font-size:24px;grid-row:1/3}
+.fix .card b{display:block}.fix .card p{margin:0;color:var(--color-neutral-700)}
+.ex{display:block;margin-top:4px;font-size:14.5px}.ex s{color:#c0392b}.ex ins{color:#11806a;text-decoration:none;font-weight:600}
+@media print{
+  @page{size:A4;margin:10mm}
+  .hero,.tabs,.bar,.foot,.pager,#results,.tip,.noprint{display:none!important}
+  #check{display:block!important;padding:0;min-height:0!important}
+  .shead{display:none!important}body{background:#fff!important}
+  .cats{display:block;columns:2;column-gap:6mm}
+  .cat{break-inside:avoid;display:inline-block;width:100%;margin:0 0 3mm;border-radius:6px;border-color:#999}
+  .cat .ch{padding:3px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.cat .ch h3{font-size:10pt}.cat .ch .em{font-size:11pt}.cat .ch .cnt{display:none}
+  .it{padding:3px 8px;gap:0 6px}.it .iq{font-size:8.5pt}.it .h{font-size:7.5pt}
+  .yn button{font-size:7.5pt;padding:1px 4px;min-width:0;border-width:1px}
+  .printhead{display:block!important}
+}
+.printhead{display:none;border-bottom:2px solid #2f6fb5;margin-bottom:6px}.printhead h1{font-size:15pt;margin:0}.printhead p{margin:0;font-size:8pt;color:#444}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">✍️</span><div><a class="back" href="/#writing">← SLP Prep Room · Writing</a><h1>Writing checklist</h1><p>Check your text before you hand it in: 22 yes/no questions · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#check">✅ Check your text</a>
+  <a class="tab" href="#results">🛠️ What to fix</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="check">
+  <div class="printhead"><h1>Writing checklist</h1><p>SLP Prep Room · SLP 2 · Answer every question Yes / No · Created by Raquel Parra Núñez</p></div>
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">Check your text</h2><p class="intro">Read your text again and answer every question honestly: <b>Yes</b> or <b>No</b>. Then go to <b>What to fix</b>.</p></div></div>
+  <div class="bar"><div class="prog" aria-hidden="true"><i id="pbar"></i></div><span class="score" id="pnum"></span><button type="button" class="btn btn-secondary" id="reset" style="min-height:38px">↺ New text</button><button type="button" class="btn btn-secondary" id="print" style="min-height:38px">🖨️ Print the checklist</button></div>
+  <div class="cats" id="cats"></div>
+</section>
+<section class="sec" id="results">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">What to fix</h2><p class="intro" id="rintro"></p></div></div>
+  <div class="fix" id="fix"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Writing</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// Paged sections: each tab shows one section (no endless scrolling), with previous / next buttons
+(function(){const tabs=[...document.querySelectorAll('.tabs .tab[href^="#"]')];if(!tabs.length)return;
+  const secs=tabs.map(t=>document.querySelector(t.getAttribute('href'))).filter(Boolean);if(!secs.length)return;
+  document.body.classList.add('paged');
+  secs.forEach((s,i)=>{const prev=secs[i-1],next=secs[i+1];const lab=x=>tabs.find(t=>t.getAttribute('href')==='#'+x.id).textContent.trim();
+    const nav=document.createElement('div');nav.className='pager';
+    nav.innerHTML=(prev?`<a class="btn btn-secondary" href="#${prev.id}">← ${esc(lab(prev))}</a>`:'<span></span>')+(next?`<a class="btn btn-primary" href="#${next.id}">${esc(lab(next))} →</a>`:'<span></span>');s.appendChild(nav)});
+  const bar=document.querySelector('.tabs');
+  function show(id,el,scroll){const sec=secs.find(s=>s.id===id)||secs.find(s=>el&&s.contains(el))||secs[0];
+    secs.forEach(s=>s.hidden=s!==sec);tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+sec.id));
+    const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-20});
+    if(el&&el!==sec)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+    else if(scroll){const top=bar.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:'auto'})}
+    if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel()}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el)return;
+    if(secs.includes(el)||secs.some(s=>s.contains(el))){e.preventDefault();history.replaceState(null,'','#'+id);show(secs.includes(el)?id:null,secs.includes(el)?null:el,true)}});
+  const h=location.hash.slice(1),he=h&&document.getElementById(h);show(he&&secs.includes(he)?h:null,he&&!secs.includes(he)?he:null,false);
+})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+const C=[
+['🎯','Task',[
+ ['Do you answer the task?','All the points/questions; the right format (e.g. an email has a greeting and a closing); if they ask for your opinion, you give it, you don’t just summarise.','Read the instructions again and tick every point in your text. A missing point costs a lot.'],
+ ['Do you use the correct register?','Formal or informal, depending on who you are writing to.','Formal: no contractions, <i>I would like to…</i>, <i>Yours faithfully</i>. Informal: contractions, <i>Hi Tom</i>, <i>Take care</i>.<span class="ex"><s>Hi Mr Smith, I wanna complain…</s> → <ins>Dear Mr Smith, I am writing to complain…</ins></span>'],
+ ['Are you close to the word count?','Not too short, not much too long.','Count your words. Too short: add an example or a reason. Too long: cut repetitions.']]],
+['💡','Content',[
+ ['Is the first sentence strong and interesting?','It tells the reader why you are writing, or catches their attention.','Start with the purpose or a hook.<span class="ex"><s>I write you this email for…</s> → <ins>I’m writing to tell you about my new job.</ins></span>'],
+ ['Are your ideas in a logical order?','The reader can follow you easily.','Plan before you write: introduction → one idea per paragraph → conclusion.'],
+ ['Do you avoid repeating ideas?','Each sentence adds something new.','If two sentences say the same thing, delete one and add an example instead.']]],
+['🔗','Cohesion and coherence',[
+ ['Is your text divided into paragraphs?','Not one big block of text.','Leave a line between paragraphs: one paragraph = one main idea.'],
+ ['Are your paragraphs relevant?','Each one has a clear, different idea: a topic sentence and arguments that support it.','Underline the first sentence of each paragraph: does it say what the paragraph is about?'],
+ ['Do you use good connectors?','Check their meaning, use a variety and match the register.','Not only <i>and, but, because</i>. Try <i>however, as a result, in addition, although</i>. Formal: <i>furthermore</i>; informal: <i>anyway, by the way</i>.<span class="ex"><s>In the other hand</s> → <ins>On the other hand</ins></span>'],
+ ['Is it clear what every pronoun refers to?','<i>it, they, this, he, which…</i>','If a pronoun could refer to two things, repeat the noun.<span class="ex"><s>I spoke to Tom and his brother and he said…</s> → <ins>… and Tom said…</ins></span>']]],
+['📚','Vocabulary',[
+ ['Do you use specific vocabulary?','Avoid empty words like <i>thing, good, stuff, nice, like</i>.','Change general words for precise ones.<span class="ex"><s>It was a good thing.</s> → <ins>It was a useful experience.</ins></span>'],
+ ['Have you included an idiom or expression?','A natural expression makes your text sound more advanced.','Use one or two, not more, and check they match the register.<span class="ex"><ins>It was a piece of cake. / I’m over the moon.</ins></span>'],
+ ['Does your vocabulary match the register?','No slang in a formal text; not too formal with a friend.','<span class="ex"><s>The hotel was crap.</s> → <ins>The hotel was not up to standard.</ins></span>']]],
+['⚙️','Grammar',[
+ ['Is there a good balance of long and short sentences?','Not all very short, not endless sentences.','Join short sentences with <i>which, who, although, because</i>. Split sentences longer than three lines.'],
+ ['Does every sentence have a subject?','A classic mistake for Spanish speakers!','<span class="ex"><s>Is very important.</s> → <ins>It is very important.</ins> · <s>Are many people.</s> → <ins>There are many people.</ins></span>'],
+ ['Have you checked word order?','Statements, negatives and questions; adjectives before nouns; the order of adverbs.','<span class="ex"><s>a car red</s> → <ins>a red car</ins> · <s>I like very much football.</s> → <ins>I like football very much.</ins> · <s>Where you live?</s> → <ins>Where do you live?</ins></span>'],
+ ['Are your verb tenses correct and consistent?','Don’t jump from past to present in a story.','<span class="ex"><s>I live here since 2020.</s> → <ins>I have lived here since 2020.</ins></span>'],
+ ['Are your prepositions correct?','<i>in / on / at, depend on, interested in…</i>','<span class="ex"><s>depend of</s> → <ins>depend on</ins> · <s>married with</s> → <ins>married to</ins> · <s>arrive to</s> → <ins>arrive in / at</ins></span>']]],
+['🔤','Spelling and punctuation',[
+ ['Have you checked the spelling of difficult words?','Names, dates, numbers and words you always doubt.','Typical: <i>accommodation, necessary, recommend, government, environment, beginning</i>.'],
+ ['Does every sentence start with a capital letter and end with a full stop (or ? / !)?','','Read the text aloud: where you stop, put a full stop.'],
+ ['Do you use capital letters correctly?','Days, months, nationalities, languages, countries… and <i>I</i>.','<span class="ex"><s>on monday in january, i met a spanish friend</s> → <ins>On Monday in January, I met a Spanish friend</ins></span>'],
+ ['Is your text easy to read?','Clear handwriting in the exam; no crossed-out paragraphs.','Leave five minutes at the end to read the whole text again.']]]];
+const N=C.reduce((n,c)=>n+c[2].length,0);
+let ans={};try{ans=JSON.parse(localStorage.getItem('slp-wchk')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('slp-wchk',JSON.stringify(ans))}catch(e){}};
+function draw(){
+  $('cats').innerHTML=C.map(([em,t,items],ci)=>`<div class="cat"><div class="ch"><span class="em">${em}</span><h3>${t}</h3><span class="cnt" id="cnt${ci}"></span></div>${items.map(([q,h],ii)=>{const k=ci+'-'+ii;return`<div class="it"><div class="iq">${q}</div>${h?`<div class="h">${h}</div>`:''}<div class="yn" role="group" aria-label="${esc(q.replace(/<[^>]+>/g,''))}"><button type="button" data-k="${k}" data-v="y" class="${ans[k]==='y'?'on':''}">Yes</button><button type="button" data-k="${k}" data-v="n" class="${ans[k]==='n'?'on':''}">No</button></div></div>`}).join('')}</div>`).join('');
+  paint()}
+function paint(){const done=Object.keys(ans).length,yes=Object.values(ans).filter(v=>v==='y').length;
+  $('pbar').style.width=(done/N*100)+'%';$('pnum').textContent=`${done} / ${N} answered · ${yes} Yes`;
+  C.forEach((c,ci)=>{const ks=c[2].map((_,ii)=>ci+'-'+ii);$('cnt'+ci).textContent=`${ks.filter(k=>ans[k]==='y').length} / ${ks.length} ✓`});
+  const no=[];C.forEach(([em,t,items],ci)=>items.forEach(([q,h,fix],ii)=>{if(ans[ci+'-'+ii]==='n')no.push([em,t,q,fix])}));
+  $('rintro').innerHTML=done<N?`You have answered ${done} of ${N} questions. Every <b>No</b> appears here with an idea to fix it.`:no.length?`<b>${no.length}</b> thing${no.length>1?'s':''} to improve. Fix them and check again!`:'🎉 All Yes! Your text is ready to hand in.';
+  $('fix').innerHTML=no.length?no.map(([em,t,q,fix])=>`<div class="card"><span class="em">${em}</span><b>${q} <span style="font-weight:500;color:var(--color-neutral-700);font-size:14px">· ${t}</span></b><p>${fix}</p></div>`).join(''):done<N?'<p class="note">No “No” answers yet.</p>':''}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;ans[k]=ans[k]===b.dataset.v?undefined:b.dataset.v;if(!ans[k])delete ans[k];save();
+  b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',ans[k]===x.dataset.v));paint()});
+$('reset').onclick=()=>{ans={};save();draw()};
+$('print').onclick=()=>{const keep=ans;ans={};draw();window.print();ans=keep;draw()};
+draw();
+</script>
+</body>
+</html>
