@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking about the future · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.paged .sec{border-bottom:0;min-height:50vh}
+
+.hero{height:auto;padding-bottom:24px;background:#e0533d}
+.hero h1,.hero p{color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 6px}
+.where .card{display:flex;gap:12px;align-items:flex-start;padding:16px}
+.where .em{font-size:30px;line-height:1}
+.where b{display:block}
+.freq{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-top:4px}
+.freq.hi{background:#e3f5f3;color:#0f7b74}.freq.mid{background:#fff5d9;color:#9a6a00}.freq.lo{background:#efe7e2;color:#5c5160}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px}
+.steps div{flex:1 1 150px;text-align:center;padding:6px;position:relative}
+.steps div::after{content:"";position:absolute;top:31px;left:calc(50% + 32px);right:calc(-50% + 32px);border-top:3px dashed var(--color-accent-300)}
+.steps div:last-child::after{display:none}
+.steps .n{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;background:var(--color-accent-100);border:3px solid var(--color-accent)}
+.steps b{display:block;font-size:15px}
+.steps span{font-size:13.5px;color:var(--color-neutral-700)}
+@media(max-width:700px){.steps div::after{display:none}}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.gc{background:var(--color-bg);border:1px solid var(--line);border-top:6px solid var(--gcol,var(--color-accent));border-radius:18px;padding:18px 20px}
+.gc .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.gc .top .em{font-size:28px}
+.gc .form{font-size:18px;font-weight:800;margin:0}
+.gc .use{font-weight:700;color:var(--gcol,var(--color-accent-700));font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.gc .ex{margin:8px 0 2px;font-size:16px}
+.gc .ex b{background:color-mix(in srgb,var(--gcol,#ff5a3c) 18%,transparent);border-radius:4px;padding:0 3px}
+.gc .note{margin-top:6px}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.phr .card h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.phr .card h3 span{font-size:26px}
+.phr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.phr li{display:grid;grid-template-columns:1fr auto;gap:0 6px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.phr li:last-child{border-bottom:0}
+.phr li .en{font-weight:600}
+.phr li .say{grid-row:1/span 2;grid-column:2}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.model{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.model .mh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.model p{font-size:17px;line-height:1.8}
+.model mark{border-radius:4px;padding:0 3px}
+.model mark.a{background:#ffd9cc}.model mark.b{background:#e3f5f3}.model mark.c{background:#f4eaf8}.model mark.d{background:#fff5d9}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.prompt{background:var(--color-surface);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.prompt .em{font-size:52px;line-height:1}
+.prompt .pq{font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.3}
+.notes{width:100%;min-height:70px;border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;background:var(--color-bg);color:var(--color-text)}
+.tbox{text-align:center}
+.tbox .t{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums}
+.tbox .t.low{color:var(--color-accent-700)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15.5px}
+.checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--color-accent)}
+.order{display:grid;gap:8px;margin:10px 0}
+.order .it{display:flex;gap:10px;align-items:center;background:var(--color-bg);border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:8px 10px;font-size:16px}
+.order .it.ok{border-color:var(--teal);background:var(--teal-100)}
+.order .it.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.order .it .mv{display:flex;flex-direction:column;gap:2px}
+.order .it .mv button{border:0;background:var(--color-surface);border-radius:6px;width:30px;height:22px;font-size:12px;line-height:1}
+.order .it .num{font-weight:800;color:var(--color-accent-700);width:22px}
+
+.tl{position:relative;margin:10px 0 24px;padding:56px 0 6px}
+.tl .line{position:absolute;left:0;right:0;top:40px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--color-accent-200),var(--color-accent),#7a3f8f)}
+.tl .pts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.tl .pts{grid-template-columns:1fr 1fr}}
+.tl .pt{position:relative;text-align:center;font-size:14px}
+.tl .pt::before{content:"";position:absolute;top:-22px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--color-bg);border:4px solid var(--color-accent)}
+.tl .pt b{display:block;font-size:15.5px}
+.tl .now{position:absolute;left:0;top:0;font-weight:800;font-size:13px;color:var(--color-accent-700)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🔮</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Talking about the future</h1><p>Plans, arrangements, predictions and career goals: which future tense to use, models and practice · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#grammar">🧩 Future forms</a>
+  <a class="tab" href="#language">💬 Useful language</a>
+  <a class="tab" href="#models">🎧 Models</a>
+  <a class="tab" href="#mistakes">⚠️ Mistakes</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">In the exam you may be asked about your plans: something concrete (<i>What are you going to do next weekend?</i>) or long-term (<i>Where do you see yourself in five years?</i>). You need to use <b>different future forms correctly</b> and give details.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🎙️</span><div><b>Speaking</b>Very common: weekend, holidays, studies, career plans.<br><span class="freq hi">Very frequent</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>Informal emails: <i>Tell your friend about your plans for the summer.</i><br><span class="freq mid">Sometimes</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">A simple structure</h3>
+  <div class="steps">
+    <div><span class="n">📅</span><b>When?</b><span>Next weekend, this summer, in five years…</span></div>
+    <div><span class="n">🗓️</span><b>Plans</b><span>What you're going to do / have arranged</span></div>
+    <div><span class="n">💡</span><b>Why?</b><span>Reasons and details</span></div>
+    <div><span class="n">🤔</span><b>Possibilities</b><span>What might happen; hopes and doubts</span></div>
+    <div><span class="n">🏁</span><b>Wrap up</b><span>How you feel about it</span></div>
+  </div>
+</section>
+
+<section class="sec" id="grammar">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Which future?</h2><p class="intro">English doesn't have one future: it has several, and each one says something different about <b>how sure</b> you are and <b>how planned</b> it is.</p></div></div>
+  <div class="tl"><span class="now">NOW →</span><div class="line"></div><div class="pts">
+    <div class="pt"><b>Present simple</b>timetables<br><i>The train leaves at 8.</i></div>
+    <div class="pt"><b>Present continuous</b>fixed arrangements<br><i>I'm meeting Ana at 6.</i></div>
+    <div class="pt"><b>Going to</b>plans &amp; intentions<br><i>I'm going to study.</i></div>
+    <div class="pt"><b>Will / might</b>predictions, decisions<br><i>It'll be great.</i></div>
+    <div class="pt"><b>Will be -ing / will have done</b>further ahead<br><i>I'll have finished.</i></div>
+  </div></div>
+  <div class="gcards" id="gcards"></div>
+  <div class="tip" style="margin-top:18px"><span class="ico">⏰</span><div><small>Watch out: time clauses</small>After <b>when, as soon as, before, after, until, if</b> we use the <b>present</b>, not <i>will</i>: <i>I'll call you <b>when I arrive</b></i> (not <span class="bad">when I will arrive</span>). <span class="es">Te llamaré cuando llegue.</span></div></div>
+</section>
+
+<section class="sec" id="language">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Useful language</h2><p class="intro">Phrases to talk about plans, hopes and possibilities, from sure to unsure. Click 🔊 to listen.</p></div></div>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Model answers</h2><p class="intro">Two answers of about one minute: a short-term plan and a long-term one. Notice how they mix future forms.</p></div></div>
+  <div class="models" id="mods"></div>
+</section>
+
+<section class="sec" id="mistakes">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Typical mistakes</h2><p class="intro">These come from Spanish. Check your answers for them!</p></div></div>
+  <div class="mist grid" id="mist"></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">06</span><div><h2 class="h2">Practice</h2><p class="intro">Choose the best future form. Sometimes two are possible in real life, but one is the most natural.</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">07</span><div><h2 class="h2">Your turn</h2><p class="intro">Get a task, plan with keywords for 30 seconds, then speak for one minute. Use at least three different future forms!</p></div></div>
+  <div id="studio"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// Paged sections: each tab shows one section (no endless scrolling), with previous / next buttons
+(function(){const tabs=[...document.querySelectorAll('.tabs .tab[href^="#"]')];if(!tabs.length)return;
+  const secs=tabs.map(t=>document.querySelector(t.getAttribute('href'))).filter(Boolean);if(!secs.length)return;
+  document.body.classList.add('paged');
+  secs.forEach((s,i)=>{const prev=secs[i-1],next=secs[i+1];const lab=x=>tabs.find(t=>t.getAttribute('href')==='#'+x.id).textContent.trim();
+    const nav=document.createElement('div');nav.className='pager';
+    nav.innerHTML=(prev?`<a class="btn btn-secondary" href="#${prev.id}">← ${esc(lab(prev))}</a>`:'<span></span>')+(next?`<a class="btn btn-primary" href="#${next.id}">${esc(lab(next))} →</a>`:'<span></span>');s.appendChild(nav)});
+  const bar=document.querySelector('.tabs');
+  function show(id,el,scroll){const sec=secs.find(s=>s.id===id)||secs.find(s=>el&&s.contains(el))||secs[0];
+    secs.forEach(s=>s.hidden=s!==sec);tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+sec.id));
+    const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-20});
+    if(el&&el!==sec)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+    else if(scroll){const top=bar.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:'auto'})}
+    if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel()}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el)return;
+    if(secs.includes(el)||secs.some(s=>s.contains(el))){e.preventDefault();history.replaceState(null,'','#'+id);show(secs.includes(el)?id:null,secs.includes(el)?null:el,true)}});
+  const h=location.hash.slice(1),he=h&&document.getElementById(h);show(he&&secs.includes(he)?h:null,he&&!secs.includes(he)?he:null,false);
+})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+// Speaking studio: studio(hostId,{prompts:[[emoji,text]],plan:[labels],check:[items],secs})
+function studio(id,o){
+  const host=$(id);let pi=-1,left=o.secs||60,tid=null;
+  host.innerHTML=`<div class="studio"><div style="display:grid;gap:14px"><div class="prompt"><span class="em" data-em></span><div><div class="pq" data-pq></div><button type="button" class="btn btn-primary" data-new style="margin-top:12px">New task →</button></div></div>
+  <div class="card"><h3>📝 Plan with keywords</h3><p class="note" style="margin-bottom:8px">Keywords only, not a script.</p>${o.plan.map((l,i)=>`<label style="font-weight:700;font-size:14.5px;display:block;margin-top:8px">${l}<textarea class="notes" data-note="${i}"></textarea></label>`).join('')}</div></div>
+  <div style="display:grid;gap:14px;align-content:start"><div class="card tbox"><h3>⏱️ Speak for ${Math.round((o.secs||60)/60*10)/10===1?'one minute':(o.secs||60)+' seconds'}</h3><div class="t" data-t></div><div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-primary" data-go>▶ Start</button><button type="button" class="btn btn-secondary" data-reset>↺</button></div></div>
+  <div class="card"><h3>✅ Check yourself</h3><ul class="checklist">${o.check.map(c=>`<li><label><input type="checkbox"><span>${c}</span></label></li>`).join('')}</ul></div></div></div>`;
+  const q=s=>host.querySelector(s);
+  const paint=()=>{q('[data-t]').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;q('[data-t]').classList.toggle('low',left<=10)};
+  const reset=()=>{clearInterval(tid);tid=null;left=o.secs||60;q('[data-go]').textContent='▶ Start';paint()};
+  const next=()=>{let j;do{j=Math.floor(Math.random()*o.prompts.length)}while(j===pi&&o.prompts.length>1);pi=j;q('[data-em]').textContent=o.prompts[j][0];q('[data-pq]').textContent=o.prompts[j][1];host.querySelectorAll('[data-note]').forEach(t=>t.value='');host.querySelectorAll('.checklist input').forEach(c=>c.checked=false);reset()};
+  q('[data-new]').onclick=next;q('[data-reset]').onclick=reset;
+  q('[data-go]').onclick=()=>{if(tid){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Resume';return}if(left<=0)left=o.secs||60;q('[data-go]').textContent='⏸ Pause';tid=setInterval(()=>{left--;paint();if(left<=0){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Again';try{const a=new AudioContext(),os=a.createOscillator(),g=a.createGain();os.connect(g);g.connect(a.destination);g.gain.value=.15;os.frequency.value=700;os.start();os.stop(a.currentTime+.4)}catch(e){}}},1000)};
+  next();
+}
+// Model answers with highlights and a listen button
+function models(id,list){$(id).innerHTML=list.map((m,i)=>`<div class="model"><div class="mh"><div><div class="kicker">${m.k}</div><h3 style="margin:2px 0 0">${m.t}</h3></div><button type="button" class="btn btn-secondary" data-ml="${i}" style="flex:none">🔊 Listen</button></div><p id="mt${i}">${m.p}</p>${m.leg?`<div class="legend">${m.leg}</div>`:''}</div>`).join('');
+  $(id).addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(b)speak($('mt'+b.dataset.ml).textContent,b)})}
+// Phrase cards: phrases(id,[[emoji,title,[[en,es,note?]]]])
+function phrases(id,groups){$(id).innerHTML=groups.map(([e,t,l])=>`<div class="card"><h3><span>${e}</span>${t}</h3><ul>${l.map(([en,es,n])=>`<li><span class="en">${en}</span><span class="es">${es}</span>${n?`<span class="note">${n}</span>`:''}${sayBtn(en.replace(/<[^>]+>/g,''))}</li>`).join('')}</ul></div>`).join('')}
+// Put steps in order: order(id,steps[]) shows shuffled list with up/down buttons
+function orderTask(id,steps,title){const host=$(id);let cur;
+  const shuffleIdx=()=>{let a;do{a=steps.map((_,i)=>i).sort(()=>Math.random()-.5)}while(a.every((v,i)=>v===i));return a};
+  const draw=(checked)=>{host.innerHTML=`<h3>${title}</h3><div class="order">${cur.map((s,k)=>`<div class="it ${checked?(s===k?'ok':'ko'):''}"><span class="num">${k+1}</span><span class="mv"><button type="button" data-up="${k}" aria-label="Move up">▲</button><button type="button" data-dn="${k}" aria-label="Move down">▼</button></span><span>${steps[s]}</span></div>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" data-chk>Check order</button><button type="button" class="btn btn-secondary" data-sh>🔀 Shuffle again</button><span class="note" data-msg style="align-self:center"></span></div>`;
+    if(checked){const ok=cur.filter((s,k)=>s===k).length;host.querySelector('[data-msg]').textContent=ok===steps.length?'✅ Perfect order!':`${ok} / ${steps.length} in the right place. Move the red ones.`}};
+  cur=shuffleIdx();draw(false);
+  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.up!==undefined){const k=+b.dataset.up;if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];draw(false)}}
+    else if(b.dataset.dn!==undefined){const k=+b.dataset.dn;if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw(false)}}
+    else if(b.dataset.chk!==undefined)draw(true);else if(b.dataset.sh!==undefined){cur=shuffleIdx();draw(false)}})}
+
+const G=[
+['🗓️','be going to + verb','Plans and intentions','#ff5a3c','I<b>\'m going to</b> visit my parents this weekend.','Este fin de semana voy a visitar a mis padres.','Something you have already decided. Also for predictions with evidence: <i>Look at those clouds. It\'s going to rain.</i>'],
+['📍','present continuous','Fixed arrangements','#0f7b74','I<b>\'m meeting</b> my friends on Saturday at 8.','He quedado con mis amigos el sábado a las 8.','Planned with other people, usually with a time and place: a booking, an appointment, a meeting.'],
+['⚡','will + verb','Predictions, decisions, promises, offers','#7a3f8f','I think it <b>will</b> be a great experience. / I<b>\'ll</b> help you.','Creo que será una gran experiencia. / Te ayudo.','For predictions based on opinion (<i>I think, probably</i>), decisions at the moment of speaking, promises and offers.'],
+['🤞','might / may / could + verb','Possibility (not sure)','#9a6a00','I <b>might</b> go to the beach, but it depends on the weather.','Puede que vaya a la playa…','About 50% sure. <i>May</i> is a bit more formal. Negative: <i>might not</i>.'],
+['🚆','present simple','Timetables and schedules','#2357a8','My course <b>starts</b> on 15 January.','Mi curso empieza el 15 de enero.','For fixed timetables: trains, flights, classes, events.'],
+['🔭','will be + -ing / will have + participle','In progress / completed in the future','#5c5160','This time next year I<b>\'ll be working</b> abroad. By 2030 I<b>\'ll have finished</b> my degree.','El año que viene a estas alturas estaré trabajando… Para 2030 habré terminado…','Great for career plans: they show a higher level. Use one or two, not more.']];
+$('gcards').innerHTML=G.map(([e,f,u,c,ex,es,n])=>`<div class="gc" style="--gcol:${c}"><div class="top"><span class="em">${e}</span><div><div class="use">${u}</div><p class="form">${f}</p></div></div><p class="ex">${ex}</p><p class="es">${es}</p><p class="note">${n}</p></div>`).join('');
+phrases('phr',[
+['✅','Sure plans',[["I'm going to… / I'm planning to…","Voy a… / Tengo pensado…"],["I've decided to…","He decidido…"],["I've already booked…","Ya he reservado…"],["I'm meeting… / I'm having… on…","He quedado con… / Tengo… el…"]]],
+['🎯','Goals and hopes',[["I'd like to… / I'd love to…","Me gustaría… / Me encantaría…"],["I hope to… / I'm hoping to…","Espero…"],["My goal is to… / I'm aiming to…","Mi objetivo es…"],["I intend to…","Tengo la intención de…"],["In the long term, … / In the short term, …","A largo plazo… / A corto plazo…"]]],
+['🤔','Not sure yet',[["I might… / I may…","Puede que…"],["It depends on…","Depende de…"],["I'm thinking of + -ing…","Estoy pensando en…"],["If everything goes well, I'll…","Si todo va bien, …"],["I haven't decided yet, but…","Aún no lo he decidido, pero…"]]],
+['📅','Time expressions',[["this weekend / next week / next summer","este fin de semana / la semana que viene / el próximo verano"],["in two years' time / in five years","dentro de dos años / dentro de cinco años"],["by the end of the year","para finales de año"],["this time next year","el año que viene a estas alturas"],["as soon as I finish…","en cuanto termine…"]]]]);
+models('mods',[
+{k:'Short-term plan',t:'What are you going to do next weekend?',p:'Well, <mark class="a">I\'m going to</mark> have quite a busy weekend. On Saturday morning <mark class="b">I\'m playing</mark> padel with some colleagues, because we booked the court last week. In the afternoon <mark class="a">I\'m going to</mark> tidy the house, which isn\'t very exciting! In the evening <mark class="b">we\'re having</mark> dinner at my sister\'s. On Sunday I don\'t have any fixed plans. If the weather is good, <mark class="c">I might</mark> go hiking in the mountains. If not, <mark class="c">I\'ll probably</mark> stay at home and watch a film. Either way, <mark class="d">I hope to</mark> rest a bit before Monday.',leg:'<span><i style="background:#ffd9cc"></i>going to</span><span><i style="background:#e3f5f3"></i>present continuous</span><span><i style="background:#f4eaf8"></i>will / might</span><span><i style="background:#fff5d9"></i>hope / would like</span>'},
+{k:'Long-term plan',t:'Where do you see yourself in five years?',p:'That\'s a good question. In the short term, <mark class="a">I\'m going to</mark> focus on passing my English exam, because <mark class="b">it opens</mark> a lot of doors in my job. <mark class="d">My goal is to</mark> get a post abroad. If everything goes well, this time next year <mark class="c">I\'ll be working</mark> in an international team. In the long term, <mark class="d">I\'d like to</mark> become an instructor, so <mark class="a">I\'m planning to</mark> take a training course. And by the time I\'m forty, <mark class="c">I\'ll have bought</mark> a house near the sea, I hope! Of course, things <mark class="c">might</mark> change, but I\'m quite optimistic.',leg:'<span><i style="background:#ffd9cc"></i>going to / planning to</span><span><i style="background:#e3f5f3"></i>present simple</span><span><i style="background:#f4eaf8"></i>will / future continuous / future perfect / might</span><span><i style="background:#fff5d9"></i>goals</span>'}]);
+const MI=[['I will to travel next summer.','I\'m going to travel next summer.','No <i>to</i> after <i>will</i>. And for plans, <i>going to</i> is more natural.'],['When I will finish the course, I\'ll look for a job.','When I finish the course, I\'ll look for a job.','After <i>when</i>, use the present.'],['I go to Madrid tomorrow.','I\'m going to Madrid tomorrow.','For arrangements: present continuous, not present simple.'],['Maybe I will can go.','Maybe I\'ll be able to go. / I might be able to go.','<i>Can</i> has no future form: <i>will be able to</i>.'],['I hope I will pass.','I hope to pass. / I hope I pass.','Both <i>I hope I\'ll pass</i> and <i>I hope I pass</i> are fine, but <i>I hope to pass</i> is short and natural.'],['I\'m thinking to study English.','I\'m thinking of studying English.','<i>think of / about</i> + -ing.'],['In five years I would like to be working abroad.','In five years I\'d like to be working abroad. ✔','This one is correct! It\'s an advanced structure: <i>would like to be + -ing</i>.']];
+$('mist').innerHTML=MI.map(([b,g,n])=>`<div class="card"><span class="ic">✏️</span><span class="${g.includes('✔')?'good':'bad'}">${b}</span><span class="good">${g.includes('✔')?'':'✔ '}${g.replace(' ✔','')}</span><span class="note">${n}</span></div>`).join('');
+const QZ=[
+{q:'I\'ve already bought the tickets. I ___ my brother in London next month.',opts:['will visit','am visiting','visit'],a:1,why:'Arranged and booked: present continuous.'},
+{q:'— The phone\'s ringing! — Don\'t worry, I ___ it.',opts:['\'ll get','\'m going to get','get'],a:0,why:'A decision at the moment of speaking: <i>will</i>.'},
+{q:'Look at those dark clouds. It ___.',opts:['will rain','is going to rain','rains'],a:1,why:'Prediction with evidence you can see: <i>going to</i>.'},
+{q:'The train to Madrid ___ at 7.45 tomorrow.',opts:['leaves','is going to leave','will be leaving'],a:0,why:'Timetables: present simple.'},
+{q:'I\'ll call you as soon as I ___ home.',opts:['will get','get','am going to get'],a:1,why:'After <i>as soon as</i>: present simple.'},
+{q:'I\'m not sure yet. I ___ go to the gym after work.',opts:['might','am going to','will'],a:0,why:'Not sure: <i>might</i>.'},
+{q:'This time next year, I ___ in a new unit.',opts:['will work','will be working','am working'],a:1,why:'An action in progress at a future moment: future continuous.'},
+{q:'By 2030 I ___ my degree.',opts:['will have finished','will finish','finish'],a:0,why:'Completed before a future time (<i>by</i>): future perfect.'},
+{q:'I think robots ___ many jobs in the future.',opts:['are doing','will do','do'],a:1,why:'Opinion-based prediction: <i>I think + will</i>.'},
+{q:'I\'m thinking ___ a new language next year.',opts:['to learn','of learning','learn'],a:1,why:'<i>think of + -ing</i>.'},
+{q:'In five years\' time I ___ to have my own business.',opts:['would like','will like','am liking'],a:0,why:'<i>I\'d like to</i> for wishes and goals.'},
+{q:'I promise I ___ late again.',opts:['won\'t be','am not being','am not going'],a:0,why:'Promises: <i>will / won\'t</i>.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+studio('studio',{secs:60,prompts:[['🏖️','What are you going to do next weekend?'],['☀️','What are your plans for the summer holidays?'],['💼','Where do you see yourself professionally in five years?'],['🎓','What would you like to study or learn in the future? Why?'],['🏠','Where would you like to live in the future? Why?'],['🗓️','What are your plans for this evening and tomorrow?'],['🌍','How do you think your city will change in the next ten years?'],['🎯','What are your goals for this year?'],['🧓','What would you like to do when you retire?'],['📱','How will technology change our lives in the future?']],
+ plan:['When? (time expressions)','Plans and arrangements','Reasons / details','Possibilities (might, it depends…)'],
+ check:['I used <b>going to</b> for plans.','I used the <b>present continuous</b> for an arrangement.','I used <b>will / might</b> for predictions or possibilities.','I used time expressions (next week, in five years…).','I gave reasons and details, and a conclusion.']});
+</script>
+</body>
+</html>

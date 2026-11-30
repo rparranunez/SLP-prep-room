@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving advice · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*TASK_CSS*/
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:800px){.scale{grid-template-columns:1fr}}
+.scale div{border-radius:14px;padding:12px;font-weight:700;font-size:15.5px;line-height:1.4;color:#22192f}
+.scale small{display:block;font-weight:500;color:#5c5160;margin-top:4px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pc{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.pc .em{font-size:34px}
+.pc .q{font-weight:700;font-size:17px}
+.pc .ans{background:var(--color-surface);border-radius:12px;padding:10px 12px;line-height:1.6}
+.pc textarea{width:100%;min-height:70px;font:inherit;border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:8px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">💡</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Giving advice</h1><p>What should I do? Suggest, recommend and warn, from soft to strong · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#language">💬 Language</a>
+  <a class="tab" href="#models">🎧 Models</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">Someone has a problem and you give them advice. You need <b>a range of structures</b> (not only <i>you should</i>) and <b>a reason</b> for each piece of advice.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🎙️</span><div><b>Speaking</b><i>“A friend wants to get fit. What advice would you give him?”</i> or <i>“What advice would you give to someone who is starting your job?”</i><br><span class="freq hi">Frequent</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>An informal email: a friend tells you about a problem and asks what to do.<br><span class="freq mid">Sometimes</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">Good advice in four steps</h3>
+  <div class="steps">
+    <div><span class="n">🤝</span><b>Show you understand</b><span>That sounds stressful…</span></div>
+    <div><span class="n">💡</span><b>Two or three ideas</b><span>If I were you, I'd…</span></div>
+    <div><span class="n">🔎</span><b>Give reasons</b><span>…because / so that…</span></div>
+    <div><span class="n">🍀</span><b>Encourage</b><span>Good luck! Let me know how it goes.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="language">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Useful language</h2><p class="intro">From a gentle suggestion to a strong warning. Watch the grammar after each one.</p></div></div>
+  <h3>From soft to strong</h3>
+  <div class="scale">
+    <div style="background:#e3f4ee">You could…<small>+ infinitive · a soft idea</small></div>
+    <div style="background:#eaf3d9">Why don't you…?<small>+ infinitive · friendly</small></div>
+    <div style="background:#fff0b3">You should / ought to…<small>+ infinitive · normal advice</small></div>
+    <div style="background:#ffd9c2">You'd better…<small>+ infinitive · or there's a problem</small></div>
+    <div style="background:#ffc6c0">You must… / Don't…<small>strong, almost an order</small></div>
+  </div>
+  <h3 style="margin-top:22px">Grammar to watch</h3>
+  <div class="gcards">
+    <div class="gc"><b>+ infinitive (no <i>to</i>)</b><p>should, could, had better, why don't you<br><i>You should <u>rest</u>. You'd better <u>leave</u> now.</i></p></div>
+    <div class="gc"><b>+ -ing</b><p>Have you tried…? / I'd recommend… / What about…? / How about…?<br><i>Have you tried <u>going</u> to bed earlier?</i></p></div>
+    <div class="gc"><b>If I were you…</b><p><i>were</i> for all persons + <i>I'd</i> + infinitive<br><i>If I were you, I'd <u>talk</u> to him.</i></p></div>
+    <div class="gc"><b>It's a good idea to…</b><p>+ <i>to</i> infinitive<br><i>It might be a good idea <u>to make</u> a list.</i></p></div>
+  </div>
+  <h3 style="margin-top:22px">Phrases</h3>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Models</h2><p class="intro">Press <b>Listen</b>. The colours show: <mark class="a">understanding</mark> <mark class="b">advice</mark> <mark class="c">reasons</mark> <mark class="d">encouragement</mark>.</p></div></div>
+  <div class="models" id="mods"></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Practice</h2><p class="intro">First the grammar, then real problems: write your advice and compare it with the model.</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+  <h3 style="margin-top:26px">What would you say?</h3>
+  <p class="note">Write one or two pieces of advice with a reason, then press <b>Model advice</b>.</p>
+  <div class="pcards" id="pcards"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Your turn</h2><p class="intro">Get a problem, plan with keywords and give advice for one minute.</p></div></div>
+  <div id="studio"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking · SLP tasks</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*TASK_JS*/
+phrases('phr',[
+ ['🤝','Showing you understand',[["That sounds really stressful.","Eso suena muy estresante."],["I know how you feel.","Sé cómo te sientes."],["Don't worry, it happens to everyone.","No te preocupes, le pasa a todo el mundo."]]],
+ ['💡','Giving advice',[["If I were you, I'd…","Yo que tú…","<i>were</i>, not <i>was</i>"],["You should / shouldn't…","Deberías / No deberías…"],["Why don't you…?","¿Por qué no…?"],["Have you tried + -ing?","¿Has probado a…?"],["I'd recommend + -ing","Te recomendaría…"],["It might be a good idea to…","Quizá sería buena idea…"],["The best thing to do is…","Lo mejor es…"]]],
+ ['⚠️','Warnings',[["You'd better… or…","Más vale que… o…","<i>'d better</i> = had better"],["Whatever you do, don't…","Hagas lo que hagas, no…"],["Be careful not to…","Ten cuidado de no…"]]],
+ ['🔎','Reasons',[["…because it will help you to…","…porque te ayudará a…"],["…so that you can…","…para que puedas…"],["That way, …","Así, …"]]],
+ ['🙋','Answering advice',[["That's a good idea, thanks.","Buena idea, gracias."],["I've already tried that, but…","Ya lo he probado, pero…"],["I'm not sure that would work because…","No sé si funcionaría porque…"]]],
+ ['🍀','Ending',[["Good luck!","¡Suerte!"],["Let me know how it goes.","Ya me contarás qué tal."],["I'm sure it'll be fine.","Seguro que sale bien."]]]
+]);
+models('mods',[
+ {k:'Speaking',t:'A friend can\'t sleep well',p:'<mark class="a">Oh, that sounds awful. I know how tiring it is.</mark> <mark class="b">First of all, I think you should stop using your phone at least an hour before bed</mark>, <mark class="c">because the light keeps your brain awake</mark>. <mark class="b">Have you tried reading a book instead?</mark> <mark class="b">If I were you, I\'d also go to bed at the same time every night</mark>, <mark class="c">so that your body gets used to a routine</mark>. <mark class="b">And whatever you do, don\'t drink coffee in the afternoon!</mark> <mark class="d">Try it for a week and let me know how it goes.</mark>'},
+ {k:'Writing · informal email',t:'Re: Nervous about my interview',p:'Hi Ana,<br><br><mark class="a">Thanks for your email. It\'s completely normal to feel nervous, so don\'t worry!</mark> <mark class="b">The best thing to do is to prepare well.</mark> <mark class="b">Why don\'t you find out as much as you can about the company?</mark> <mark class="c">That way, you\'ll be able to answer their questions with confidence.</mark> <mark class="b">It might also be a good idea to practise with a friend</mark> <mark class="c">so that you get used to speaking about yourself</mark>. <mark class="b">On the day, you\'d better leave home early</mark>, <mark class="c">or you might get stuck in traffic</mark>.<br><br><mark class="d">Good luck! I\'m sure you\'ll be great. Tell me how it goes.</mark><br><br>Love,<br>Marta'}
+]);
+const QZ=[
+ {q:'You should ___ more water.',opts:['drink','to drink','drinking'],a:0,why:'<i>should</i> + infinitive without <i>to</i>.'},
+ {q:'If I ___ you, I\'d talk to your boss.',opts:['am','was','were'],a:2,why:'<i>If I were you</i> is a fixed phrase.'},
+ {q:'Have you tried ___ yoga?',opts:['do','doing','to do'],a:1,why:'<i>Have you tried</i> + -ing.'},
+ {q:'You\'d better ___ now, or you\'ll miss the bus.',opts:['leave','to leave','leaving'],a:0,why:'<i>had better</i> + infinitive without <i>to</i>.'},
+ {q:'Why don\'t you ___ a doctor?',opts:['see','to see','seeing'],a:0,why:'<i>Why don\'t you</i> + infinitive without <i>to</i>.'},
+ {q:'I\'d recommend ___ a list of your expenses.',opts:['make','to make','making'],a:2,why:'<i>recommend</i> + -ing.'},
+ {q:'It might be a good idea ___ earlier.',opts:['get up','to get up','getting up'],a:1,why:'<i>It\'s a good idea</i> + <i>to</i> infinitive.'},
+ {q:'You ought ___ more careful.',opts:['be','to be','being'],a:1,why:'<i>ought to</i> + infinitive.'},
+ {q:'Which is the strongest?',opts:['You could rest.','You\'d better rest.','Why don\'t you rest?'],a:1,why:'<i>had better</i> suggests a problem if you don\'t do it.'},
+ {q:'"Can you ___ me some advice?"',opts:['give','make','say'],a:0,why:'<i>give advice</i>. Remember: <i>advice</i> is uncountable: <i>a piece of advice</i>, never <i>an advice</i>.'}
+];
+let qreset=quiz($('quiz'),QZ,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+const PC=[
+ ['💸','"I never have money at the end of the month."','If I were you, I\'d write down everything you spend for a month, so that you can see where the money goes. Why don\'t you also open a savings account and move some money there on payday?'],
+ ['🔊','"My neighbours make a lot of noise at night."','Have you tried talking to them politely? They may not know the walls are so thin. If that doesn\'t work, you could speak to the president of the community.'],
+ ['📱','"I spend too much time on my phone."','You could turn off notifications, because they make you check the phone all the time. It might also be a good idea to leave it in another room when you go to bed.'],
+ ['😟','"I\'m really stressed at work."','That sounds hard. I think you should talk to your boss about your workload. And try to do some exercise after work: it really helps you to relax.'],
+ ['🏃','"I want to get fit but I hate the gym."','Why don\'t you try something outdoors, like running or cycling? You should start slowly, maybe twenty minutes three times a week, so that you don\'t get injured or bored.'],
+ ['😤','"I had an argument with my best friend."','If I were you, I\'d call her and listen to her side of the story. Whatever you do, don\'t try to solve it by text message: it\'s easy to misunderstand.']
+];
+$('pcards').innerHTML=PC.map(([e,q,a],i)=>`<div class="pc"><span class="em">${e}</span><div class="q">${q}</div><textarea aria-label="Your advice" placeholder="Your advice…"></textarea><button type="button" class="btn btn-secondary" data-pc="${i}">💡 Model advice</button><div class="ans" id="pa${i}" hidden>${a} ${sayBtn(a)}</div></div>`).join('');
+$('pcards').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b){const a=$('pa'+b.dataset.pc);a.hidden=!a.hidden}});
+studio('studio',{secs:60,prompts:[['😴','A friend can\'t sleep well. What advice would you give?'],['📚','What advice would you give to someone preparing for the SLP exam?'],['😟','A colleague feels very stressed. What would you tell him?'],['💸','Your cousin wants to save money. What should she do?'],['🔊','Your friend has very noisy neighbours. What should he do?'],['🏃','A friend wants to get fit. What advice would you give?'],['🏙️','Someone is moving to your city. What advice would you give them?'],['😤','Your friend had an argument with her best friend. What should she do?'],['📱','Your brother spends too much time on his phone. What would you tell him?'],['💼','A friend is nervous about a job interview. What advice would you give?']],
+ plan:['How does the person feel?','Advice 1 + reason','Advice 2 + reason','Advice 3 / warning'],
+ check:['I showed I understood the problem.','I used at least three different structures (not only <i>should</i>).','I gave a reason for each piece of advice.','I finished with encouragement.']});
+</script>
+</body>
+</html>

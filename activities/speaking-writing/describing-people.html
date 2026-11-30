@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Describing people · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.paged .sec{border-bottom:0;min-height:50vh}
+
+.hero{height:auto;padding-bottom:24px;background:#e0533d}
+.hero h1,.hero p{color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 6px}
+.where .card{display:flex;gap:12px;align-items:flex-start;padding:16px}
+.where .em{font-size:30px;line-height:1}
+.where b{display:block}
+.freq{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-top:4px}
+.freq.hi{background:#e3f5f3;color:#0f7b74}.freq.mid{background:#fff5d9;color:#9a6a00}.freq.lo{background:#efe7e2;color:#5c5160}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px}
+.steps div{flex:1 1 150px;text-align:center;padding:6px;position:relative}
+.steps div::after{content:"";position:absolute;top:31px;left:calc(50% + 32px);right:calc(-50% + 32px);border-top:3px dashed var(--color-accent-300)}
+.steps div:last-child::after{display:none}
+.steps .n{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;background:var(--color-accent-100);border:3px solid var(--color-accent)}
+.steps b{display:block;font-size:15px}
+.steps span{font-size:13.5px;color:var(--color-neutral-700)}
+@media(max-width:700px){.steps div::after{display:none}}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.gc{background:var(--color-bg);border:1px solid var(--line);border-top:6px solid var(--gcol,var(--color-accent));border-radius:18px;padding:18px 20px}
+.gc .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.gc .top .em{font-size:28px}
+.gc .form{font-size:18px;font-weight:800;margin:0}
+.gc .use{font-weight:700;color:var(--gcol,var(--color-accent-700));font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.gc .ex{margin:8px 0 2px;font-size:16px}
+.gc .ex b{background:color-mix(in srgb,var(--gcol,#ff5a3c) 18%,transparent);border-radius:4px;padding:0 3px}
+.gc .note{margin-top:6px}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.phr .card h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.phr .card h3 span{font-size:26px}
+.phr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.phr li{display:grid;grid-template-columns:1fr auto;gap:0 6px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.phr li:last-child{border-bottom:0}
+.phr li .en{font-weight:600}
+.phr li .say{grid-row:1/span 2;grid-column:2}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.model{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.model .mh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.model p{font-size:17px;line-height:1.8}
+.model mark{border-radius:4px;padding:0 3px}
+.model mark.a{background:#ffd9cc}.model mark.b{background:#e3f5f3}.model mark.c{background:#f4eaf8}.model mark.d{background:#fff5d9}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.prompt{background:var(--color-surface);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.prompt .em{font-size:52px;line-height:1}
+.prompt .pq{font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.3}
+.notes{width:100%;min-height:70px;border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;background:var(--color-bg);color:var(--color-text)}
+.tbox{text-align:center}
+.tbox .t{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums}
+.tbox .t.low{color:var(--color-accent-700)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15.5px}
+.checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--color-accent)}
+.order{display:grid;gap:8px;margin:10px 0}
+.order .it{display:flex;gap:10px;align-items:center;background:var(--color-bg);border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:8px 10px;font-size:16px}
+.order .it.ok{border-color:var(--teal);background:var(--teal-100)}
+.order .it.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.order .it .mv{display:flex;flex-direction:column;gap:2px}
+.order .it .mv button{border:0;background:var(--color-surface);border-radius:6px;width:30px;height:22px;font-size:12px;line-height:1}
+.order .it .num{font-weight:800;color:var(--color-accent-700);width:22px}
+
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.qs .card{text-align:center}
+.qs .card .em{font-size:40px}
+.qs .card b{display:block;font-size:19px;margin:4px 0}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ti{display:grid;gap:12px}
+.ti .row{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--color-bg)}
+.ti .row p{margin:0 0 8px;font-weight:600}
+.ti input{border:1.5px solid var(--color-neutral-400);border-radius:10px;padding:8px 12px;font:inherit;width:min(260px,100%)}
+.ti .row.ok input{border-color:var(--teal);background:var(--teal-100)}
+.ti .row.ko input{border-color:var(--color-accent);background:var(--color-accent-100)}
+.ti .fb{font-size:14.5px;color:var(--color-neutral-700);margin-top:6px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.links a{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--teal-100);border-radius:18px;padding:16px 18px;border:2px solid transparent}
+.links a:hover{border-color:var(--teal)}
+.links .em{font-size:40px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🧑‍🤝‍🧑</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Describing people</h1><p>Appearance, personality, work and examples: everything you need to describe a person · 60 practice questions · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#vocab">📚 Vocabulary</a>
+  <a class="tab" href="#grammar">🧩 Grammar</a>
+  <a class="tab" href="#models">🎧 Models</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">Describing a person is one of the classic SLP 2 tasks. A good answer goes beyond <i>“He's tall and nice”</i>: it covers <b>appearance, personality, work and interests</b>, and supports adjectives with <b>examples</b>.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🎙️</span><div><b>Speaking</b><i>“Describe a friend / a colleague / someone you admire.”</i><br><span class="freq hi">Very frequent</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>An informal email telling a friend about someone you've met.<br><span class="freq mid">Sometimes</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">Four questions, four parts of your answer</h3>
+  <div class="qs">
+    <div class="card"><span class="em">👀</span><b>What does she look like?</b><span class="note">Appearance: height, build, hair, eyes…</span></div>
+    <div class="card"><span class="em">💛</span><b>What is she like?</b><span class="note">Personality + an example</span></div>
+    <div class="card"><span class="em">💼</span><b>What does she do?</b><span class="note">Job, studies, responsibilities</span></div>
+    <div class="card"><span class="em">🎾</span><b>What does she like doing?</b><span class="note">Interests and free time</span></div>
+  </div>
+  <div class="steps" style="margin-top:22px">
+    <div><span class="n">🙋</span><b>Who?</b><span>Who is it and how do you know them?</span></div>
+    <div><span class="n">👀</span><b>Appearance</b><span>Two or three details</span></div>
+    <div><span class="n">💛</span><b>Personality</b><span>Adjectives + an example</span></div>
+    <div><span class="n">💼</span><b>Work & interests</b><span>What they do and enjoy</span></div>
+    <div><span class="n">🏁</span><b>Why?</b><span>Why you get on / admire them</span></div>
+  </div>
+</section>
+
+<section class="sec" id="vocab">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Vocabulary</h2><p class="intro">Learn the words in the two vocabulary banks (you can print them as a PDF). Here is a quick selection.</p></div></div>
+  <div class="links">
+    <a href="/activities/vocabulary/personality.html"><span class="em">🧠</span><div><b>Personality</b><br><span class="note">80+ adjectives in 9 groups, with Spanish, practice and PDF</span></div></a>
+    <a href="/activities/vocabulary/physical-appearance.html"><span class="em">🧑</span><div><b>Physical appearance</b><br><span class="note">Hair, eyes, face, build, age and style, with PDF</span></div></a>
+  </div>
+  <h3 style="margin-top:22px">Quick selection</h3>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="grammar">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Grammar for descriptions</h2><p class="intro">Small words that make a big difference.</p></div></div>
+  <div class="gcards">
+    <div class="gc" style="--gcol:#ff5a3c"><div class="top"><span class="em">🧍</span><div><div class="use">be · have · wear</div><p class="form">She <b>is</b> tall. She <b>has</b> curly hair. She <b>wears</b> glasses.</p></div></div><p class="note"><b>be</b> + adjective · <b>have</b> + hair, eyes, a beard · <b>wear</b> + clothes, glasses. <span class="bad">She has tall</span> → She is tall.</p></div>
+    <div class="gc" style="--gcol:#0f7b74"><div class="top"><span class="em">🪞</span><div><div class="use">look · look like</div><p class="form">She <b>looks</b> friendly. He <b>looks like</b> his father.</p></div></div><p class="note"><b>look</b> + adjective · <b>look like</b> + noun. <i>What does she look like?</i> = appearance. <i>What is she like?</i> = personality.</p></div>
+    <div class="gc" style="--gcol:#7a3f8f"><div class="top"><span class="em">💼</span><div><div class="use">Jobs</div><p class="form">She works <b>as</b> a nurse <b>in</b> a hospital <b>for</b> the NHS.</p></div></div><p class="note"><b>as</b> + job · <b>in</b> + place · <b>for</b> + employer. <i>He is <b>an</b> engineer</i> (don't forget <i>a / an</i>!). <i>Her job involves <b>helping</b> patients.</i></p></div>
+    <div class="gc" style="--gcol:#2357a8"><div class="top"><span class="em">💇</span><div><div class="use">Adjective order</div><p class="form">long straight dark hair</p></div></div><p class="note">Length → shape → colour + <i>hair</i>. Age: <i>She's <b>in her early thirties</b></i>.</p></div>
+    <div class="gc" style="--gcol:#9a6a00"><div class="top"><span class="em">💬</span><div><div class="use">Giving an example</div><p class="form">She's very reliable. <b>For example</b>, …</p></div></div><p class="note">An adjective is stronger with an example: <i>He's really generous. <b>For instance</b>, he always…</i></p></div>
+    <div class="gc" style="--gcol:#11806a"><div class="top"><span class="em">🤝</span><div><div class="use">Relationships</div><p class="form">We <b>get on</b> well because…</p></div></div><p class="note"><i>We've known each other for ten years. / I look up to her</i> (la admiro). <i>We have a lot in common.</i></p></div>
+  </div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Model answers</h2><p class="intro">Notice how each model covers appearance, personality, work and an example.</p></div></div>
+  <div class="models" id="mods"></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Practice</h2><p class="intro">Six sets of ten questions. Choose a set: one at a time.</p></div></div>
+  <div class="sets" id="sets"></div>
+  <div id="setbox"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">06</span><div><h2 class="h2">Your turn</h2><p class="intro">Plan with keywords for 30 seconds, then speak for one minute.</p></div></div>
+  <div id="studio"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking · All examples and profiles are fictional.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// Paged sections: each tab shows one section (no endless scrolling), with previous / next buttons
+(function(){const tabs=[...document.querySelectorAll('.tabs .tab[href^="#"]')];if(!tabs.length)return;
+  const secs=tabs.map(t=>document.querySelector(t.getAttribute('href'))).filter(Boolean);if(!secs.length)return;
+  document.body.classList.add('paged');
+  secs.forEach((s,i)=>{const prev=secs[i-1],next=secs[i+1];const lab=x=>tabs.find(t=>t.getAttribute('href')==='#'+x.id).textContent.trim();
+    const nav=document.createElement('div');nav.className='pager';
+    nav.innerHTML=(prev?`<a class="btn btn-secondary" href="#${prev.id}">← ${esc(lab(prev))}</a>`:'<span></span>')+(next?`<a class="btn btn-primary" href="#${next.id}">${esc(lab(next))} →</a>`:'<span></span>');s.appendChild(nav)});
+  const bar=document.querySelector('.tabs');
+  function show(id,el,scroll){const sec=secs.find(s=>s.id===id)||secs.find(s=>el&&s.contains(el))||secs[0];
+    secs.forEach(s=>s.hidden=s!==sec);tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+sec.id));
+    const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-20});
+    if(el&&el!==sec)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+    else if(scroll){const top=bar.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:'auto'})}
+    if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel()}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el)return;
+    if(secs.includes(el)||secs.some(s=>s.contains(el))){e.preventDefault();history.replaceState(null,'','#'+id);show(secs.includes(el)?id:null,secs.includes(el)?null:el,true)}});
+  const h=location.hash.slice(1),he=h&&document.getElementById(h);show(he&&secs.includes(he)?h:null,he&&!secs.includes(he)?he:null,false);
+})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+// Speaking studio: studio(hostId,{prompts:[[emoji,text]],plan:[labels],check:[items],secs})
+function studio(id,o){
+  const host=$(id);let pi=-1,left=o.secs||60,tid=null;
+  host.innerHTML=`<div class="studio"><div style="display:grid;gap:14px"><div class="prompt"><span class="em" data-em></span><div><div class="pq" data-pq></div><button type="button" class="btn btn-primary" data-new style="margin-top:12px">New task →</button></div></div>
+  <div class="card"><h3>📝 Plan with keywords</h3><p class="note" style="margin-bottom:8px">Keywords only, not a script.</p>${o.plan.map((l,i)=>`<label style="font-weight:700;font-size:14.5px;display:block;margin-top:8px">${l}<textarea class="notes" data-note="${i}"></textarea></label>`).join('')}</div></div>
+  <div style="display:grid;gap:14px;align-content:start"><div class="card tbox"><h3>⏱️ Speak for ${Math.round((o.secs||60)/60*10)/10===1?'one minute':(o.secs||60)+' seconds'}</h3><div class="t" data-t></div><div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-primary" data-go>▶ Start</button><button type="button" class="btn btn-secondary" data-reset>↺</button></div></div>
+  <div class="card"><h3>✅ Check yourself</h3><ul class="checklist">${o.check.map(c=>`<li><label><input type="checkbox"><span>${c}</span></label></li>`).join('')}</ul></div></div></div>`;
+  const q=s=>host.querySelector(s);
+  const paint=()=>{q('[data-t]').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;q('[data-t]').classList.toggle('low',left<=10)};
+  const reset=()=>{clearInterval(tid);tid=null;left=o.secs||60;q('[data-go]').textContent='▶ Start';paint()};
+  const next=()=>{let j;do{j=Math.floor(Math.random()*o.prompts.length)}while(j===pi&&o.prompts.length>1);pi=j;q('[data-em]').textContent=o.prompts[j][0];q('[data-pq]').textContent=o.prompts[j][1];host.querySelectorAll('[data-note]').forEach(t=>t.value='');host.querySelectorAll('.checklist input').forEach(c=>c.checked=false);reset()};
+  q('[data-new]').onclick=next;q('[data-reset]').onclick=reset;
+  q('[data-go]').onclick=()=>{if(tid){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Resume';return}if(left<=0)left=o.secs||60;q('[data-go]').textContent='⏸ Pause';tid=setInterval(()=>{left--;paint();if(left<=0){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Again';try{const a=new AudioContext(),os=a.createOscillator(),g=a.createGain();os.connect(g);g.connect(a.destination);g.gain.value=.15;os.frequency.value=700;os.start();os.stop(a.currentTime+.4)}catch(e){}}},1000)};
+  next();
+}
+// Model answers with highlights and a listen button
+function models(id,list){$(id).innerHTML=list.map((m,i)=>`<div class="model"><div class="mh"><div><div class="kicker">${m.k}</div><h3 style="margin:2px 0 0">${m.t}</h3></div><button type="button" class="btn btn-secondary" data-ml="${i}" style="flex:none">🔊 Listen</button></div><p id="mt${i}">${m.p}</p>${m.leg?`<div class="legend">${m.leg}</div>`:''}</div>`).join('');
+  $(id).addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(b)speak($('mt'+b.dataset.ml).textContent,b)})}
+// Phrase cards: phrases(id,[[emoji,title,[[en,es,note?]]]])
+function phrases(id,groups){$(id).innerHTML=groups.map(([e,t,l])=>`<div class="card"><h3><span>${e}</span>${t}</h3><ul>${l.map(([en,es,n])=>`<li><span class="en">${en}</span><span class="es">${es}</span>${n?`<span class="note">${n}</span>`:''}${sayBtn(en.replace(/<[^>]+>/g,''))}</li>`).join('')}</ul></div>`).join('')}
+// Put steps in order: order(id,steps[]) shows shuffled list with up/down buttons
+function orderTask(id,steps,title){const host=$(id);let cur;
+  const shuffleIdx=()=>{let a;do{a=steps.map((_,i)=>i).sort(()=>Math.random()-.5)}while(a.every((v,i)=>v===i));return a};
+  const draw=(checked)=>{host.innerHTML=`<h3>${title}</h3><div class="order">${cur.map((s,k)=>`<div class="it ${checked?(s===k?'ok':'ko'):''}"><span class="num">${k+1}</span><span class="mv"><button type="button" data-up="${k}" aria-label="Move up">▲</button><button type="button" data-dn="${k}" aria-label="Move down">▼</button></span><span>${steps[s]}</span></div>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" data-chk>Check order</button><button type="button" class="btn btn-secondary" data-sh>🔀 Shuffle again</button><span class="note" data-msg style="align-self:center"></span></div>`;
+    if(checked){const ok=cur.filter((s,k)=>s===k).length;host.querySelector('[data-msg]').textContent=ok===steps.length?'✅ Perfect order!':`${ok} / ${steps.length} in the right place. Move the red ones.`}};
+  cur=shuffleIdx();draw(false);
+  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.up!==undefined){const k=+b.dataset.up;if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];draw(false)}}
+    else if(b.dataset.dn!==undefined){const k=+b.dataset.dn;if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw(false)}}
+    else if(b.dataset.chk!==undefined)draw(true);else if(b.dataset.sh!==undefined){cur=shuffleIdx();draw(false)}})}
+
+phrases('phr',[['👀','Appearance',[["She's tall and slim.","Es alta y delgada."],["He has short dark hair and a beard.","Tiene el pelo corto y oscuro y barba."],["She's in her early thirties.","Tiene treinta y pocos."],["He wears glasses.","Lleva gafas."]]],['💛','Personality',[["She's very outgoing and easy-going.","Es muy extrovertida y de trato fácil."],["He can be a bit stubborn.","Puede ser un poco cabezota."],["She's the kind of person who…","Es el tipo de persona que…"],["What I like most about him is…","Lo que más me gusta de él es…"]]],['💼','Work',[["She works as a paramedic.","Trabaja como técnica de emergencias."],["He's responsible for…","Es responsable de…"],["Her job involves + -ing","Su trabajo consiste en…"],["He deals with customers every day.","Trata con clientes a diario."]]]]);
+models('mods',[{k:'A friend',t:'Describe a friend you get on well with.',p:'My friend Luis <mark class="a">is in his early thirties</mark>. He <mark class="a">has short dark hair and a beard</mark>, and his hair is slightly curly. He <mark class="c">works as an engineer for a small company</mark>, and his job <mark class="c">involves solving technical problems</mark>. He\'s very <mark class="b">reliable</mark>: you can always depend on him. <mark class="d">For example</mark>, he helped me move house last week, even though he was busy. In his free time he enjoys hiking. We <mark class="d">get on well because</mark> we have similar interests.',leg:'<span><i style="background:#ffd9cc"></i>appearance</span><span><i style="background:#e3f5f3"></i>personality</span><span><i style="background:#f4eaf8"></i>work</span><span><i style="background:#fff5d9"></i>example & relationship</span>'},
+{k:'Someone you admire',t:'Describe someone you admire.',p:'I really <mark class="d">look up to</mark> my grandmother. She\'s <mark class="a">in her late seventies</mark>, <mark class="a">quite short, with grey hair</mark> that she always <mark class="a">wears in a bun</mark>. She <mark class="c">worked as a teacher in a village school</mark> for forty years. She\'s incredibly <mark class="b">patient and generous</mark>. <mark class="d">For instance</mark>, she still helps the neighbours\' children with their homework every afternoon, and she never asks for anything. She\'s also very <mark class="b">curious</mark>: at seventy-eight she\'s learning to use a tablet! <mark class="d">What I admire most about her is</mark> her energy.',leg:'<span><i style="background:#ffd9cc"></i>appearance</span><span><i style="background:#e3f5f3"></i>personality</span><span><i style="background:#f4eaf8"></i>work</span><span><i style="background:#fff5d9"></i>example & opinion</span>'}]);
+const SETS=[{"t": "Personality", "i": "Choose the adjective that best matches the behaviour.", "items": [["You can trust Mia to do what she promises. She is ___.", "reliable", "Reliable means you can depend on someone.", ["reliable", "shy", "selfish"]], ["Leo loves meeting new people. He is ___.", "outgoing", "Outgoing people enjoy social situations.", ["reserved", "outgoing", "impatient"]], ["Eva stays calm when she has to explain something again. She is ___.", "patient", "Patient people can wait or deal with difficulties calmly.", ["patient", "lazy", "ambitious"]], ["Max shares his time and money with others. He is ___.", "generous", "Generous people willingly give and share.", ["selfish", "generous", "shy"]], ["Ana believes in her ability to speak in public. She is ___.", "confident", "Confident means feeling sure of yourself.", ["confident", "reserved", "careless"]], ["Tom has everything ready and never loses his notes. He is ___.", "organised", "Organised people plan and arrange things well.", ["organised", "spontaneous", "impatient"]], ["Kim wants to achieve a lot in her career. She is ___.", "ambitious", "Ambitious people have a strong desire to succeed.", ["easy-going", "ambitious", "shy"]], ["Dan rarely worries when plans change. He is ___.", "easy-going", "Easy-going people are relaxed and do not get upset easily.", ["easy-going", "bossy", "nervous"]], ["Zoe is willing to consider different opinions. She is ___.", "open-minded", "Open-minded people consider unfamiliar ideas.", ["stubborn", "open-minded", "selfish"]], ["Ben thinks only about his own needs. He is ___.", "selfish", "Selfish people put their own needs before other people’s.", ["generous", "thoughtful", "selfish"]]]}, {"t": "Appearance", "i": "Choose the correct word or phrase.", "items": [["Hair with lots of curls is ___.", "curly", "Curly describes the shape of hair.", ["curly", "bald", "slim"]], ["A person with no hair on their head is ___.", "bald", "Use be bald, not have bald.", ["straight", "bald", "well-built"]], ["Hair that reaches the shoulders is ___.", "shoulder-length", "Shoulder-length describes hair length.", ["medium-height", "shoulder-length", "outgoing"]], ["A person who is neither tall nor short is ___.", "of medium height", "Say “She is of medium height” or “She is medium-height”.", ["of medium height", "middle-aged", "shoulder-length"]], ["Hair that is not curly or wavy is ___.", "straight", "Straight, wavy and curly describe hair shape.", ["straight", "fair", "short"]], ["A person with a strong, muscular body is ___.", "well-built", "Well-built describes someone’s build.", ["well-built", "bald", "reliable"]], ["Hair above the upper lip is a ___.", "moustache", "A moustache is above the upper lip. A beard covers the chin.", ["beard", "moustache", "fringe"]], ["A person aged about 31–33 is ___.", "in their early thirties", "Early thirties usually refers approximately to ages 30–33.", ["in their late thirties", "in their early thirties", "in their teens"]], ["Small brown marks on someone’s skin are ___.", "freckles", "Freckles are small brownish spots on the skin.", ["glasses", "freckles", "curls"]], ["Which phrase gives a natural order for hair adjectives?", "long straight dark hair", "A useful order is length, shape, then colour.", ["dark long straight hair", "long straight dark hair", "straight dark long hair"]]]}, {"t": "Jobs and responsibilities", "i": "Complete each sentence. Type ONE word in each gap.", "items": [["She works ___ a nurse.", "as", "Use work as + a job.", null], ["He works ___ a hospital.", "in", "Use work in + a workplace or field.", null], ["She works ___ a large engineering company.", "for", "Use work for + an employer.", null], ["He is ___ electrician.", "an", "Use an before a vowel sound: an electrician.", null], ["She is responsible ___ organising training.", "for", "The phrase is responsible for + noun / -ing.", null], ["His job involves ___ technical problems. (solve)", "solving", "Involve is followed by an -ing form.", null], ["A ___ repairs cars.", "mechanic", "A mechanic maintains and repairs vehicles.", null], ["A ___ designs buildings.", "architect", "An architect designs buildings.", null], ["She looks ___ patients in a hospital.", "after", "Look after means take care of.", null], ["He deals ___ customers every day.", "with", "Use deal with + people or situations.", null]]}, {"t": "Description grammar", "i": "Complete each gap. Use the verb or phrase indicated.", "items": [["My sister ___ tall and slim. (be)", "is", "Use be + adjective.", null], ["He ___ short dark hair. (have)", "has", "Use have + hair / eyes / a beard.", null], ["She ___ glasses at work. (wear)", "wears", "Wear describes glasses, clothes and accessories.", null], ["They ___ both very patient. (be)", "are", "Use are with they.", null], ["He ___ as a mechanic. (work)", "works", "Use works with he / she / it.", null], ["She ___ friendly in this photo. (look)", "looks", "Use look + adjective for an impression.", null], ["He looks ___ his brother. (one word)", "like", "Use look like + a person or noun.", null], ["She enjoys ___ new people. (meet)", "meeting", "Enjoy is followed by an -ing form.", null], ["He is good ___ listening to people. (one word)", "at", "Use good at + noun / -ing.", null], ["We get ___ well because we have similar interests. (one word)", "on", "Get on well means have a good relationship.", null]]}, {"t": "Questions and answers", "i": "Choose the question that matches the answer.", "items": [["“She is tall and has wavy brown hair.”", "What does she look like?", "This asks about physical appearance.", ["What is she like?", "What does she look like?", "What does she do?"]], ["“He is patient and quite reserved.”", "What is he like?", "This asks about personality.", ["What is he like?", "What does he look like?", "What does he do?"]], ["“She is a paramedic.”", "What does she do?", "This asks about occupation.", ["What does she do?", "What is she like?", "What does she like?"]], ["“He enjoys hiking and cooking.”", "What does he like doing?", "This asks about interests.", ["What does he look like?", "What does he like doing?", "What is he like?"]], ["“We met at work five years ago.”", "How do you know each other?", "This asks about the relationship.", ["How do you know each other?", "How old is he?", "What does he do?"]], ["“She works in a primary school.”", "Where does she work?", "This asks about the workplace.", ["What is she like?", "Where does she work?", "What does she look like?"]], ["“He repairs electrical equipment.”", "What does his job involve?", "This asks about responsibilities.", ["What does his job involve?", "What does he look like?", "How old is he?"]], ["“For example, she always helps me when I need it.”", "Can you give me an example?", "An example supports a description.", ["What does she look like?", "Can you give me an example?", "Where does she work?"]], ["“We share the same sense of humour.”", "Why do you get on well?", "This asks why the relationship works.", ["Why do you get on well?", "What does he do?", "How old is he?"]], ["“She is in her late twenties.”", "How old is she?", "This asks about age.", ["How old is she?", "What is she like?", "What does she do?"]]]}, {"t": "A complete description", "i": "Read the description and complete it. Use each word once: as, because, curly, example, for, has, in, is, reliable, solving.", "items": [["My friend Luis ___ in his early thirties.", "is", "Use be for age: he is in his early thirties.", null], ["He ___ short dark hair and a beard.", "has", "Use have for physical features.", null], ["His hair is slightly ___.", "curly", "Curly describes hair shape.", null], ["He works ___ an engineer.", "as", "Use work as + job.", null], ["He works ___ a small company.", "for", "Use work for + employer.", null], ["His job involves ___ technical problems.", "solving", "Involve + -ing.", null], ["He is very ___. You can always depend on him.", "reliable", "Reliable means dependable.", null], ["For ___, he helped me move house last week.", "example", "For example introduces evidence.", null], ["___ his free time, he enjoys hiking.", "in", "The expression is in his free time.", null], ["We get on well ___ we have similar interests.", "because", "Because introduces a reason.", null]]}];
+const normal=s=>s.toLowerCase().trim().replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ').replace(/[.!?]+$/,'');
+let si=0;
+function drawSets(){$('sets').innerHTML=SETS.map((s,i)=>`<button type="button" class="chip" data-s="${i}" aria-pressed="${i===si}">${String(i+1).padStart(2,'0')} · ${esc(s.t)}</button>`).join('');
+  const s=SETS[si];
+  if(s.items[0][3]){$('setbox').innerHTML=`<p class="note" style="margin-bottom:10px">${esc(s.i)}</p><div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="ss"></span></span><button type="button" class="btn btn-secondary" id="sr" style="min-height:38px">↺ Try again</button></div><div class="grid" id="sq"></div>`;
+    let r=quiz($('sq'),s.items.map(([q,a,w,o])=>({q:esc(q),opts:o.map(esc),a:o.indexOf(a),why:esc(w)})),$('ss'));$('sr').onclick=()=>{r=r()}}
+  else{$('setbox').innerHTML=`<p class="note" style="margin-bottom:10px">${esc(s.i)} Type <b>one word</b> in each gap.</p><div class="ti">${s.items.map(([q],k)=>`<div class="row" data-k="${k}"><p>${k+1}. ${esc(q)}</p><input aria-label="Answer ${k+1}" autocomplete="off" spellcheck="false"><div class="fb"></div></div>`).join('')}</div><div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center"><button type="button" class="btn btn-primary" id="tc">Check answers</button><button type="button" class="btn btn-secondary" id="ts">Show solutions</button><button type="button" class="btn btn-secondary" id="tr">↺ Try again</button><span class="score">Score: <span id="ss">–</span></span></div>`;
+    const rows=[...document.querySelectorAll('.ti .row')];
+    $('tc').onclick=()=>{let n=0;rows.forEach((r,k)=>{const [q,a,w]=s.items[k];const v=r.querySelector('input').value;const ok=normal(v)===normal(a);if(ok)n++;r.className='row '+(ok?'ok':'ko');r.querySelector('.fb').textContent=ok?'✅ '+w:(v?'❌ Try again. ':'✏️ No answer yet. ')+(v?w:'')});$('ss').textContent=`${n} / ${rows.length}`};
+    $('ts').onclick=()=>rows.forEach((r,k)=>{const [q,a,w]=s.items[k];r.querySelector('.fb').innerHTML=`<b>${esc(a)}</b> · ${esc(w)}`});
+    $('tr').onclick=drawSets}}
+$('sets').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){si=+b.dataset.s;drawSets()}});drawSets();
+studio('studio',{secs:60,prompts:[['🌟','Describe someone you admire. Include appearance, personality, occupation and an example.'],['🤝','Describe a friend you get on well with. Explain why you enjoy spending time together.'],['💼','Describe a colleague who is good at their job. Give an example of their personality.'],['👪','Describe a family member: appearance, personality, work or studies and interests.'],['🏅','Describe your ideal teammate. Which personality traits matter, and why?'],['💘','Describe a fictional dating candidate. Who would be a good match? Suggest a first date.']],
+ plan:['Who? How do you know them?','Appearance','Personality + example','Work, interests, why you get on'],
+ check:['I included appearance, personality and work or studies.','I used <b>be / have / wear</b> correctly.','I supported an adjective with an example.','I said why I get on with / admire the person.']});
+</script>
+</body>
+</html>

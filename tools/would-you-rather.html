@@ -334,7 +334,7 @@ $('prev').onclick=()=>{if(pos>0){pos--;show(true)}};
 $('shuffle').onclick=buildDeck;
 $('lvl').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);$('table').classList.toggle('lvlup',on)};
 $('votebtn').onclick=function(){const on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',on);document.querySelectorAll('.votes').forEach(v=>v.hidden=!on)};
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;const r=$('play').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if($('play').hidden)return;const r=$('play').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   if(e.key==='ArrowRight'||(e.key===' '&&!e.target.closest('button'))){e.preventDefault();$('next').click()}else if(e.key==='ArrowLeft'){$('prev').click()}else if(/^[aA]$/.test(e.key))choose(0);else if(/^[bB]$/.test(e.key))choose(1)});
 // Timer
 const TOTAL=60,C=232.5;let left=TOTAL,tid=null;

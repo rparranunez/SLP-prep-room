@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrating in the present: daily routine · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*TASK_CSS*/
+.day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.day{grid-template-columns:1fr 1fr}}
+.day .card{padding:14px;border-top:6px solid var(--dc)}
+.day .card .em{font-size:34px}
+.day .card h3{font-size:17px;margin:4px 0 6px}
+.day .card ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:3px}
+.freqbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.freqbar div{border-radius:10px;padding:8px 6px;text-align:center;font-weight:700;font-size:14px;color:#22192f}
+.freqbar small{display:block;font-weight:600;font-size:12px;opacity:.75}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.model.hl mark{background:#ffd9cc}
+.model mark{background:transparent;color:inherit;transition:background .2s}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">⏰</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Narrating in the present: daily routine</h1><p>Narrating in the present: talk through a typical day in order, say how often you do things and add details · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#vocab">📚 Vocabulary</a>
+  <a class="tab" href="#grammar">🧩 Grammar</a>
+  <a class="tab" href="#models">🎧 Models</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">One of the most common speaking questions at SLP 2. You need to narrate in the <b>present simple</b>, keep events <b>in order</b> and add details.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🏫</span><div><b>Your weekday</b><i>“Tell me about a typical day at the Academy.”</i><br><span class="freq hi">Very frequent</span></div></div>
+    <div class="card"><span class="em">🏖️</span><div><b>Your weekend</b><i>“What do you usually do at the weekend?”</i><br><span class="freq hi">Very frequent</span></div></div>
+    <div class="card"><span class="em">🧑‍⚕️</span><div><b>Someone else's routine</b><i>“Tell me about a typical day in the life of someone you know.”</i><br><span class="freq mid">Sometimes</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>An informal email telling a friend about your new routine.<br><span class="freq mid">Sometimes</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">Give your answer a clear order</h3>
+  <div class="steps">
+    <div><span class="n">🌅</span><b>Morning</b><span>Wake up, get ready, first activity</span></div>
+    <div><span class="n">🍽️</span><b>Midday</b><span>Lunch, a break</span></div>
+    <div><span class="n">📚</span><b>Afternoon</b><span>Classes, work, sport</span></div>
+    <div><span class="n">🌆</span><b>Evening</b><span>Free time, dinner, family</span></div>
+    <div><span class="n">🌙</span><b>Night</b><span>Before bed</span></div>
+  </div>
+  <div class="tip"><span class="ico">💡</span><div><small>Teacher's tip</small>Don't list every action. Choose two or three things for each part of the day and add <b>a time</b>, <b>a reason</b> or <b>who you're with</b>.</div></div>
+</section>
+
+<section class="sec" id="vocab">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Vocabulary for your day</h2><p class="intro">The routine word bank, part of the day by part of the day.</p></div></div>
+  <div class="day" id="day"></div>
+  <h3 style="margin-top:22px">Useful phrases</h3>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="grammar">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Grammar toolkit</h2><p class="intro">Present simple, how often, when, and in what order.</p></div></div>
+  <div class="gcards">
+    <div class="gc" style="--gcol:#ff5a3c"><div class="top"><span class="em">🔁</span><div><div class="use">Habits and routines</div><p class="form">Present simple</p></div></div><p class="ex">I <b>go</b> to class at eight. My sister <b>goes</b> to work at nine.</p><p class="ex">I <b>don't have</b> coffee. She <b>doesn't have</b> coffee.</p><p class="note">With <b>he / she / it</b> add <b>-s / -es</b>. Watch out: <i>have → has</i>, <i>go → goes</i>, <i>watch → watches</i>, <i>study → studies</i>.</p></div>
+    <div class="gc" style="--gcol:#0f7b74"><div class="top"><span class="em">📊</span><div><div class="use">How often?</div><p class="form">Adverbs of frequency</p></div></div><p class="ex">I <b>usually get up</b> early. I <b>am sometimes</b> tired.</p><p class="note">Before the main verb, but <b>after be</b>.</p>
+      <div class="freqbar"><div style="background:#2fb36b">always<small>100%</small></div><div style="background:#7bd08e">usually<small>~80%</small></div><div style="background:#b8e3a0">often<small>~60%</small></div><div style="background:#ffe08a">sometimes<small>~40%</small></div><div style="background:#ffb38a">hardly ever<small>~5%</small></div><div style="background:#ff8a7a">never<small>0%</small></div></div></div>
+    <div class="gc" style="--gcol:#7a3f8f"><div class="top"><span class="em">🕗</span><div><div class="use">When?</div><p class="form">Time prepositions</p></div></div><p class="ex"><b>at</b> 7 a.m. · <b>around</b> six · <b>at</b> noon</p><p class="ex"><b>in</b> the morning · <b>on</b> Mondays · <b>at</b> the weekend</p><p class="ex">from eight <b>to</b> two · I have class <b>until</b> half past two.</p></div>
+    <div class="gc" style="--gcol:#2357a8"><div class="top"><span class="em">➡️</span><div><div class="use">In what order?</div><p class="form">Sequencers</p></div></div><p class="ex"><b>First</b>, I get dressed. <b>Then / Next</b>, I go to class. <b>After that</b>, I have lunch.</p><p class="ex">I go over my notes <b>before</b> dinner. <b>Later on</b>, I call my family.</p><p class="note"><b>before / after</b> + noun or <b>-ing</b>: <i>after lunch</i>, <i>before going to bed</i>.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Model answers</h2><p class="intro">Choose a model. First find the words that tell you <b>when, how often</b> or <b>in what order</b> things happen, then highlight them to check.</p></div></div>
+  <div class="choices" id="mchoices"></div>
+  <div class="model" id="mtext"></div>
+  <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn btn-secondary" id="hlbtn" aria-pressed="false">🖍️ Highlight time expressions</button><button type="button" class="btn btn-secondary" id="mlisten">🔊 Listen</button></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Check your English</h2><p class="intro">Present simple, frequency, time expressions and order.</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+  <div class="card" style="margin-top:18px" id="ord"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">06</span><div><h2 class="h2">Your turn</h2><p class="intro">Get a task, plan in keywords, then speak for one minute.</p></div></div>
+  <div id="studio"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*TASK_JS*/
+const DAY=[['🌅','Morning','#ffb38a',['wake up','get up','brush my teeth','get dressed','form up for the flag-raising ceremony','head to class']],['🍽️','Midday','#ffd166',['have lunch in the mess hall','take a short break','catch up with classmates']],['📚','Afternoon','#7bd08e',['attend a practical session','have a snack','finish class','work out']],['🌆','Evening','#9cc0ff',['get back to my room','change out of my uniform','go over my notes','call my family']],['🌙','Night','#b98ad0',['unwind','take a shower','turn off the light','go to bed']]];
+$('day').innerHTML=DAY.map(([e,t,c,l])=>`<div class="card" style="--dc:${c}"><span class="em">${e}</span><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+phrases('phr',[['🔁','Talking about habits',[["As a rule, …","Por norma general, …"],["Most days, …","La mayoría de los días, …"],["On weekdays / At the weekend, …","Entre semana / El fin de semana, …"],["It depends on the day, but…","Depende del día, pero…"]]],['💬','Adding details',[["…because…","…porque…"],["…with my classmates / my family.","…con mis compañeros / mi familia."],["The best part of my day is…","Lo mejor de mi día es…"],["What I don't like is…","Lo que no me gusta es…"]]]]);
+const TOP=[{l:'At the Academy',p:'Tell me about a typical day at the Academy.',m:['I <mark>usually</mark> wake up <mark>around seven</mark>. When my alarm goes off, I get up, brush my teeth and put on my uniform. <mark>Then</mark> I form up for the flag-raising ceremony. <mark>After that</mark>, I go to the mess hall and have breakfast with my classmates.','My first class starts <mark>at ten past eight</mark> and I have class <mark>until half past two</mark>. I have lunch at the mess hall. <mark>In the afternoon</mark>, I <mark>sometimes</mark> have a practical session. If I finish early, I go for a run.','<mark>In the evening</mark>, I change out of my uniform and go over my notes. <mark>After dinner</mark>, I <mark>usually</mark> call my family. I take a shower <mark>before bed</mark>.']},
+{l:'At the weekend',p:'What do you usually do at the weekend?',m:['<mark>On Saturday mornings</mark>, I <mark>usually</mark> get up <mark>around nine</mark>. <mark>After breakfast</mark>, I go for a run or meet a friend for coffee. I <mark>sometimes</mark> help my parents with the shopping.','<mark>In the afternoon</mark>, I <mark>often</mark> watch a match with my friends. <mark>Later on</mark>, we go out for dinner. <mark>On Sundays</mark>, I have lunch with my family and pack my bag <mark>before I head back to the Academy</mark>.']},
+{l:'Someone else’s day',p:'Tell me about a typical day in the life of someone you know.',m:['My sister works in a hospital. She <mark>usually</mark> gets up <mark>at six</mark> and has breakfast at home. <mark>Then</mark> she takes the bus to work because parking near the hospital is difficult.','She <mark>normally</mark> finishes work <mark>at three</mark> and has lunch when she gets home. <mark>In the evening</mark>, she <mark>sometimes</mark> goes to the gym with a friend. She reads for a few minutes <mark>before going to bed</mark>.']}];
+let mi=0;function drawModel(){$('mchoices').innerHTML=TOP.map((t,i)=>`<button type="button" class="chip" data-m="${i}" aria-pressed="${i===mi}">${t.l}</button>`).join('');$('mtext').innerHTML=`<div class="kicker">${esc(TOP[mi].p)}</div>`+TOP[mi].m.map(x=>`<p>${x}</p>`).join('');$('mtext').classList.remove('hl');$('hlbtn').setAttribute('aria-pressed','false')}
+$('mchoices').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mi=+b.dataset.m;drawModel()}});
+$('hlbtn').onclick=function(){const on=!$('mtext').classList.contains('hl');$('mtext').classList.toggle('hl',on);this.setAttribute('aria-pressed',on)};
+$('mlisten').addEventListener('click',function(){speak(TOP[mi].m.join(' ').replace(/<[^>]+>/g,''),this)});drawModel();
+const QZ=[{q:'My brother ___ breakfast in the mess hall.',opts:['have','has','haves'],a:1,why:'Use <i>has</i> with he or she.'},{q:'She ___ to work at the weekend.',opts:['doesn’t go','doesn’t goes','don’t go'],a:0,why:'Use the base form after <i>doesn’t</i>.'},{q:'Choose the natural word order.',opts:['I get usually up at seven.','I get up at usually seven.','I usually get up at seven.'],a:2,why:'Put <i>usually</i> before the main verb.'},{q:'Choose the natural word order with <i>be</i>.',opts:['I sometimes am tired after lunch.','I am sometimes tired after lunch.','I am tired after sometimes lunch.'],a:1,why:'The usual position is after <i>am</i>.'},{q:'My first lesson starts ___ 8:10.',opts:['in','on','at'],a:2,why:'Use <i>at</i> with clock times.'},{q:'I have class ___ half past two. Then we stop for lunch.',opts:['on','until','in'],a:1,why:'<i>Until</i> marks the end of the class period.'},{q:'I get dressed. ___, I go straight to the mess hall.',opts:['Before that','Until then','After that'],a:2,why:'<i>After that</i> introduces the next action.'},{q:'I go over my notes before ___ to bed.',opts:['go','going','to go'],a:1,why:'Use the -ing form after <i>before</i> in this structure.'},{q:'We don’t have class ___ Saturdays.',opts:['in','at','on'],a:2,why:'<i>on</i> + days: <i>on Saturdays</i>.'},{q:'My father ___ the dishes every evening.',opts:['wash','washes','washs'],a:1,why:'Verbs ending in -sh add <b>-es</b>: <i>washes</i>.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+orderTask('ord',['I get up at seven.','After getting dressed, I have breakfast.','My first class starts at eight.','I have lunch at half past two.','Later on, I go to the gym.','Before bed, I call my family.'],'🔀 Follow the routine: put the day in order');
+studio('studio',{secs:60,prompts:[['🏫','Tell me about a typical day at the Academy.'],['🏖️','What do you usually do at the weekend?'],['🧑‍⚕️','Tell me about a typical day in the life of someone you know.'],['📅','How is your routine different on weekdays and at the weekend?'],['☀️','What is your routine like in the summer holidays?'],['🌙','What do you usually do in the evenings?']],
+ plan:['Morning','Midday and afternoon','Evening and night'],
+ check:['I kept the events in order.','I used the present simple consistently.','I used frequency and time expressions.','I added specific details (a time, a reason, who with).']});
+</script>
+</body>
+</html>

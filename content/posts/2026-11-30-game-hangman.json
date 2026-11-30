@@ -1,5 +1,5 @@
 {
-  "title": "Hangman: B2 vocabulary by topic",
+  "title": "Hangman: SLP 2 vocabulary by topic",
   "skill": "games",
   "kind": "activity",
   "level": "SLP 2",
@@ -11,7 +11,7 @@
     "class-game"
   ],
   "summary": "Guess the word letter by letter. Eight topics: food, jobs, travel, home, feelings, nature, technology and health.",
-  "body": "The classic letter game with **80 B2 words in eight topics**. Choose a topic or play with all of them.\n\n## How to play\n- Click the letters or use your keyboard.\n- You can make **7 mistakes**: after that, the drawing is complete.\n- In class, play in teams and say each letter in English: *Is there an E?*\n\n## Tip\nStart with vowels (E, A, O, I) and common consonants (T, N, S, R).",
+  "body": "The classic letter game with **80 SLP 2 words in eight topics**. Choose a topic or play with all of them.\n\n## How to play\n- Click the letters or use your keyboard.\n- You can make **7 mistakes**: after that, the drawing is complete.\n- In class, play in teams and say each letter in English: *Is there an E?*\n\n## Tip\nStart with vowels (E, A, O, I) and common consonants (T, N, S, R).",
   "url": "/activities/games/hangman.html",
   "date": "2026-11-30",
   "pinned": false

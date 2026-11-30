@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving instructions · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*TASK_CSS*/
+.ex-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.ex-q .card{display:flex;gap:10px;align-items:center;padding:12px 14px;font-weight:600}
+.ex-q .em{font-size:28px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">📋</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Giving instructions</h1><p>Tell me step by step how to… · sequencers, imperatives, tips and warnings · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#language">💬 Language</a>
+  <a class="tab" href="#models">🎧 Models</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">The examiner asks you to explain a simple procedure <b>step by step</b>. It's not about being an expert: it's about <b>order, clarity and the right language</b>.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🎙️</span><div><b>Speaking</b><i>“Tell me step by step how to…”</i><br><span class="freq hi">Frequent</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>An email explaining to a friend how to do something.<br><span class="freq lo">Less frequent</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">Typical questions: “Tell me step by step how to…”</h3>
+  <div class="ex-q">
+    <div class="card"><span class="em">⚽</span>play football</div><div class="card"><span class="em">💪</span>become stronger</div><div class="card"><span class="em">🥗</span>become healthier</div><div class="card"><span class="em">🎖️</span>join the army</div>
+    <div class="card"><span class="em">📱</span>open a social media account</div><div class="card"><span class="em">🍳</span>make a Spanish omelette</div><div class="card"><span class="em">🎒</span>prepare a rucksack for a hike</div><div class="card"><span class="em">🧳</span>get ready for a trip abroad</div>
+  </div>
+  <h3 style="margin-top:22px">A structure that always works</h3>
+  <div class="steps">
+    <div><span class="n">🎯</span><b>Introduce</b><span>What you're going to explain</span></div>
+    <div><span class="n">🧰</span><b>What you need</b><span>Materials or requirements</span></div>
+    <div><span class="n">1️⃣</span><b>Steps in order</b><span>4–6 clear steps</span></div>
+    <div><span class="n">⚠️</span><b>Tips & warnings</b><span>Make sure… Be careful not to…</span></div>
+    <div><span class="n">🏁</span><b>Finish</b><span>The result</span></div>
+  </div>
+</section>
+
+<section class="sec" id="language">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Useful language</h2><p class="intro">Instructions use the <b>imperative</b> (<i>Open the app. Don't forget…</i>) or <b>you</b> + present simple (<i>First, you download the app</i>). Mix them with sequencers.</p></div></div>
+  <div class="gcards" style="margin-bottom:18px">
+    <div class="gc" style="--gcol:#ff5a3c"><div class="top"><span class="em">👉</span><div><div class="use">Imperative</div><p class="form">Download the app. / Don't rush.</p></div></div><p class="note">Base form of the verb, no subject. Negative: <b>Don't</b> + verb. Sounds direct but it's normal for instructions.</p></div>
+    <div class="gc" style="--gcol:#0f7b74"><div class="top"><span class="em">🧑</span><div><div class="use">you + present simple</div><p class="form">First, you go to the website…</p></div></div><p class="note">Sounds more conversational. Good for speaking.</p></div>
+    <div class="gc" style="--gcol:#7a3f8f"><div class="top"><span class="em">⏱️</span><div><div class="use">Time clauses</div><p class="form">Once you've registered, …</p></div></div><p class="note"><b>Once / When / As soon as / After</b> + present (perfect). <i>After + -ing</i>: <i>After warming up, start running.</i></p></div>
+  </div>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Model answers</h2><p class="intro">Notice the structure: introduction → what you need → steps → tips → result.</p></div></div>
+  <div class="models" id="mods"></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Practice</h2><p class="intro">First, put the steps in order. Then check your grammar.</p></div></div>
+  <div class="grid" style="margin-bottom:18px"><div class="card" id="o1"></div><div class="card" id="o2"></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Your turn</h2><p class="intro">Get a task, plan the steps with keywords, then explain it in about one minute.</p></div></div>
+  <div id="studio"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*TASK_JS*/
+phrases('phr',[
+['🎯','Introducing',[["I'm going to explain how to…","Voy a explicar cómo…"],["It's quite easy, actually.","En realidad es bastante fácil."],["There are a few simple steps.","Hay unos pocos pasos sencillos."]]],
+['🧰','What you need',[["You'll need… / All you need is…","Necesitarás… / Solo necesitas…"],["Before you start, make sure you have…","Antes de empezar, asegúrate de tener…"],["The first thing you need is…","Lo primero que necesitas es…"]]],
+['1️⃣','Sequencing',[["First (of all), … / To start with, …","Primero, … / Para empezar, …"],["Then, … / Next, … / After that, …","Luego, … / Después, …"],["Once you've done that, …","Una vez hecho eso, …"],["Finally, … / The last step is to…","Por último, …"]]],
+['⚠️','Tips and warnings',[["Make sure you… / Remember to…","Asegúrate de… / Acuérdate de…"],["Don't forget to…","No olvides…"],["Be careful not to…","Ten cuidado de no…"],["It's a good idea to… / It's important to…","Es buena idea… / Es importante…"],["Whatever you do, don't…","Hagas lo que hagas, no…"]]],
+['🏁','Finishing',[["And that's it! / And there you go!","¡Y ya está!"],["If you follow these steps, you'll…","Si sigues estos pasos, …"],["It takes a bit of practice, but…","Requiere algo de práctica, pero…"]]]]);
+models('mods',[
+{k:'Health',t:'Tell me step by step how to become fitter.',p:'<mark class="a">I\'m going to explain how to</mark> get fitter, and it\'s easier than people think. <mark class="b">All you need is</mark> a pair of trainers and some motivation. <mark class="a">First</mark>, set a realistic goal, for example running five kilometres in two months. <mark class="a">Then</mark>, plan three short sessions a week. <mark class="c">Make sure you</mark> warm up for five minutes before each one. <mark class="a">Once you\'ve</mark> finished the first week, increase the distance a little. <mark class="c">Don\'t forget to</mark> drink water and sleep well. <mark class="c">Be careful not to</mark> do too much too soon, or you\'ll get injured. <mark class="a">Finally</mark>, track your progress with an app. <mark class="d">If you follow these steps, you\'ll</mark> notice the difference in a month.',leg:'<span><i style="background:#ffd9cc"></i>introducing & sequencing</span><span><i style="background:#e3f5f3"></i>what you need</span><span><i style="background:#f4eaf8"></i>tips & warnings</span><span><i style="background:#fff5d9"></i>finishing</span>'},
+{k:'Technology',t:'Tell me how to open a social media account.',p:'<mark class="a">It\'s quite easy, actually.</mark> <mark class="b">You\'ll need</mark> a smartphone and an email address or a phone number. <mark class="a">To start with</mark>, download the app from the app store. <mark class="a">Next</mark>, open it and tap “Sign up”. You type your email address and choose a username. <mark class="a">After that</mark>, you create a password. <mark class="c">Make sure</mark> it\'s strong, with letters, numbers and symbols. <mark class="a">Once you\'ve</mark> confirmed your email, add a profile photo. <mark class="c">It\'s a good idea to</mark> check your privacy settings, so only your friends can see your posts. <mark class="d">And that\'s it!</mark> You can start following people.',leg:'<span><i style="background:#ffd9cc"></i>introducing & sequencing</span><span><i style="background:#e3f5f3"></i>what you need</span><span><i style="background:#f4eaf8"></i>tips & warnings</span><span><i style="background:#fff5d9"></i>finishing</span>'}]);
+orderTask('o1',['First, crack four eggs into a bowl and beat them.','Then, peel and slice the potatoes and the onion.','Fry the potatoes and onion slowly in plenty of olive oil.','Once they are soft, drain the oil and mix them with the eggs.','Pour the mixture into the pan and cook it on a low heat.','Finally, turn it over with a plate and cook the other side.'],'🍳 How to make a Spanish omelette');
+orderTask('o2',['First, check the requirements: age, nationality and education.','Then, register on the official website during the application period.','Prepare for the tests: physical, psychological and general knowledge.','After passing the tests, you have a medical examination.','Once you are accepted, you start your basic training.','Finally, you join your unit.'],'🎖️ How to join the army (simplified)');
+const QZ=[{q:'___ forget to bring your passport!',opts:['Not','Don\'t','No'],a:1,why:'Negative imperative: <i>Don\'t</i> + verb.'},{q:'Make sure you ___ the door when you leave.',opts:['lock','to lock','locking'],a:0,why:'<i>Make sure (that) you</i> + present simple.'},{q:'Once you ___ the form, click “Send”.',opts:['will complete','have completed','completed'],a:1,why:'<i>Once</i> + present perfect (or present simple): not <i>will</i>.'},{q:'After ___ up, start running slowly.',opts:['warm','warming','to warm'],a:1,why:'<i>After</i> + -ing.'},{q:'Be careful ___ touch the hot pan.',opts:['to not','not to','don\'t'],a:1,why:'<i>Be careful not to</i> + verb.'},{q:'It\'s a good idea ___ a list before you start.',opts:['make','making','to make'],a:2,why:'<i>It\'s a good idea to</i> + verb.'},{q:'Remember ___ water during the hike.',opts:['to drink','drinking','drink'],a:0,why:'<i>Remember to do</i> = no olvides hacerlo (future action).'},{q:'Which sequencer comes <b>last</b>?',opts:['To start with','After that','Finally'],a:2,why:'<i>Finally</i> or <i>The last step is…</i>'},{q:'___ you need is a ball and some friends.',opts:['All','Everything that','What all'],a:0,why:'<i>All you need is…</i> = Solo necesitas…'},{q:'The first thing you ___ do is register.',opts:['have to','must to','need'],a:0,why:'<i>have to</i> + verb. <i>Must</i> has no <i>to</i>; <i>need</i> would need <i>to</i>.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+studio('studio',{secs:60,prompts:[['⚽','Tell me step by step how to play football.'],['💪','Tell me step by step how to become stronger.'],['🥗','Tell me step by step how to become healthier.'],['🎖️','Tell me step by step how to join the army.'],['📱','Tell me step by step how to open a social media account.'],['🍳','Tell me how to cook your favourite dish.'],['🎒','Tell me how to prepare a rucksack for a two-day hike.'],['🧳','Tell me how to get ready for a trip abroad.'],['🚗','Tell me how to get a driving licence in Spain.'],['🏃','Tell me how to prepare for a physical test.'],['💻','Tell me how to send an email with an attachment.'],['🌱','Tell me how to plant a tree.']],
+ plan:['What you need','Steps 1–3','Steps 4–6','Tips and warnings'],
+ check:['I introduced what I was going to explain.','I said what you need.','I used at least four different sequencers.','I gave a tip or a warning (make sure…, be careful not to…).','I finished with the result.']});
+</script>
+</body>
+</html>

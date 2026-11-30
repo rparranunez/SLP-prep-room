@@ -1,9 +1,10 @@
 {
-  "title": "Describe an object: appearance, parts and purpose",
+  "title": "3. Description of objects",
   "skill": "speaking",
-  "kind": "activity",
+  "kind": "task",
   "level": "SLP 2",
   "tags": [
+    "slp-task",
     "describing",
     "objects",
     "materials",

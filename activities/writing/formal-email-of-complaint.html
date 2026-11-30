@@ -1049,7 +1049,7 @@ function buildPrompt() {
   const n = countWords();
   const lang = aiLang.value;
   promptBox.textContent =
-`You are an English teacher. I am a Spanish military trainee preparing for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). Please help me with my formal email of complaint.
+`You are an English teacher. I am a Spanish military trainee preparing for the STANAG 6001 SLP writing exam (target: SLP 2). Please help me with my formal email of complaint.
 
 THE TASK:
 ${task.en}
@@ -1071,7 +1071,7 @@ ${text || '[Paste your email here]'}
 
 ${MODES[mode]}
 
-RULES: Be encouraging but honest. Use simple language (B1 level). Write your explanations in ${lang}. Do not add new ideas that I did not write.`;
+RULES: Be encouraging but honest. Use simple, clear language. Write your explanations in ${lang}. Do not add new ideas that I did not write.`;
 }
 
 async function copyText(text, statusEl) {
@@ -1093,7 +1093,7 @@ document.querySelector('#copy-prompt').addEventListener('click', () => {
 });
 
 const newTask =
-`You are an English teacher preparing me for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). I am a Spanish military trainee.
+`You are an English teacher preparing me for the STANAG 6001 SLP writing exam (target: SLP 2). I am a Spanish military trainee.
 
 Give me ONE new task to write a formal email of complaint, in the same style as this one:
 "Desde hace dos semanas, la sala de estudio de tu academia resulta difícil de utilizar. Escribe a tu capitán, Captain Ellis. Indica en qué academia ocurre y desde cuándo (L1). Explica dos problemas concretos y sus consecuencias, y pide que se tomen medidas cuanto antes (L2)."

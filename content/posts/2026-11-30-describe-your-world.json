@@ -1,9 +1,10 @@
 {
-  "title": "Describe your world: towns, homes, rooms and buildings",
+  "title": "2. Description of places",
   "skill": "speaking",
-  "kind": "activity",
+  "kind": "task",
   "level": "SLP 2",
   "tags": [
+    "slp-task",
     "describing",
     "places",
     "hometown",

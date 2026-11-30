@@ -1108,7 +1108,7 @@ function buildPrompt() {
   const text = draft.value.trim();
   const n = countWords();
   promptBox.textContent =
-`You are an English teacher. I am a Spanish military trainee preparing for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). Please help me with my pros and cons essay.
+`You are an English teacher. I am a Spanish military trainee preparing for the STANAG 6001 SLP writing exam (target: SLP 2). Please help me with my pros and cons essay.
 
 THE TASK:
 ${task.en}
@@ -1130,7 +1130,7 @@ ${text || '[Paste your essay here]'}
 
 ${MODES[mode]}
 
-RULES: Be encouraging but honest. Use simple language (B1 level). Write your explanations in ${aiLang.value}. Do not add new ideas that I did not write.`;
+RULES: Be encouraging but honest. Use simple, clear language. Write your explanations in ${aiLang.value}. Do not add new ideas that I did not write.`;
 }
 
 async function copyText(text, statusEl) {
@@ -1153,7 +1153,7 @@ document.querySelector('#copy-prompt').addEventListener('click', () => {
 });
 
 const newTask =
-`You are an English teacher preparing me for the STANAG 6001 SLP writing exam (target: Level 2, around B1–B2). I am a Spanish military trainee.
+`You are an English teacher preparing me for the STANAG 6001 SLP writing exam (target: SLP 2). I am a Spanish military trainee.
 
 Give me ONE new task to write a pros and cons essay, in the same style as this one:
 "Escribe un ensayo sobre deportes de aventura. Menciona al menos 3 deportes extremos (L1) y explica las ventajas y desventajas que puede tener la práctica de este tipo de actividades (L2)."

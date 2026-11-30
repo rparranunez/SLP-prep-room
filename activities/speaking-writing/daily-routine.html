@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily routine · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.paged .sec{border-bottom:0;min-height:50vh}
+
+.hero{height:auto;padding-bottom:24px;background:#e0533d}
+.hero h1,.hero p{color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 6px}
+.where .card{display:flex;gap:12px;align-items:flex-start;padding:16px}
+.where .em{font-size:30px;line-height:1}
+.where b{display:block}
+.freq{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-top:4px}
+.freq.hi{background:#e3f5f3;color:#0f7b74}.freq.mid{background:#fff5d9;color:#9a6a00}.freq.lo{background:#efe7e2;color:#5c5160}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px}
+.steps div{flex:1 1 150px;text-align:center;padding:6px;position:relative}
+.steps div::after{content:"";position:absolute;top:31px;left:calc(50% + 32px);right:calc(-50% + 32px);border-top:3px dashed var(--color-accent-300)}
+.steps div:last-child::after{display:none}
+.steps .n{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;background:var(--color-accent-100);border:3px solid var(--color-accent)}
+.steps b{display:block;font-size:15px}
+.steps span{font-size:13.5px;color:var(--color-neutral-700)}
+@media(max-width:700px){.steps div::after{display:none}}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.gc{background:var(--color-bg);border:1px solid var(--line);border-top:6px solid var(--gcol,var(--color-accent));border-radius:18px;padding:18px 20px}
+.gc .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.gc .top .em{font-size:28px}
+.gc .form{font-size:18px;font-weight:800;margin:0}
+.gc .use{font-weight:700;color:var(--gcol,var(--color-accent-700));font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.gc .ex{margin:8px 0 2px;font-size:16px}
+.gc .ex b{background:color-mix(in srgb,var(--gcol,#ff5a3c) 18%,transparent);border-radius:4px;padding:0 3px}
+.gc .note{margin-top:6px}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.phr .card h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.phr .card h3 span{font-size:26px}
+.phr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.phr li{display:grid;grid-template-columns:1fr auto;gap:0 6px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.phr li:last-child{border-bottom:0}
+.phr li .en{font-weight:600}
+.phr li .say{grid-row:1/span 2;grid-column:2}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.model{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.model .mh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.model p{font-size:17px;line-height:1.8}
+.model mark{border-radius:4px;padding:0 3px}
+.model mark.a{background:#ffd9cc}.model mark.b{background:#e3f5f3}.model mark.c{background:#f4eaf8}.model mark.d{background:#fff5d9}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.prompt{background:var(--color-surface);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.prompt .em{font-size:52px;line-height:1}
+.prompt .pq{font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.3}
+.notes{width:100%;min-height:70px;border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;background:var(--color-bg);color:var(--color-text)}
+.tbox{text-align:center}
+.tbox .t{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums}
+.tbox .t.low{color:var(--color-accent-700)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15.5px}
+.checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--color-accent)}
+.order{display:grid;gap:8px;margin:10px 0}
+.order .it{display:flex;gap:10px;align-items:center;background:var(--color-bg);border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:8px 10px;font-size:16px}
+.order .it.ok{border-color:var(--teal);background:var(--teal-100)}
+.order .it.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.order .it .mv{display:flex;flex-direction:column;gap:2px}
+.order .it .mv button{border:0;background:var(--color-surface);border-radius:6px;width:30px;height:22px;font-size:12px;line-height:1}
+.order .it .num{font-weight:800;color:var(--color-accent-700);width:22px}
+
+.day{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.day{grid-template-columns:1fr 1fr}}
+.day .card{padding:14px;border-top:6px solid var(--dc)}
+.day .card .em{font-size:34px}
+.day .card h3{font-size:17px;margin:4px 0 6px}
+.day .card ul{margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:3px}
+.freqbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.freqbar div{border-radius:10px;padding:8px 6px;text-align:center;font-weight:700;font-size:14px;color:#22192f}
+.freqbar small{display:block;font-weight:600;font-size:12px;opacity:.75}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.model.hl mark{background:#ffd9cc}
+.model mark{background:transparent;color:inherit;transition:background .2s}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">⏰</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Daily routine</h1><p>Narrating in the present: talk through a typical day in order, say how often you do things and add details · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#vocab">📚 Vocabulary</a>
+  <a class="tab" href="#grammar">🧩 Grammar</a>
+  <a class="tab" href="#models">🎧 Models</a>
+  <a class="tab" href="#practice">✅ Practice</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">One of the most common speaking questions at SLP 2. You need to narrate in the <b>present simple</b>, keep events <b>in order</b> and add details.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🏫</span><div><b>Your weekday</b><i>“Tell me about a typical day at the Academy.”</i><br><span class="freq hi">Very frequent</span></div></div>
+    <div class="card"><span class="em">🏖️</span><div><b>Your weekend</b><i>“What do you usually do at the weekend?”</i><br><span class="freq hi">Very frequent</span></div></div>
+    <div class="card"><span class="em">🧑‍⚕️</span><div><b>Someone else's routine</b><i>“Tell me about a typical day in the life of someone you know.”</i><br><span class="freq mid">Sometimes</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>An informal email telling a friend about your new routine.<br><span class="freq mid">Sometimes</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">Give your answer a clear order</h3>
+  <div class="steps">
+    <div><span class="n">🌅</span><b>Morning</b><span>Wake up, get ready, first activity</span></div>
+    <div><span class="n">🍽️</span><b>Midday</b><span>Lunch, a break</span></div>
+    <div><span class="n">📚</span><b>Afternoon</b><span>Classes, work, sport</span></div>
+    <div><span class="n">🌆</span><b>Evening</b><span>Free time, dinner, family</span></div>
+    <div><span class="n">🌙</span><b>Night</b><span>Before bed</span></div>
+  </div>
+  <div class="tip"><span class="ico">💡</span><div><small>Teacher's tip</small>Don't list every action. Choose two or three things for each part of the day and add <b>a time</b>, <b>a reason</b> or <b>who you're with</b>.</div></div>
+</section>
+
+<section class="sec" id="vocab">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Vocabulary for your day</h2><p class="intro">The routine word bank, part of the day by part of the day.</p></div></div>
+  <div class="day" id="day"></div>
+  <h3 style="margin-top:22px">Useful phrases</h3>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="grammar">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Grammar toolkit</h2><p class="intro">Present simple, how often, when, and in what order.</p></div></div>
+  <div class="gcards">
+    <div class="gc" style="--gcol:#ff5a3c"><div class="top"><span class="em">🔁</span><div><div class="use">Habits and routines</div><p class="form">Present simple</p></div></div><p class="ex">I <b>go</b> to class at eight. My sister <b>goes</b> to work at nine.</p><p class="ex">I <b>don't have</b> coffee. She <b>doesn't have</b> coffee.</p><p class="note">With <b>he / she / it</b> add <b>-s / -es</b>. Watch out: <i>have → has</i>, <i>go → goes</i>, <i>watch → watches</i>, <i>study → studies</i>.</p></div>
+    <div class="gc" style="--gcol:#0f7b74"><div class="top"><span class="em">📊</span><div><div class="use">How often?</div><p class="form">Adverbs of frequency</p></div></div><p class="ex">I <b>usually get up</b> early. I <b>am sometimes</b> tired.</p><p class="note">Before the main verb, but <b>after be</b>.</p>
+      <div class="freqbar"><div style="background:#2fb36b">always<small>100%</small></div><div style="background:#7bd08e">usually<small>~80%</small></div><div style="background:#b8e3a0">often<small>~60%</small></div><div style="background:#ffe08a">sometimes<small>~40%</small></div><div style="background:#ffb38a">hardly ever<small>~5%</small></div><div style="background:#ff8a7a">never<small>0%</small></div></div></div>
+    <div class="gc" style="--gcol:#7a3f8f"><div class="top"><span class="em">🕗</span><div><div class="use">When?</div><p class="form">Time prepositions</p></div></div><p class="ex"><b>at</b> 7 a.m. · <b>around</b> six · <b>at</b> noon</p><p class="ex"><b>in</b> the morning · <b>on</b> Mondays · <b>at</b> the weekend</p><p class="ex">from eight <b>to</b> two · I have class <b>until</b> half past two.</p></div>
+    <div class="gc" style="--gcol:#2357a8"><div class="top"><span class="em">➡️</span><div><div class="use">In what order?</div><p class="form">Sequencers</p></div></div><p class="ex"><b>First</b>, I get dressed. <b>Then / Next</b>, I go to class. <b>After that</b>, I have lunch.</p><p class="ex">I go over my notes <b>before</b> dinner. <b>Later on</b>, I call my family.</p><p class="note"><b>before / after</b> + noun or <b>-ing</b>: <i>after lunch</i>, <i>before going to bed</i>.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Model answers</h2><p class="intro">Choose a model. First find the words that tell you <b>when, how often</b> or <b>in what order</b> things happen, then highlight them to check.</p></div></div>
+  <div class="choices" id="mchoices"></div>
+  <div class="model" id="mtext"></div>
+  <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn btn-secondary" id="hlbtn" aria-pressed="false">🖍️ Highlight time expressions</button><button type="button" class="btn btn-secondary" id="mlisten">🔊 Listen</button></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Check your English</h2><p class="intro">Present simple, frequency, time expressions and order.</p></div></div>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+  <div class="card" style="margin-top:18px" id="ord"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">06</span><div><h2 class="h2">Your turn</h2><p class="intro">Get a task, plan in keywords, then speak for one minute.</p></div></div>
+  <div id="studio"></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// Paged sections: each tab shows one section (no endless scrolling), with previous / next buttons
+(function(){const tabs=[...document.querySelectorAll('.tabs .tab[href^="#"]')];if(!tabs.length)return;
+  const secs=tabs.map(t=>document.querySelector(t.getAttribute('href'))).filter(Boolean);if(!secs.length)return;
+  document.body.classList.add('paged');
+  secs.forEach((s,i)=>{const prev=secs[i-1],next=secs[i+1];const lab=x=>tabs.find(t=>t.getAttribute('href')==='#'+x.id).textContent.trim();
+    const nav=document.createElement('div');nav.className='pager';
+    nav.innerHTML=(prev?`<a class="btn btn-secondary" href="#${prev.id}">← ${esc(lab(prev))}</a>`:'<span></span>')+(next?`<a class="btn btn-primary" href="#${next.id}">${esc(lab(next))} →</a>`:'<span></span>');s.appendChild(nav)});
+  const bar=document.querySelector('.tabs');
+  function show(id,el,scroll){const sec=secs.find(s=>s.id===id)||secs.find(s=>el&&s.contains(el))||secs[0];
+    secs.forEach(s=>s.hidden=s!==sec);tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+sec.id));
+    const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-20});
+    if(el&&el!==sec)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+    else if(scroll){const top=bar.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:'auto'})}
+    if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel()}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el)return;
+    if(secs.includes(el)||secs.some(s=>s.contains(el))){e.preventDefault();history.replaceState(null,'','#'+id);show(secs.includes(el)?id:null,secs.includes(el)?null:el,true)}});
+  const h=location.hash.slice(1),he=h&&document.getElementById(h);show(he&&secs.includes(he)?h:null,he&&!secs.includes(he)?he:null,false);
+})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+// Speaking studio: studio(hostId,{prompts:[[emoji,text]],plan:[labels],check:[items],secs})
+function studio(id,o){
+  const host=$(id);let pi=-1,left=o.secs||60,tid=null;
+  host.innerHTML=`<div class="studio"><div style="display:grid;gap:14px"><div class="prompt"><span class="em" data-em></span><div><div class="pq" data-pq></div><button type="button" class="btn btn-primary" data-new style="margin-top:12px">New task →</button></div></div>
+  <div class="card"><h3>📝 Plan with keywords</h3><p class="note" style="margin-bottom:8px">Keywords only, not a script.</p>${o.plan.map((l,i)=>`<label style="font-weight:700;font-size:14.5px;display:block;margin-top:8px">${l}<textarea class="notes" data-note="${i}"></textarea></label>`).join('')}</div></div>
+  <div style="display:grid;gap:14px;align-content:start"><div class="card tbox"><h3>⏱️ Speak for ${Math.round((o.secs||60)/60*10)/10===1?'one minute':(o.secs||60)+' seconds'}</h3><div class="t" data-t></div><div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-primary" data-go>▶ Start</button><button type="button" class="btn btn-secondary" data-reset>↺</button></div></div>
+  <div class="card"><h3>✅ Check yourself</h3><ul class="checklist">${o.check.map(c=>`<li><label><input type="checkbox"><span>${c}</span></label></li>`).join('')}</ul></div></div></div>`;
+  const q=s=>host.querySelector(s);
+  const paint=()=>{q('[data-t]').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;q('[data-t]').classList.toggle('low',left<=10)};
+  const reset=()=>{clearInterval(tid);tid=null;left=o.secs||60;q('[data-go]').textContent='▶ Start';paint()};
+  const next=()=>{let j;do{j=Math.floor(Math.random()*o.prompts.length)}while(j===pi&&o.prompts.length>1);pi=j;q('[data-em]').textContent=o.prompts[j][0];q('[data-pq]').textContent=o.prompts[j][1];host.querySelectorAll('[data-note]').forEach(t=>t.value='');host.querySelectorAll('.checklist input').forEach(c=>c.checked=false);reset()};
+  q('[data-new]').onclick=next;q('[data-reset]').onclick=reset;
+  q('[data-go]').onclick=()=>{if(tid){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Resume';return}if(left<=0)left=o.secs||60;q('[data-go]').textContent='⏸ Pause';tid=setInterval(()=>{left--;paint();if(left<=0){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Again';try{const a=new AudioContext(),os=a.createOscillator(),g=a.createGain();os.connect(g);g.connect(a.destination);g.gain.value=.15;os.frequency.value=700;os.start();os.stop(a.currentTime+.4)}catch(e){}}},1000)};
+  next();
+}
+// Model answers with highlights and a listen button
+function models(id,list){$(id).innerHTML=list.map((m,i)=>`<div class="model"><div class="mh"><div><div class="kicker">${m.k}</div><h3 style="margin:2px 0 0">${m.t}</h3></div><button type="button" class="btn btn-secondary" data-ml="${i}" style="flex:none">🔊 Listen</button></div><p id="mt${i}">${m.p}</p>${m.leg?`<div class="legend">${m.leg}</div>`:''}</div>`).join('');
+  $(id).addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(b)speak($('mt'+b.dataset.ml).textContent,b)})}
+// Phrase cards: phrases(id,[[emoji,title,[[en,es,note?]]]])
+function phrases(id,groups){$(id).innerHTML=groups.map(([e,t,l])=>`<div class="card"><h3><span>${e}</span>${t}</h3><ul>${l.map(([en,es,n])=>`<li><span class="en">${en}</span><span class="es">${es}</span>${n?`<span class="note">${n}</span>`:''}${sayBtn(en.replace(/<[^>]+>/g,''))}</li>`).join('')}</ul></div>`).join('')}
+// Put steps in order: order(id,steps[]) shows shuffled list with up/down buttons
+function orderTask(id,steps,title){const host=$(id);let cur;
+  const shuffleIdx=()=>{let a;do{a=steps.map((_,i)=>i).sort(()=>Math.random()-.5)}while(a.every((v,i)=>v===i));return a};
+  const draw=(checked)=>{host.innerHTML=`<h3>${title}</h3><div class="order">${cur.map((s,k)=>`<div class="it ${checked?(s===k?'ok':'ko'):''}"><span class="num">${k+1}</span><span class="mv"><button type="button" data-up="${k}" aria-label="Move up">▲</button><button type="button" data-dn="${k}" aria-label="Move down">▼</button></span><span>${steps[s]}</span></div>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" data-chk>Check order</button><button type="button" class="btn btn-secondary" data-sh>🔀 Shuffle again</button><span class="note" data-msg style="align-self:center"></span></div>`;
+    if(checked){const ok=cur.filter((s,k)=>s===k).length;host.querySelector('[data-msg]').textContent=ok===steps.length?'✅ Perfect order!':`${ok} / ${steps.length} in the right place. Move the red ones.`}};
+  cur=shuffleIdx();draw(false);
+  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.up!==undefined){const k=+b.dataset.up;if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];draw(false)}}
+    else if(b.dataset.dn!==undefined){const k=+b.dataset.dn;if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw(false)}}
+    else if(b.dataset.chk!==undefined)draw(true);else if(b.dataset.sh!==undefined){cur=shuffleIdx();draw(false)}})}
+
+const DAY=[['🌅','Morning','#ffb38a',['wake up','get up','brush my teeth','get dressed','form up for the flag-raising ceremony','head to class']],['🍽️','Midday','#ffd166',['have lunch in the mess hall','take a short break','catch up with classmates']],['📚','Afternoon','#7bd08e',['attend a practical session','have a snack','finish class','work out']],['🌆','Evening','#9cc0ff',['get back to my room','change out of my uniform','go over my notes','call my family']],['🌙','Night','#b98ad0',['unwind','take a shower','turn off the light','go to bed']]];
+$('day').innerHTML=DAY.map(([e,t,c,l])=>`<div class="card" style="--dc:${c}"><span class="em">${e}</span><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+phrases('phr',[['🔁','Talking about habits',[["As a rule, …","Por norma general, …"],["Most days, …","La mayoría de los días, …"],["On weekdays / At the weekend, …","Entre semana / El fin de semana, …"],["It depends on the day, but…","Depende del día, pero…"]]],['💬','Adding details',[["…because…","…porque…"],["…with my classmates / my family.","…con mis compañeros / mi familia."],["The best part of my day is…","Lo mejor de mi día es…"],["What I don't like is…","Lo que no me gusta es…"]]]]);
+const TOP=[{l:'At the Academy',p:'Tell me about a typical day at the Academy.',m:['I <mark>usually</mark> wake up <mark>around seven</mark>. When my alarm goes off, I get up, brush my teeth and put on my uniform. <mark>Then</mark> I form up for the flag-raising ceremony. <mark>After that</mark>, I go to the mess hall and have breakfast with my classmates.','My first class starts <mark>at ten past eight</mark> and I have class <mark>until half past two</mark>. I have lunch at the mess hall. <mark>In the afternoon</mark>, I <mark>sometimes</mark> have a practical session. If I finish early, I go for a run.','<mark>In the evening</mark>, I change out of my uniform and go over my notes. <mark>After dinner</mark>, I <mark>usually</mark> call my family. I take a shower <mark>before bed</mark>.']},
+{l:'At the weekend',p:'What do you usually do at the weekend?',m:['<mark>On Saturday mornings</mark>, I <mark>usually</mark> get up <mark>around nine</mark>. <mark>After breakfast</mark>, I go for a run or meet a friend for coffee. I <mark>sometimes</mark> help my parents with the shopping.','<mark>In the afternoon</mark>, I <mark>often</mark> watch a match with my friends. <mark>Later on</mark>, we go out for dinner. <mark>On Sundays</mark>, I have lunch with my family and pack my bag <mark>before I head back to the Academy</mark>.']},
+{l:'Someone else’s day',p:'Tell me about a typical day in the life of someone you know.',m:['My sister works in a hospital. She <mark>usually</mark> gets up <mark>at six</mark> and has breakfast at home. <mark>Then</mark> she takes the bus to work because parking near the hospital is difficult.','She <mark>normally</mark> finishes work <mark>at three</mark> and has lunch when she gets home. <mark>In the evening</mark>, she <mark>sometimes</mark> goes to the gym with a friend. She reads for a few minutes <mark>before going to bed</mark>.']}];
+let mi=0;function drawModel(){$('mchoices').innerHTML=TOP.map((t,i)=>`<button type="button" class="chip" data-m="${i}" aria-pressed="${i===mi}">${t.l}</button>`).join('');$('mtext').innerHTML=`<div class="kicker">${esc(TOP[mi].p)}</div>`+TOP[mi].m.map(x=>`<p>${x}</p>`).join('');$('mtext').classList.remove('hl');$('hlbtn').setAttribute('aria-pressed','false')}
+$('mchoices').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mi=+b.dataset.m;drawModel()}});
+$('hlbtn').onclick=function(){const on=!$('mtext').classList.contains('hl');$('mtext').classList.toggle('hl',on);this.setAttribute('aria-pressed',on)};
+$('mlisten').addEventListener('click',function(){speak(TOP[mi].m.join(' ').replace(/<[^>]+>/g,''),this)});drawModel();
+const QZ=[{q:'My brother ___ breakfast in the mess hall.',opts:['have','has','haves'],a:1,why:'Use <i>has</i> with he or she.'},{q:'She ___ to work at the weekend.',opts:['doesn’t go','doesn’t goes','don’t go'],a:0,why:'Use the base form after <i>doesn’t</i>.'},{q:'Choose the natural word order.',opts:['I get usually up at seven.','I get up at usually seven.','I usually get up at seven.'],a:2,why:'Put <i>usually</i> before the main verb.'},{q:'Choose the natural word order with <i>be</i>.',opts:['I sometimes am tired after lunch.','I am sometimes tired after lunch.','I am tired after sometimes lunch.'],a:1,why:'The usual position is after <i>am</i>.'},{q:'My first lesson starts ___ 8:10.',opts:['in','on','at'],a:2,why:'Use <i>at</i> with clock times.'},{q:'I have class ___ half past two. Then we stop for lunch.',opts:['on','until','in'],a:1,why:'<i>Until</i> marks the end of the class period.'},{q:'I get dressed. ___, I go straight to the mess hall.',opts:['Before that','Until then','After that'],a:2,why:'<i>After that</i> introduces the next action.'},{q:'I go over my notes before ___ to bed.',opts:['go','going','to go'],a:1,why:'Use the -ing form after <i>before</i> in this structure.'},{q:'We don’t have class ___ Saturdays.',opts:['in','at','on'],a:2,why:'<i>on</i> + days: <i>on Saturdays</i>.'},{q:'My father ___ the dishes every evening.',opts:['wash','washes','washs'],a:1,why:'Verbs ending in -sh add <b>-es</b>: <i>washes</i>.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+orderTask('ord',['I get up at seven.','After getting dressed, I have breakfast.','My first class starts at eight.','I have lunch at half past two.','Later on, I go to the gym.','Before bed, I call my family.'],'🔀 Follow the routine: put the day in order');
+studio('studio',{secs:60,prompts:[['🏫','Tell me about a typical day at the Academy.'],['🏖️','What do you usually do at the weekend?'],['🧑‍⚕️','Tell me about a typical day in the life of someone you know.'],['📅','How is your routine different on weekdays and at the weekend?'],['☀️','What is your routine like in the summer holidays?'],['🌙','What do you usually do in the evenings?']],
+ plan:['Morning','Midday and afternoon','Evening and night'],
+ check:['I kept the events in order.','I used the present simple consistently.','I used frequency and time expressions.','I added specific details (a time, a reason, who with).']});
+</script>
+</body>
+</html>

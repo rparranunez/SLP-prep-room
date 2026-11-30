@@ -33,7 +33,7 @@ progress{accent-color:#ff5a3c!important}
 .slpbar span{opacity:.75}
 @media print{.slpbar{display:none!important}}
 </style>'''
-FILES=[('describe-your-world','Speaking','speaking'),('more-than-a-face','Speaking','speaking'),('describe-an-object','Speaking','speaking')]
+FILES=[('describe-your-world','Speaking','speaking'),('describe-an-object','Speaking','speaking')]
 for slug,label,anchor in FILES:
     s=(T/f'{slug}.src.html').read_text()
     s=re.sub(r'<style id="scite-extension-fonts">.*?</style>','',s,flags=re.S)

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving directions · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--color-bg:light-dark(#ffffff,#1d1928);
+--color-text:light-dark(#22192f,#f5eee9);
+--color-surface:light-dark(#fff0e8,#2a2336);
+--color-accent:#ff5a3c;
+--color-accent-100:light-dark(#fff1ec,#3a2421);
+--color-accent-200:light-dark(#ffd9cc,#5b3128);
+--color-accent-300:light-dark(#ffb8a3,#7d3d2e);
+--color-accent-700:light-dark(#b8321a,#ff9a82);
+--color-accent-800:light-dark(#8c2312,#ffc0ae);
+--color-neutral-300:light-dark(#efe7e2,#3b3348);
+--color-neutral-400:light-dark(#d6ccc6,#584e66);
+--color-neutral-700:light-dark(#5c5160,#c6bdc9);
+--teal:light-dark(#0f7b74,#6fd6cc);--teal-100:light-dark(#e3f5f3,#1c3533);
+--plum:light-dark(#7a3f8f,#d8a6ea);--plum-100:light-dark(#f4eaf8,#33253b);
+--gold:light-dark(#9a6a00,#ffd36b);--gold-100:light-dark(#fff5d9,#3a321c);
+--blue:light-dark(#2357a8,#9cc0ff);--blue-100:light-dark(#e8f0fd,#1f2a40);
+--line:light-dark(#ecdcd3,#3d3449);
+--font-body:"Lexend",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--color-text);font:17px/1.6 var(--font-body);overflow-x:clip}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--color-accent-700)}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.hero{position:relative;height:clamp(160px,20vw,230px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;padding-top:clamp(14px,2.4vw,28px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:8px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .75);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.float{animation:float 6s ease-in-out infinite}.float2{animation:float 5s ease-in-out infinite .8s}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text)}
+.tab:hover{border-color:var(--color-accent)}
+.tab.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.sec{padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.sec:last-of-type{border-bottom:0}
+.shead{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:20px}
+.shead>div{flex:1 1 460px}
+.bignum{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--color-accent)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.2vw,42px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.intro{margin:0;font-size:18px;color:var(--color-neutral-700)}
+h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.kicker{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--color-accent-700)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{font:inherit;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--color-text);text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--color-text);color:var(--color-bg)}
+.btn-primary:hover:not(:disabled){background:var(--color-accent-700);color:#fff}
+.btn-secondary{border-color:var(--color-neutral-400);background:var(--color-bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--color-text)}
+.btn-secondary[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.chip{font:inherit;font-size:14px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--color-bg);color:var(--color-text);display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--color-accent)}
+.chip[aria-pressed="true"]{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.say{border:0;background:transparent;color:var(--color-accent-700);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;flex:none;padding:0}
+.say:hover{background:var(--color-accent-100)}
+.say svg{width:18px;height:18px}
+.say.speaking{background:var(--color-accent);color:#22192f}
+.es{color:var(--color-neutral-700);font-size:15px}
+.es::before{content:"🇪🇸 ";font-size:13px}
+.note{font-size:14.5px;color:var(--color-neutral-700);line-height:1.5}
+.tag{display:inline-block;border-radius:999px;padding:0 9px;font-size:12px;font-weight:800;line-height:1.8;vertical-align:middle;background:var(--color-neutral-300);color:var(--color-text);white-space:nowrap}
+.tag.formal{background:var(--blue-100);color:var(--blue)}
+.tag.informal{background:var(--gold-100);color:var(--gold)}
+.tag.neutral{background:var(--teal-100);color:var(--teal)}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--color-accent-100);border:1px solid var(--line);border-left:5px solid var(--color-accent);border-radius:16px;padding:14px 18px;margin:0 0 18px}
+.tip .ico{font-size:30px;line-height:1;flex:none}
+.tip small{display:block;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--color-accent-700);font-size:12.5px;margin-bottom:2px}
+.mist{display:grid;gap:10px}
+.mist .card{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 18px}
+.bad{color:var(--color-accent-700);text-decoration:line-through;text-decoration-thickness:2px}
+.good{font-weight:700}
+.mist .ic{font-size:22px;line-height:1.3;grid-row:span 3}
+.q{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--color-bg)}
+.q p{margin:0 0 10px;font-size:17.5px}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px}
+.q .opt{font:inherit;font-size:15px;padding:7px 14px;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);color:var(--color-text);text-align:left}
+.q .opt:hover:not(:disabled){border-color:var(--color-text)}
+.q .opt.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal);font-weight:700}
+.q .opt.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.q .why{margin-top:10px;font-size:15px;color:var(--color-neutral-700)}
+.score{display:inline-flex;align-items:center;gap:8px;font-weight:800;background:var(--color-text);color:var(--color-bg);border-radius:999px;padding:6px 16px;font-size:15px}
+.foot{border-top:1px solid var(--line);background:var(--color-bg)}
+.foot .wrap{padding-top:16px;padding-bottom:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font-size:13.5px;color:var(--color-neutral-700)}
+mark{background:var(--color-accent-200);color:inherit;border-radius:4px;padding:0 3px}
+@media (max-width:760px){.hero{height:auto;padding-bottom:30px}.hero svg g,.hero svg text{display:none}.hero h1{font-size:34px}}
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.paged .sec{border-bottom:0;min-height:50vh}
+
+.hero{height:auto;padding-bottom:24px;background:#e0533d}
+.hero h1,.hero p{color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,52px)}
+.hero .wrap{display:flex;align-items:center;gap:22px}
+.hero .bigem{font-size:clamp(50px,7vw,80px);line-height:1;width:clamp(86px,11vw,124px);height:clamp(86px,11vw,124px);border-radius:28px;background:rgb(255 255 255 / .25);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 6px}
+.where .card{display:flex;gap:12px;align-items:flex-start;padding:16px}
+.where .em{font-size:30px;line-height:1}
+.where b{display:block}
+.freq{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-top:4px}
+.freq.hi{background:#e3f5f3;color:#0f7b74}.freq.mid{background:#fff5d9;color:#9a6a00}.freq.lo{background:#efe7e2;color:#5c5160}
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:0 0 10px}
+.steps div{flex:1 1 150px;text-align:center;padding:6px;position:relative}
+.steps div::after{content:"";position:absolute;top:31px;left:calc(50% + 32px);right:calc(-50% + 32px);border-top:3px dashed var(--color-accent-300)}
+.steps div:last-child::after{display:none}
+.steps .n{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:28px;background:var(--color-accent-100);border:3px solid var(--color-accent)}
+.steps b{display:block;font-size:15px}
+.steps span{font-size:13.5px;color:var(--color-neutral-700)}
+@media(max-width:700px){.steps div::after{display:none}}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.gc{background:var(--color-bg);border:1px solid var(--line);border-top:6px solid var(--gcol,var(--color-accent));border-radius:18px;padding:18px 20px}
+.gc .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.gc .top .em{font-size:28px}
+.gc .form{font-size:18px;font-weight:800;margin:0}
+.gc .use{font-weight:700;color:var(--gcol,var(--color-accent-700));font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.gc .ex{margin:8px 0 2px;font-size:16px}
+.gc .ex b{background:color-mix(in srgb,var(--gcol,#ff5a3c) 18%,transparent);border-radius:4px;padding:0 3px}
+.gc .note{margin-top:6px}
+.phr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.phr .card h3{display:flex;align-items:center;gap:10px;font-size:19px}
+.phr .card h3 span{font-size:26px}
+.phr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.phr li{display:grid;grid-template-columns:1fr auto;gap:0 6px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.phr li:last-child{border-bottom:0}
+.phr li .en{font-weight:600}
+.phr li .say{grid-row:1/span 2;grid-column:2}
+.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.model{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.model .mh{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.model p{font-size:17px;line-height:1.8}
+.model mark{border-radius:4px;padding:0 3px}
+.model mark.a{background:#ffd9cc}.model mark.b{background:#e3f5f3}.model mark.c{background:#f4eaf8}.model mark.d{background:#fff5d9}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:10px}
+.legend i{display:inline-block;width:16px;height:11px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.studio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.studio{grid-template-columns:1fr}}
+.prompt{background:var(--color-surface);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center}
+.prompt .em{font-size:52px;line-height:1}
+.prompt .pq{font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.3}
+.notes{width:100%;min-height:70px;border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;background:var(--color-bg);color:var(--color-text)}
+.tbox{text-align:center}
+.tbox .t{font-size:56px;font-weight:800;font-variant-numeric:tabular-nums}
+.tbox .t.low{color:var(--color-accent-700)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15.5px}
+.checklist input{width:20px;height:20px;margin-top:2px;accent-color:var(--color-accent)}
+.order{display:grid;gap:8px;margin:10px 0}
+.order .it{display:flex;gap:10px;align-items:center;background:var(--color-bg);border:1.5px solid var(--color-neutral-400);border-radius:12px;padding:8px 10px;font-size:16px}
+.order .it.ok{border-color:var(--teal);background:var(--teal-100)}
+.order .it.ko{border-color:var(--color-accent);background:var(--color-accent-100)}
+.order .it .mv{display:flex;flex-direction:column;gap:2px}
+.order .it .mv button{border:0;background:var(--color-surface);border-radius:6px;width:30px;height:22px;font-size:12px;line-height:1}
+.order .it .num{font-weight:800;color:var(--color-accent-700);width:22px}
+
+.mapwrap{background:var(--color-bg);border:1px solid var(--line);border-radius:20px;padding:10px}
+.map{width:100%;height:auto;display:block}
+.map .st{stroke:#d9d2cc;stroke-width:34;stroke-linecap:square;fill:none}
+.map .stc{stroke:#fff;stroke-width:2;stroke-dasharray:10 10;fill:none}
+.map .sn{font:700 13px Lexend,sans-serif;fill:#6b6170;letter-spacing:.04em}
+.map .bl rect{rx:10;stroke:#22192f;stroke-width:2}
+.map .bl text{font:700 12.5px Lexend,sans-serif;fill:#22192f;text-anchor:middle}
+.map .bl .e{font-size:22px}
+.map .bl.hl rect{stroke:#ff5a3c;stroke-width:5}
+.map .route{fill:none;stroke:#ff5a3c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 0}
+.map .route.anim{animation:draw 2.2s ease-out forwards}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.dq{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.dq{grid-template-columns:1fr}}
+.dcard{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.dtext{font-size:18px;line-height:1.7;background:var(--color-surface);border-radius:14px;padding:14px 16px;margin:8px 0 14px}
+.dopts{display:flex;flex-wrap:wrap;gap:8px}
+.dopts button{font:inherit;font-weight:700;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);padding:8px 12px;font-size:15.5px}
+.dopts button.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal)}
+.dopts button.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.dmsg{margin-top:10px;font-weight:700;min-height:24px}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.icons .card{text-align:center;padding:14px}
+.icons svg{width:70px;height:70px;display:block;margin:0 auto 6px}
+.icons b{display:block}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🗺️</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Giving directions</h1><p>How do I get to…? Follow routes on an interactive map and learn to give clear directions · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#language">💬 Language</a>
+  <a class="tab" href="#models">🎧 Model</a>
+  <a class="tab" href="#practice">✅ Follow the route</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">You may have to explain how to get from one place to another, using a map or a place you know. The key is <b>clear steps, landmarks and prepositions of place</b>.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🎙️</span><div><b>Speaking</b><i>“How do I get from the station to the museum?”</i> or <i>“Explain how to get to your house.”</i><br><span class="freq mid">Sometimes</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>An informal email inviting a friend and explaining how to get to your place.<br><span class="freq mid">Sometimes</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">Clear directions in four steps</h3>
+  <div class="steps">
+    <div><span class="n">📍</span><b>Start point</b><span>From the station, …</span></div>
+    <div><span class="n">➡️</span><b>Movements</b><span>Go straight on, turn left…</span></div>
+    <div><span class="n">🏛️</span><b>Landmarks</b><span>Go past the bank…</span></div>
+    <div><span class="n">🎯</span><b>Destination</b><span>It's on your right, opposite…</span></div>
+  </div>
+  <h3 style="margin-top:22px">The map we'll use</h3>
+  <div class="mapwrap"><svg class="map" id="map0" viewBox="0 0 900 560" role="img" aria-label="Town map"></svg></div>
+</section>
+
+<section class="sec" id="language">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Useful language</h2><p class="intro">Movements, landmarks and where the place is.</p></div></div>
+  <div class="icons" id="icons"></div>
+  <h3 style="margin-top:22px">Phrases</h3>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Model</h2><p class="intro">Directions from the station to the library. Press <b>Show the route</b> to see it on the map.</p></div></div>
+  <div class="dq"><div class="mapwrap"><svg class="map" id="map1" viewBox="0 0 900 560" role="img" aria-label="Town map with route"></svg></div>
+  <div class="dcard"><div class="kicker">Excuse me, how do I get to the library?</div><p class="dtext" id="mtext">Sure! <b>From the station</b>, <b>go straight up</b> Station Road. <b>At the crossroads</b>, <b>turn right</b> into High Street. <b>Go past</b> the bank and the post office, and <b>cross</b> Mill Lane. The library is <b>on your left</b>, <b>opposite</b> the museum. You can't miss it! It's about a five-minute walk.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="mshow">🧭 Show the route</button><button type="button" class="btn btn-secondary" id="mlisten">🔊 Listen</button></div></div></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Follow the route</h2><p class="intro">You are at the station (📍). Read the directions and choose the destination. Then you'll see the route on the map.</p></div></div>
+  <div class="dq"><div class="mapwrap"><svg class="map" id="map2" viewBox="0 0 900 560" role="img" aria-label="Town map for practice"></svg></div>
+  <div class="dcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker" id="dnum"></span><span class="score">Score: <span id="dscore">0</span></span></div><p class="dtext" id="dtext"></p><div class="dopts" id="dopts"></div><div class="dmsg" id="dmsg"></div><button type="button" class="btn btn-primary" id="dnext" style="margin-top:10px" hidden>Next →</button></div></div>
+  <h3 style="margin-top:24px">Grammar check</h3>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Your turn</h2><p class="intro">Get a destination, plan the route on the map, then give the directions out loud. Check your answer with the model route.</p></div></div>
+  <div class="dq"><div class="mapwrap"><svg class="map" id="map3" viewBox="0 0 900 560" role="img" aria-label="Town map for speaking"></svg></div>
+  <div class="dcard"><div class="prompt" style="padding:14px"><span class="em" id="sem">🎯</span><div class="pq" id="sq"></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-primary" id="snew">New destination →</button><button type="button" class="btn btn-secondary" id="sshow">👀 Show a model answer</button></div>
+  <p class="dtext" id="smodel" hidden></p>
+  <div class="card" style="margin-top:12px"><h3>✅ Check yourself</h3><ul class="checklist"><li><label><input type="checkbox"><span>I said where to start.</span></label></li><li><label><input type="checkbox"><span>I used <i>go straight on / turn left / turn right</i>.</span></label></li><li><label><input type="checkbox"><span>I mentioned at least two landmarks.</span></label></li><li><label><input type="checkbox"><span>I said exactly where the place is (on your left, opposite…).</span></label></li></ul></div></div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking · The town on the map is invented.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=id=>document.getElementById(id);
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let speakingBtn=null;
+function speak(text,btn){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;
+  if(speakingBtn===btn&&speechSynthesis.speaking){speechSynthesis.cancel();btn.classList.remove('speaking');speakingBtn=null;return}
+  speechSynthesis.cancel();if(speakingBtn)speakingBtn.classList.remove('speaking');
+  const u=new SpeechSynthesisUtterance(text.replace(/…/g,'...').replace(/\s*\/\s*/g,', '));u.lang='en-GB';u.rate=.9;
+  const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{btn&&btn.classList.remove('speaking');speakingBtn=null};
+  if(btn){btn.classList.add('speaking');speakingBtn=btn}
+  speechSynthesis.speak(u);
+}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b)});
+const sayBtn=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Listen: ${esc(t)}">${SPK}</button>`;
+// Paged sections: each tab shows one section (no endless scrolling), with previous / next buttons
+(function(){const tabs=[...document.querySelectorAll('.tabs .tab[href^="#"]')];if(!tabs.length)return;
+  const secs=tabs.map(t=>document.querySelector(t.getAttribute('href'))).filter(Boolean);if(!secs.length)return;
+  document.body.classList.add('paged');
+  secs.forEach((s,i)=>{const prev=secs[i-1],next=secs[i+1];const lab=x=>tabs.find(t=>t.getAttribute('href')==='#'+x.id).textContent.trim();
+    const nav=document.createElement('div');nav.className='pager';
+    nav.innerHTML=(prev?`<a class="btn btn-secondary" href="#${prev.id}">← ${esc(lab(prev))}</a>`:'<span></span>')+(next?`<a class="btn btn-primary" href="#${next.id}">${esc(lab(next))} →</a>`:'<span></span>');s.appendChild(nav)});
+  const bar=document.querySelector('.tabs');
+  function show(id,el,scroll){const sec=secs.find(s=>s.id===id)||secs.find(s=>el&&s.contains(el))||secs[0];
+    secs.forEach(s=>s.hidden=s!==sec);tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+sec.id));
+    const on=tabs.find(t=>t.classList.contains('on'));if(on&&on.parentElement.scrollWidth>on.parentElement.clientWidth)on.parentElement.scrollTo({left:on.offsetLeft-20});
+    if(el&&el!==sec)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);
+    else if(scroll){const top=bar.getBoundingClientRect().top+scrollY;if(scrollY>top)scrollTo({top,behavior:'auto'})}
+    if(window.speechSynthesis&&speechSynthesis.speaking)speechSynthesis.cancel()}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id&&document.getElementById(id);if(!el)return;
+    if(secs.includes(el)||secs.some(s=>s.contains(el))){e.preventDefault();history.replaceState(null,'','#'+id);show(secs.includes(el)?id:null,secs.includes(el)?null:el,true)}});
+  const h=location.hash.slice(1),he=h&&document.getElementById(h);show(he&&secs.includes(he)?h:null,he&&!secs.includes(he)?he:null,false);
+})();
+// generic self-correcting multiple choice: items [{q, opts:[...], a:index, why}]
+function quiz(el,items,scoreEl){
+  let done=0,right=0;
+  el.innerHTML=items.map((it,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${it.q}</p><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('');
+  const paint=()=>{if(scoreEl)scoreEl.textContent=`${right} / ${items.length}`};paint();
+  el.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.closest('.q');if(box.dataset.done)return;
+    const it=items[+box.dataset.i],j=+b.dataset.j;box.dataset.done=1;done++;
+    box.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k===it.a)o.classList.add('ok')});
+    if(j===it.a){right++;box.querySelector('.why').innerHTML='✅ '+it.why}else{b.classList.add('ko');box.querySelector('.why').innerHTML='❌ '+it.why}
+    box.querySelector('.why').hidden=false;paint()});
+  return()=>{const f=el.cloneNode(false);el.replaceWith(f);return quiz(f,items,scoreEl)};
+}
+
+// Speaking studio: studio(hostId,{prompts:[[emoji,text]],plan:[labels],check:[items],secs})
+function studio(id,o){
+  const host=$(id);let pi=-1,left=o.secs||60,tid=null;
+  host.innerHTML=`<div class="studio"><div style="display:grid;gap:14px"><div class="prompt"><span class="em" data-em></span><div><div class="pq" data-pq></div><button type="button" class="btn btn-primary" data-new style="margin-top:12px">New task →</button></div></div>
+  <div class="card"><h3>📝 Plan with keywords</h3><p class="note" style="margin-bottom:8px">Keywords only, not a script.</p>${o.plan.map((l,i)=>`<label style="font-weight:700;font-size:14.5px;display:block;margin-top:8px">${l}<textarea class="notes" data-note="${i}"></textarea></label>`).join('')}</div></div>
+  <div style="display:grid;gap:14px;align-content:start"><div class="card tbox"><h3>⏱️ Speak for ${Math.round((o.secs||60)/60*10)/10===1?'one minute':(o.secs||60)+' seconds'}</h3><div class="t" data-t></div><div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-primary" data-go>▶ Start</button><button type="button" class="btn btn-secondary" data-reset>↺</button></div></div>
+  <div class="card"><h3>✅ Check yourself</h3><ul class="checklist">${o.check.map(c=>`<li><label><input type="checkbox"><span>${c}</span></label></li>`).join('')}</ul></div></div></div>`;
+  const q=s=>host.querySelector(s);
+  const paint=()=>{q('[data-t]').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;q('[data-t]').classList.toggle('low',left<=10)};
+  const reset=()=>{clearInterval(tid);tid=null;left=o.secs||60;q('[data-go]').textContent='▶ Start';paint()};
+  const next=()=>{let j;do{j=Math.floor(Math.random()*o.prompts.length)}while(j===pi&&o.prompts.length>1);pi=j;q('[data-em]').textContent=o.prompts[j][0];q('[data-pq]').textContent=o.prompts[j][1];host.querySelectorAll('[data-note]').forEach(t=>t.value='');host.querySelectorAll('.checklist input').forEach(c=>c.checked=false);reset()};
+  q('[data-new]').onclick=next;q('[data-reset]').onclick=reset;
+  q('[data-go]').onclick=()=>{if(tid){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Resume';return}if(left<=0)left=o.secs||60;q('[data-go]').textContent='⏸ Pause';tid=setInterval(()=>{left--;paint();if(left<=0){clearInterval(tid);tid=null;q('[data-go]').textContent='▶ Again';try{const a=new AudioContext(),os=a.createOscillator(),g=a.createGain();os.connect(g);g.connect(a.destination);g.gain.value=.15;os.frequency.value=700;os.start();os.stop(a.currentTime+.4)}catch(e){}}},1000)};
+  next();
+}
+// Model answers with highlights and a listen button
+function models(id,list){$(id).innerHTML=list.map((m,i)=>`<div class="model"><div class="mh"><div><div class="kicker">${m.k}</div><h3 style="margin:2px 0 0">${m.t}</h3></div><button type="button" class="btn btn-secondary" data-ml="${i}" style="flex:none">🔊 Listen</button></div><p id="mt${i}">${m.p}</p>${m.leg?`<div class="legend">${m.leg}</div>`:''}</div>`).join('');
+  $(id).addEventListener('click',e=>{const b=e.target.closest('[data-ml]');if(b)speak($('mt'+b.dataset.ml).textContent,b)})}
+// Phrase cards: phrases(id,[[emoji,title,[[en,es,note?]]]])
+function phrases(id,groups){$(id).innerHTML=groups.map(([e,t,l])=>`<div class="card"><h3><span>${e}</span>${t}</h3><ul>${l.map(([en,es,n])=>`<li><span class="en">${en}</span><span class="es">${es}</span>${n?`<span class="note">${n}</span>`:''}${sayBtn(en.replace(/<[^>]+>/g,''))}</li>`).join('')}</ul></div>`).join('')}
+// Put steps in order: order(id,steps[]) shows shuffled list with up/down buttons
+function orderTask(id,steps,title){const host=$(id);let cur;
+  const shuffleIdx=()=>{let a;do{a=steps.map((_,i)=>i).sort(()=>Math.random()-.5)}while(a.every((v,i)=>v===i));return a};
+  const draw=(checked)=>{host.innerHTML=`<h3>${title}</h3><div class="order">${cur.map((s,k)=>`<div class="it ${checked?(s===k?'ok':'ko'):''}"><span class="num">${k+1}</span><span class="mv"><button type="button" data-up="${k}" aria-label="Move up">▲</button><button type="button" data-dn="${k}" aria-label="Move down">▼</button></span><span>${steps[s]}</span></div>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" data-chk>Check order</button><button type="button" class="btn btn-secondary" data-sh>🔀 Shuffle again</button><span class="note" data-msg style="align-self:center"></span></div>`;
+    if(checked){const ok=cur.filter((s,k)=>s===k).length;host.querySelector('[data-msg]').textContent=ok===steps.length?'✅ Perfect order!':`${ok} / ${steps.length} in the right place. Move the red ones.`}};
+  cur=shuffleIdx();draw(false);
+  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.up!==undefined){const k=+b.dataset.up;if(k>0){[cur[k-1],cur[k]]=[cur[k],cur[k-1]];draw(false)}}
+    else if(b.dataset.dn!==undefined){const k=+b.dataset.dn;if(k<cur.length-1){[cur[k+1],cur[k]]=[cur[k],cur[k+1]];draw(false)}}
+    else if(b.dataset.chk!==undefined)draw(true);else if(b.dataset.sh!==undefined){cur=shuffleIdx();draw(false)}})}
+
+// ---- Map ----
+const S=[{n:'North Road',d:'M0 110H900',l:[30,95]},{n:'High Street',d:'M0 280H900',l:[30,265]},{n:'River Road',d:'M0 450H900',l:[30,435]},{n:'Station Road',d:'M160 0V560',l:[168,30],v:1},{n:'Mill Lane',d:'M380 0V560',l:[388,30],v:1},{n:'Church Street',d:'M600 0V560',l:[608,30],v:1},{n:'Park Road',d:'M800 0V560',l:[808,30],v:1}];
+const P={station:['🚉','Station',30,480,110,64,'#c9d8f5'],bank:['🏦','Bank',190,302,80,60,'#ffe6a6'],post:['📮','Post office',285,302,80,60,'#ffd2c2'],cafe:['☕','Café',190,198,80,60,'#f3dccb'],police:['🚓','Police',40,140,90,64,'#c9d8f5'],supermarket:['🛒','Supermarket',200,20,150,62,'#d8efcf'],cinema:['🎬','Cinema',420,20,140,62,'#e9d7f3'],library:['📚','Library',415,198,150,60,'#cfe9e6'],museum:['🏛️','Museum',415,302,150,60,'#f5e1c8'],church:['⛪','Church',640,140,120,90,'#efe7e2'],hospital:['🏥','Hospital',830,20,64,70,'#ffd6d6'],hotel:['🏨','Hotel',825,150,70,90,'#e0e7ff'],park:['🌳','Park',630,305,150,120,'#bfe6b6'],school:['🏫','School',415,472,150,62,'#fff0b3'],pharmacy:['💊','Pharmacy',640,472,120,62,'#d4f0e8']};
+const START=[160,530];
+function drawMap(svg){let h=`<rect width="900" height="560" fill="#f6f1ea"/>`;
+  S.forEach(s=>{h+=`<path class="st" d="${s.d}"/><path class="stc" d="${s.d}"/>`});
+  h+=`<circle cx="600" cy="280" r="34" fill="#d9d2cc"/><circle cx="600" cy="280" r="16" fill="#9fd08f" stroke="#fff" stroke-width="3"/>`;
+  S.forEach(s=>{h+=s.v?`<text class="sn" x="${s.l[0]}" y="${s.l[1]}" transform="rotate(90 ${s.l[0]} ${s.l[1]})">${s.n.toUpperCase()}</text>`:`<text class="sn" x="${s.l[0]}" y="${s.l[1]}">${s.n.toUpperCase()}</text>`});
+  for(const[k,[e,n,x,y,w,hh,c]]of Object.entries(P))h+=`<g class="bl" data-p="${k}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"/><text class="e" x="${x+w/2}" y="${y+hh/2}">${e}</text><text x="${x+w/2}" y="${y+hh/2+20}">${n}</text></g>`;
+  h+=`<g transform="translate(${START[0]},${START[1]})"><circle r="14" fill="#ff5a3c" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14">📍</text><text x="22" y="5" font-size="13" font-weight="800" font-family="Lexend,sans-serif">YOU ARE HERE</text></g><path class="route" d="" display="none"/>`;
+  svg.innerHTML=h}
+function showRoute(svg,pts,dest){const r=svg.querySelector('.route');const d='M'+[START,...pts].map(p=>p.join(' ')).join('L');r.setAttribute('d',d);r.removeAttribute('display');const len=r.getTotalLength();r.style.setProperty('--len',len);r.style.strokeDasharray=len;r.classList.remove('anim');void r.getBBox();r.classList.add('anim');svg.querySelectorAll('.bl').forEach(b=>b.classList.toggle('hl',b.dataset.p===dest))}
+function clearRoute(svg){const r=svg.querySelector('.route');r.setAttribute('display','none');svg.querySelectorAll('.bl').forEach(b=>b.classList.remove('hl'))}
+['map0','map1','map2','map3'].forEach(id=>drawMap($(id)));
+// ---- Language ----
+const ARW=(p)=>`<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#fff1ec"/><path d="${p}" fill="none" stroke="#ff5a3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const IC=[[ARW('M35 58V14M22 27l13-13 13 13'),'go straight on','sigue recto'],[ARW('M42 58V36H18M28 26L18 36l10 10'),'turn left','gira a la izquierda'],[ARW('M28 58V36h24M42 26l10 10-10 10'),'turn right','gira a la derecha'],[ARW('M14 50h42M50 50V16M40 26l10-10 10 10'),'take the second left/right','toma la segunda a la izq./dcha.'],[ARW('M35 60V45M35 25a10 10 0 1 1 0 20a10 10 0 1 1 0-20M35 25V10'),'at the roundabout','en la rotonda'],[ARW('M10 35h50M35 10v50'),'at the crossroads','en el cruce'],[ARW('M14 35h42M46 25l10 10-10 10M20 18h14v10H20z'),'go past the bank','pasa el banco'],[ARW('M12 35h46M35 20v30'),'cross the road','cruza la calle']];
+$('icons').innerHTML=IC.map(([s,en,es])=>`<div class="card">${s}<b>${en}</b><span class="es">${es}</span>${sayBtn(en)}</div>`).join('');
+phrases('phr',[['🙋','Asking',[["Excuse me, how do I get to…?","Perdone, ¿cómo llego a…?"],["Is there a… near here?","¿Hay un/una… cerca de aquí?"],["Could you tell me the way to…?","¿Me podría indicar cómo ir a…?"],["Is it far from here?","¿Está lejos de aquí?"]]],['➡️','Movements',[["Go along / up / down… Street","Sigue por la calle…"],["Turn left / right into… Street","Gira a la izquierda / derecha por la calle…"],["Keep going until you reach…","Sigue hasta que llegues a…"],["At the roundabout, take the second exit.","En la rotonda, toma la segunda salida."],["Go to the end of the road.","Ve hasta el final de la calle."]]],['🎯','Where is it?',[["It's on your left / right.","Está a tu izquierda / derecha."],["It's opposite / next to / behind…","Está enfrente de / al lado de / detrás de…"],["It's on the corner of… and…","Está en la esquina de… con…"],["It's between… and…","Está entre… y…"],["You can't miss it!","¡No tiene pérdida!"]]],['⏱️','Distance',[["It's about a five-minute walk.","Está a unos cinco minutos andando."],["It's not far. / It's a bit far.","No está lejos. / Está un poco lejos."],["You'd better take a taxi / the bus.","Mejor coge un taxi / el autobús."]]]]);
+// ---- Model ----
+const R={library:[[160,280],[480,280]],bank:[[160,280],[230,280]],cafe:[[160,280],[230,280]],museum:[[160,280],[490,280]],park:[[160,280],[600,280],[600,365]],cinema:[[160,280],[160,110],[490,110]],school:[[160,450],[490,450]],hospital:[[160,280],[600,280],[600,110],[860,110]],hotel:[[160,450],[800,450],[800,195]],pharmacy:[[160,450],[700,450]],police:[[160,280],[160,172]],church:[[160,280],[600,280],[600,185]],post:[[160,280],[325,280]],supermarket:[[160,280],[160,110],[275,110]]};
+$('mshow').onclick=()=>showRoute($('map1'),R.library,'library');
+$('mlisten').addEventListener('click',function(){speak($('mtext').textContent,this)});
+// ---- Practice ----
+const DQ=[
+['bank','Go straight up Station Road. At the crossroads, turn right into High Street. It\'s on your right, on the corner.',['bank','cafe','police']],
+['police','Go straight up Station Road and cross High Street. Keep going for a few metres. It\'s on your left.',['police','cafe','supermarket']],
+['school','Take the first right into River Road. Go straight on and cross Mill Lane. It\'s on your right.',['pharmacy','school','museum']],
+['park','Go up Station Road and turn right into High Street. Go straight on until you reach the roundabout. Turn right into Church Street. It\'s on your left.',['park','church','museum']],
+['cinema','Go up Station Road, cross High Street and keep going until you reach North Road. Turn right. Go past the supermarket and cross Mill Lane. It\'s on your left.',['library','cinema','hospital']],
+['hotel','Take the first right into River Road. Go to the end of the road and turn left into Park Road. Go past the park and cross High Street. It\'s on your right.',['hotel','church','hospital']],
+['cafe','Go up Station Road and turn right into High Street. It\'s on your left, opposite the bank.',['post','cafe','bank']],
+['hospital','Go up Station Road and turn right into High Street. At the roundabout, turn left into Church Street. At the end, turn right into North Road. Cross Park Road. It\'s on your left.',['cinema','hotel','hospital']],
+['pharmacy','Take the first right into River Road. Go past the school and cross Church Street. It\'s on your right.',['pharmacy','park','school']],
+['museum','Go up Station Road and turn right into High Street. Go past the post office and cross Mill Lane. It\'s on your right, opposite the library.',['library','museum','church']]];
+let di=0,dscore=0;
+function drawQ(){const [dest,txt,opts]=DQ[di];$('dnum').textContent=`Route ${di+1} / ${DQ.length}`;$('dtext').textContent=txt;$('dopts').innerHTML=opts.map(o=>`<button type="button" data-o="${o}">${P[o][0]} ${P[o][1]}</button>`).join('');$('dmsg').textContent='';$('dnext').hidden=true;clearRoute($('map2'))}
+$('dopts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||$('dnext').hidden===false)return;const [dest]=DQ[di];const ok=b.dataset.o===dest;$('dopts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.o===dest)x.classList.add('ok')});if(!ok)b.classList.add('ko');else dscore++;$('dscore').textContent=dscore;$('dmsg').textContent=ok?'✅ Correct! Look at the route on the map.':`❌ It's the ${P[dest][1].toLowerCase()}. Look at the route on the map.`;showRoute($('map2'),R[dest],dest);$('dnext').hidden=false;$('dnext').textContent=di<DQ.length-1?'Next route →':'Start again ↺'});
+$('dnext').onclick=()=>{if(di<DQ.length-1)di++;else{di=0;dscore=0;$('dscore').textContent=0}drawQ()};drawQ();
+const QZ=[{q:'Turn left ___ Mill Lane.',opts:['into','in','at'],a:0,why:'<i>turn left / right into</i> + street.'},{q:'The bank is ___ the corner.',opts:['in','on','at'],a:1,why:'<i>on the corner</i> (of a street).'},{q:'The café is ___ the bank.',opts:['opposite','in front','across'],a:0,why:'<i>opposite</i> = enfrente de. <i>In front of</i> needs <i>of</i>.'},{q:'Go ___ the post office and keep going.',opts:['pass','past','passed'],a:1,why:'<i>go past</i> (preposition). <i>Pass</i> is a verb: <i>pass the post office</i>.'},{q:'___ the roundabout, take the second exit.',opts:['In','On','At'],a:2,why:'<i>at the roundabout / at the crossroads / at the traffic lights</i>.'},{q:'Keep going ___ you reach the river.',opts:['until','to','for'],a:0,why:'<i>until</i> + clause.'},{q:'It\'s about ten minutes ___ foot.',opts:['by','on','with'],a:1,why:'<i>on foot</i>, but <i>by car / by bus</i>.'},{q:'It\'s a ten-minute ___.',opts:['walk','walking','walks'],a:0,why:'<i>a ten-minute walk</i>: <i>minute</i> has no -s here.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+// ---- Speaking ----
+const SP=[['museum','Go up Station Road and turn right into High Street. Go past the bank and the post office, and cross Mill Lane. The museum is on your right, opposite the library.'],['church','Go up Station Road and turn right into High Street. Go straight on until you reach the roundabout and turn left into Church Street. The church is on your right, just after the roundabout.'],['supermarket','Go straight up Station Road, cross High Street and keep going until you reach North Road. Turn right. The supermarket is on your left.'],['post','Go up Station Road and turn right into High Street. Go past the bank. The post office is on your right, next to the bank.'],['hospital','Go up Station Road and turn right into High Street. At the roundabout, turn left into Church Street. At the end of the street, turn right into North Road and cross Park Road. The hospital is on your left.'],['pharmacy','Take the first right into River Road. Go straight on, past the school, and cross Church Street. The pharmacy is on your right.']];
+let spi=-1;function newS(){let j;do{j=Math.floor(Math.random()*SP.length)}while(j===spi);spi=j;const d=SP[j][0];$('sem').textContent=P[d][0];$('sq').textContent=`A visitor at the station asks you: “How do I get to the ${P[d][1].toLowerCase()}?”`;$('smodel').hidden=true;clearRoute($('map3'));$('map3').querySelectorAll('.bl').forEach(b=>b.classList.toggle('hl',b.dataset.p===d))}
+$('snew').onclick=newS;$('sshow').onclick=()=>{$('smodel').textContent=SP[spi][1];$('smodel').hidden=false;showRoute($('map3'),R[SP[spi][0]],SP[spi][0])};newS();
+</script>
+</body>
+</html>

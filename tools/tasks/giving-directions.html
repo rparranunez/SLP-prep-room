@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving directions · SLP Prep Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*COMMON_CSS*/
+/*TASK_CSS*/
+.mapwrap{background:var(--color-bg);border:1px solid var(--line);border-radius:20px;padding:10px}
+.map{width:100%;height:auto;display:block}
+.map .st{stroke:#d9d2cc;stroke-width:34;stroke-linecap:square;fill:none}
+.map .stc{stroke:#fff;stroke-width:2;stroke-dasharray:10 10;fill:none}
+.map .sn{font:700 13px Lexend,sans-serif;fill:#6b6170;letter-spacing:.04em}
+.map .bl rect{rx:10;stroke:#22192f;stroke-width:2}
+.map .bl text{font:700 12.5px Lexend,sans-serif;fill:#22192f;text-anchor:middle}
+.map .bl .e{font-size:22px}
+.map .bl.hl rect{stroke:#ff5a3c;stroke-width:5}
+.map .route{fill:none;stroke:#ff5a3c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 0}
+.map .route.anim{animation:draw 2.2s ease-out forwards}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.dq{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.dq{grid-template-columns:1fr}}
+.dcard{background:var(--color-bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.dtext{font-size:18px;line-height:1.7;background:var(--color-surface);border-radius:14px;padding:14px 16px;margin:8px 0 14px}
+.dopts{display:flex;flex-wrap:wrap;gap:8px}
+.dopts button{font:inherit;font-weight:700;border-radius:12px;border:1.5px solid var(--color-neutral-400);background:var(--color-bg);padding:8px 12px;font-size:15.5px}
+.dopts button.ok{background:var(--teal-100);border-color:var(--teal);color:var(--teal)}
+.dopts button.ko{background:var(--color-accent-100);border-color:var(--color-accent);color:var(--color-accent-700);text-decoration:line-through}
+.dmsg{margin-top:10px;font-weight:700;min-height:24px}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.icons .card{text-align:center;padding:14px}
+.icons svg{width:70px;height:70px;display:block;margin:0 auto 6px}
+.icons b{display:block}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><span class="bigem" aria-hidden="true">🗺️</span><div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Giving directions</h1><p>How do I get to…? Follow routes on an interactive map and learn to give clear directions · SLP 2</p></div></div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow">
+  <a class="tab on" href="#task">🎯 The task</a>
+  <a class="tab" href="#language">💬 Language</a>
+  <a class="tab" href="#models">🎧 Model</a>
+  <a class="tab" href="#practice">✅ Follow the route</a>
+  <a class="tab" href="#speak">🎙️ Your turn</a>
+</div></nav>
+<main class="wrap">
+<section class="sec" id="task">
+  <div class="shead"><span class="bignum">01</span><div><h2 class="h2">The task</h2><p class="intro">You may have to explain how to get from one place to another, using a map or a place you know. The key is <b>clear steps, landmarks and prepositions of place</b>.</p></div></div>
+  <div class="where">
+    <div class="card"><span class="em">🎙️</span><div><b>Speaking</b><i>“How do I get from the station to the museum?”</i> or <i>“Explain how to get to your house.”</i><br><span class="freq mid">Sometimes</span></div></div>
+    <div class="card"><span class="em">✉️</span><div><b>Writing</b>An informal email inviting a friend and explaining how to get to your place.<br><span class="freq mid">Sometimes</span></div></div>
+  </div>
+  <h3 style="margin-top:22px">Clear directions in four steps</h3>
+  <div class="steps">
+    <div><span class="n">📍</span><b>Start point</b><span>From the station, …</span></div>
+    <div><span class="n">➡️</span><b>Movements</b><span>Go straight on, turn left…</span></div>
+    <div><span class="n">🏛️</span><b>Landmarks</b><span>Go past the bank…</span></div>
+    <div><span class="n">🎯</span><b>Destination</b><span>It's on your right, opposite…</span></div>
+  </div>
+  <h3 style="margin-top:22px">The map we'll use</h3>
+  <div class="mapwrap"><svg class="map" id="map0" viewBox="0 0 900 560" role="img" aria-label="Town map"></svg></div>
+</section>
+
+<section class="sec" id="language">
+  <div class="shead"><span class="bignum">02</span><div><h2 class="h2">Useful language</h2><p class="intro">Movements, landmarks and where the place is.</p></div></div>
+  <div class="icons" id="icons"></div>
+  <h3 style="margin-top:22px">Phrases</h3>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="sec" id="models">
+  <div class="shead"><span class="bignum">03</span><div><h2 class="h2">Model</h2><p class="intro">Directions from the station to the library. Press <b>Show the route</b> to see it on the map.</p></div></div>
+  <div class="dq"><div class="mapwrap"><svg class="map" id="map1" viewBox="0 0 900 560" role="img" aria-label="Town map with route"></svg></div>
+  <div class="dcard"><div class="kicker">Excuse me, how do I get to the library?</div><p class="dtext" id="mtext">Sure! <b>From the station</b>, <b>go straight up</b> Station Road. <b>At the crossroads</b>, <b>turn right</b> into High Street. <b>Go past</b> the bank and the post office, and <b>cross</b> Mill Lane. The library is <b>on your left</b>, <b>opposite</b> the museum. You can't miss it! It's about a five-minute walk.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary" id="mshow">🧭 Show the route</button><button type="button" class="btn btn-secondary" id="mlisten">🔊 Listen</button></div></div></div>
+</section>
+
+<section class="sec" id="practice">
+  <div class="shead"><span class="bignum">04</span><div><h2 class="h2">Follow the route</h2><p class="intro">You are at the station (📍). Read the directions and choose the destination. Then you'll see the route on the map.</p></div></div>
+  <div class="dq"><div class="mapwrap"><svg class="map" id="map2" viewBox="0 0 900 560" role="img" aria-label="Town map for practice"></svg></div>
+  <div class="dcard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="kicker" id="dnum"></span><span class="score">Score: <span id="dscore">0</span></span></div><p class="dtext" id="dtext"></p><div class="dopts" id="dopts"></div><div class="dmsg" id="dmsg"></div><button type="button" class="btn btn-primary" id="dnext" style="margin-top:10px" hidden>Next →</button></div></div>
+  <h3 style="margin-top:24px">Grammar check</h3>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="score">Score: <span id="qscore"></span></span><button type="button" class="btn btn-secondary" id="qreset" style="min-height:38px">↺ Try again</button></div>
+  <div class="grid" id="quiz"></div>
+</section>
+
+<section class="sec" id="speak">
+  <div class="shead"><span class="bignum">05</span><div><h2 class="h2">Your turn</h2><p class="intro">Get a destination, plan the route on the map, then give the directions out loud. Check your answer with the model route.</p></div></div>
+  <div class="dq"><div class="mapwrap"><svg class="map" id="map3" viewBox="0 0 900 560" role="img" aria-label="Town map for speaking"></svg></div>
+  <div class="dcard"><div class="prompt" style="padding:14px"><span class="em" id="sem">🎯</span><div class="pq" id="sq"></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn btn-primary" id="snew">New destination →</button><button type="button" class="btn btn-secondary" id="sshow">👀 Show a model answer</button></div>
+  <p class="dtext" id="smodel" hidden></p>
+  <div class="card" style="margin-top:12px"><h3>✅ Check yourself</h3><ul class="checklist"><li><label><input type="checkbox"><span>I said where to start.</span></label></li><li><label><input type="checkbox"><span>I used <i>go straight on / turn left / turn right</i>.</span></label></li><li><label><input type="checkbox"><span>I mentioned at least two landmarks.</span></label></li><li><label><input type="checkbox"><span>I said exactly where the place is (on your left, opposite…).</span></label></li></ul></div></div></div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>SLP Prep Room · Speaking · The town on the map is invented.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong></span></div></footer>
+<script>
+/*COMMON_JS*/
+/*TASK_JS*/
+// ---- Map ----
+const S=[{n:'North Road',d:'M0 110H900',l:[30,95]},{n:'High Street',d:'M0 280H900',l:[30,265]},{n:'River Road',d:'M0 450H900',l:[30,435]},{n:'Station Road',d:'M160 0V560',l:[168,30],v:1},{n:'Mill Lane',d:'M380 0V560',l:[388,30],v:1},{n:'Church Street',d:'M600 0V560',l:[608,30],v:1},{n:'Park Road',d:'M800 0V560',l:[808,30],v:1}];
+const P={station:['🚉','Station',30,480,110,64,'#c9d8f5'],bank:['🏦','Bank',190,302,80,60,'#ffe6a6'],post:['📮','Post office',285,302,80,60,'#ffd2c2'],cafe:['☕','Café',190,198,80,60,'#f3dccb'],police:['🚓','Police',40,140,90,64,'#c9d8f5'],supermarket:['🛒','Supermarket',200,20,150,62,'#d8efcf'],cinema:['🎬','Cinema',420,20,140,62,'#e9d7f3'],library:['📚','Library',415,198,150,60,'#cfe9e6'],museum:['🏛️','Museum',415,302,150,60,'#f5e1c8'],church:['⛪','Church',640,140,120,90,'#efe7e2'],hospital:['🏥','Hospital',830,20,64,70,'#ffd6d6'],hotel:['🏨','Hotel',825,150,70,90,'#e0e7ff'],park:['🌳','Park',630,305,150,120,'#bfe6b6'],school:['🏫','School',415,472,150,62,'#fff0b3'],pharmacy:['💊','Pharmacy',640,472,120,62,'#d4f0e8']};
+const START=[160,530];
+function drawMap(svg){let h=`<rect width="900" height="560" fill="#f6f1ea"/>`;
+  S.forEach(s=>{h+=`<path class="st" d="${s.d}"/><path class="stc" d="${s.d}"/>`});
+  h+=`<circle cx="600" cy="280" r="34" fill="#d9d2cc"/><circle cx="600" cy="280" r="16" fill="#9fd08f" stroke="#fff" stroke-width="3"/>`;
+  S.forEach(s=>{h+=s.v?`<text class="sn" x="${s.l[0]}" y="${s.l[1]}" transform="rotate(90 ${s.l[0]} ${s.l[1]})">${s.n.toUpperCase()}</text>`:`<text class="sn" x="${s.l[0]}" y="${s.l[1]}">${s.n.toUpperCase()}</text>`});
+  for(const[k,[e,n,x,y,w,hh,c]]of Object.entries(P))h+=`<g class="bl" data-p="${k}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${c}"/><text class="e" x="${x+w/2}" y="${y+hh/2}">${e}</text><text x="${x+w/2}" y="${y+hh/2+20}">${n}</text></g>`;
+  h+=`<g transform="translate(${START[0]},${START[1]})"><circle r="14" fill="#ff5a3c" stroke="#fff" stroke-width="3"/><text y="5" text-anchor="middle" font-size="14">📍</text><text x="22" y="5" font-size="13" font-weight="800" font-family="Lexend,sans-serif">YOU ARE HERE</text></g><path class="route" d="" display="none"/>`;
+  svg.innerHTML=h}
+function showRoute(svg,pts,dest){const r=svg.querySelector('.route');const d='M'+[START,...pts].map(p=>p.join(' ')).join('L');r.setAttribute('d',d);r.removeAttribute('display');const len=r.getTotalLength();r.style.setProperty('--len',len);r.style.strokeDasharray=len;r.classList.remove('anim');void r.getBBox();r.classList.add('anim');svg.querySelectorAll('.bl').forEach(b=>b.classList.toggle('hl',b.dataset.p===dest))}
+function clearRoute(svg){const r=svg.querySelector('.route');r.setAttribute('display','none');svg.querySelectorAll('.bl').forEach(b=>b.classList.remove('hl'))}
+['map0','map1','map2','map3'].forEach(id=>drawMap($(id)));
+// ---- Language ----
+const ARW=(p)=>`<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="33" fill="#fff1ec"/><path d="${p}" fill="none" stroke="#ff5a3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const IC=[[ARW('M35 58V14M22 27l13-13 13 13'),'go straight on','sigue recto'],[ARW('M42 58V36H18M28 26L18 36l10 10'),'turn left','gira a la izquierda'],[ARW('M28 58V36h24M42 26l10 10-10 10'),'turn right','gira a la derecha'],[ARW('M14 50h42M50 50V16M40 26l10-10 10 10'),'take the second left/right','toma la segunda a la izq./dcha.'],[ARW('M35 60V45M35 25a10 10 0 1 1 0 20a10 10 0 1 1 0-20M35 25V10'),'at the roundabout','en la rotonda'],[ARW('M10 35h50M35 10v50'),'at the crossroads','en el cruce'],[ARW('M14 35h42M46 25l10 10-10 10M20 18h14v10H20z'),'go past the bank','pasa el banco'],[ARW('M12 35h46M35 20v30'),'cross the road','cruza la calle']];
+$('icons').innerHTML=IC.map(([s,en,es])=>`<div class="card">${s}<b>${en}</b><span class="es">${es}</span>${sayBtn(en)}</div>`).join('');
+phrases('phr',[['🙋','Asking',[["Excuse me, how do I get to…?","Perdone, ¿cómo llego a…?"],["Is there a… near here?","¿Hay un/una… cerca de aquí?"],["Could you tell me the way to…?","¿Me podría indicar cómo ir a…?"],["Is it far from here?","¿Está lejos de aquí?"]]],['➡️','Movements',[["Go along / up / down… Street","Sigue por la calle…"],["Turn left / right into… Street","Gira a la izquierda / derecha por la calle…"],["Keep going until you reach…","Sigue hasta que llegues a…"],["At the roundabout, take the second exit.","En la rotonda, toma la segunda salida."],["Go to the end of the road.","Ve hasta el final de la calle."]]],['🎯','Where is it?',[["It's on your left / right.","Está a tu izquierda / derecha."],["It's opposite / next to / behind…","Está enfrente de / al lado de / detrás de…"],["It's on the corner of… and…","Está en la esquina de… con…"],["It's between… and…","Está entre… y…"],["You can't miss it!","¡No tiene pérdida!"]]],['⏱️','Distance',[["It's about a five-minute walk.","Está a unos cinco minutos andando."],["It's not far. / It's a bit far.","No está lejos. / Está un poco lejos."],["You'd better take a taxi / the bus.","Mejor coge un taxi / el autobús."]]]]);
+// ---- Model ----
+const R={library:[[160,280],[480,280]],bank:[[160,280],[230,280]],cafe:[[160,280],[230,280]],museum:[[160,280],[490,280]],park:[[160,280],[600,280],[600,365]],cinema:[[160,280],[160,110],[490,110]],school:[[160,450],[490,450]],hospital:[[160,280],[600,280],[600,110],[860,110]],hotel:[[160,450],[800,450],[800,195]],pharmacy:[[160,450],[700,450]],police:[[160,280],[160,172]],church:[[160,280],[600,280],[600,185]],post:[[160,280],[325,280]],supermarket:[[160,280],[160,110],[275,110]]};
+$('mshow').onclick=()=>showRoute($('map1'),R.library,'library');
+$('mlisten').addEventListener('click',function(){speak($('mtext').textContent,this)});
+// ---- Practice ----
+const DQ=[
+['bank','Go straight up Station Road. At the crossroads, turn right into High Street. It\'s on your right, on the corner.',['bank','cafe','police']],
+['police','Go straight up Station Road and cross High Street. Keep going for a few metres. It\'s on your left.',['police','cafe','supermarket']],
+['school','Take the first right into River Road. Go straight on and cross Mill Lane. It\'s on your right.',['pharmacy','school','museum']],
+['park','Go up Station Road and turn right into High Street. Go straight on until you reach the roundabout. Turn right into Church Street. It\'s on your left.',['park','church','museum']],
+['cinema','Go up Station Road, cross High Street and keep going until you reach North Road. Turn right. Go past the supermarket and cross Mill Lane. It\'s on your left.',['library','cinema','hospital']],
+['hotel','Take the first right into River Road. Go to the end of the road and turn left into Park Road. Go past the park and cross High Street. It\'s on your right.',['hotel','church','hospital']],
+['cafe','Go up Station Road and turn right into High Street. It\'s on your left, opposite the bank.',['post','cafe','bank']],
+['hospital','Go up Station Road and turn right into High Street. At the roundabout, turn left into Church Street. At the end, turn right into North Road. Cross Park Road. It\'s on your left.',['cinema','hotel','hospital']],
+['pharmacy','Take the first right into River Road. Go past the school and cross Church Street. It\'s on your right.',['pharmacy','park','school']],
+['museum','Go up Station Road and turn right into High Street. Go past the post office and cross Mill Lane. It\'s on your right, opposite the library.',['library','museum','church']]];
+let di=0,dscore=0;
+function drawQ(){const [dest,txt,opts]=DQ[di];$('dnum').textContent=`Route ${di+1} / ${DQ.length}`;$('dtext').textContent=txt;$('dopts').innerHTML=opts.map(o=>`<button type="button" data-o="${o}">${P[o][0]} ${P[o][1]}</button>`).join('');$('dmsg').textContent='';$('dnext').hidden=true;clearRoute($('map2'))}
+$('dopts').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||$('dnext').hidden===false)return;const [dest]=DQ[di];const ok=b.dataset.o===dest;$('dopts').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.o===dest)x.classList.add('ok')});if(!ok)b.classList.add('ko');else dscore++;$('dscore').textContent=dscore;$('dmsg').textContent=ok?'✅ Correct! Look at the route on the map.':`❌ It's the ${P[dest][1].toLowerCase()}. Look at the route on the map.`;showRoute($('map2'),R[dest],dest);$('dnext').hidden=false;$('dnext').textContent=di<DQ.length-1?'Next route →':'Start again ↺'});
+$('dnext').onclick=()=>{if(di<DQ.length-1)di++;else{di=0;dscore=0;$('dscore').textContent=0}drawQ()};drawQ();
+const QZ=[{q:'Turn left ___ Mill Lane.',opts:['into','in','at'],a:0,why:'<i>turn left / right into</i> + street.'},{q:'The bank is ___ the corner.',opts:['in','on','at'],a:1,why:'<i>on the corner</i> (of a street).'},{q:'The café is ___ the bank.',opts:['opposite','in front','across'],a:0,why:'<i>opposite</i> = enfrente de. <i>In front of</i> needs <i>of</i>.'},{q:'Go ___ the post office and keep going.',opts:['pass','past','passed'],a:1,why:'<i>go past</i> (preposition). <i>Pass</i> is a verb: <i>pass the post office</i>.'},{q:'___ the roundabout, take the second exit.',opts:['In','On','At'],a:2,why:'<i>at the roundabout / at the crossroads / at the traffic lights</i>.'},{q:'Keep going ___ you reach the river.',opts:['until','to','for'],a:0,why:'<i>until</i> + clause.'},{q:'It\'s about ten minutes ___ foot.',opts:['by','on','with'],a:1,why:'<i>on foot</i>, but <i>by car / by bus</i>.'},{q:'It\'s a ten-minute ___.',opts:['walk','walking','walks'],a:0,why:'<i>a ten-minute walk</i>: <i>minute</i> has no -s here.'}];
+let qreset=quiz($('quiz'),QZ,$('qscore'));$('qreset').onclick=()=>{qreset=qreset()};
+// ---- Speaking ----
+const SP=[['museum','Go up Station Road and turn right into High Street. Go past the bank and the post office, and cross Mill Lane. The museum is on your right, opposite the library.'],['church','Go up Station Road and turn right into High Street. Go straight on until you reach the roundabout and turn left into Church Street. The church is on your right, just after the roundabout.'],['supermarket','Go straight up Station Road, cross High Street and keep going until you reach North Road. Turn right. The supermarket is on your left.'],['post','Go up Station Road and turn right into High Street. Go past the bank. The post office is on your right, next to the bank.'],['hospital','Go up Station Road and turn right into High Street. At the roundabout, turn left into Church Street. At the end of the street, turn right into North Road and cross Park Road. The hospital is on your left.'],['pharmacy','Take the first right into River Road. Go straight on, past the school, and cross Church Street. The pharmacy is on your right.']];
+let spi=-1;function newS(){let j;do{j=Math.floor(Math.random()*SP.length)}while(j===spi);spi=j;const d=SP[j][0];$('sem').textContent=P[d][0];$('sq').textContent=`A visitor at the station asks you: “How do I get to the ${P[d][1].toLowerCase()}?”`;$('smodel').hidden=true;clearRoute($('map3'));$('map3').querySelectorAll('.bl').forEach(b=>b.classList.toggle('hl',b.dataset.p===d))}
+$('snew').onclick=newS;$('sshow').onclick=()=>{$('smodel').textContent=SP[spi][1];$('smodel').hidden=false;showRoute($('map3'),R[SP[spi][0]],SP[spi][0])};newS();
+</script>
+</body>
+</html>

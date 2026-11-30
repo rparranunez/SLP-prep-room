@@ -50,6 +50,7 @@ collections:
           - { label: "My material (material propio)", value: material }
           - { label: "Activity (actividad)", value: activity }
           - { label: "Link (enlace)", value: link }
+          - { label: "SLP task (tarea del examen)", value: task }
           - { label: "Blog post", value: blog }
       - label: "Nivel"
         name: level
