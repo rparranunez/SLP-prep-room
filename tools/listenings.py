@@ -5,7 +5,7 @@ css = (B/'common.css').read_text(); js = (B/'common.js').read_text()
 # script: list of (speaker 'p'|'r', [sentences]). Vocabulary: [[word|id]]
 LS = [
 dict(n=1, slug='world-cheese-awards', em='🧀', topic='Food & culture', title="The world's best cheese",
- fmt='Radio news · presenter and reporter', date='19 November 2026', audio='',
+ fmt='Radio news · presenter and reporter', date='19 November 2026', audio='/audio/listening-1-world-cheese-awards.mp3',
  names={'p':'Presenter','r':'Reporter'},
  sources=[('Euronews','https://www.euronews.com/2026/11/19/french-comte-crowned-worlds-best-at-the-2026-world-cheese-awards')],
  script=[
