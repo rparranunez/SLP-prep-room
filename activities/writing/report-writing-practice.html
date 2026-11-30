@@ -461,7 +461,7 @@ input.long{width:100%;margin-top:6px;text-align:left}
 
 <!-- LAB -->
 <section class="page-sec" id="sec-lab" data-page hidden>
-  <div class="shead"><span class="bignum">09</span><div><div class="kicker">Writing lab</div><h2 class="h2">Write your report</h2><p class="intro">Choose a task and write your report. The checklist updates as you write.</p></div></div>
+  <div class="shead"><span class="bignum">09</span><div><div class="kicker">Writing lab</div><h2 class="h2">Write your report</h2><p class="intro">Choose a task and write your report of about 200 words (180–220). The checklist updates as you write.</p></div></div>
   <div class="ltabs">
     <button class="on" data-task="man">Task A · Maneuvers</button>
     <button data-task="ob">Task B · Obesity</button>
@@ -734,9 +734,9 @@ const TASKS = {
     text:`Recientemente se ha producido un aumento de casos de obesidad en su unidad. Como responsable del departamento de educación física, su superior le ha pedido que escriba un informe mencionando algunas de las posibles causas de esa situación <b>(L1)</b> y proponiendo un plan para mejorar la salud del personal de la unidad <b>(L2)</b>.`,
     frame:`To: \nFrom: \nSubject: Obesity in the ACING\nDate: \n\nCONTEXT\nThe objective of this report is to \n\nPOSSIBLE CAUSES OF OBESITY\n\nACTION PLAN\nOur proposal is to \n\nCONCLUSION\n`,
     model:`<p><b>To:</b> Lt Col Martínez<br><b>From:</b> Sgt Pérez<br><b>Subject:</b> Obesity in the ACING<br><b>Date:</b> 9th January 2026</p>
-<p class="h">Context</p><p>The objective of this report is to explain some of the possible causes of the recent increase in obesity cases in the ACING and to propose solutions to improve the physical health of all the staff.</p>
-<p class="h">Possible causes of obesity</p><p>One of the possible causes of this situation is the food in the mess hall and the canteen. It has been noticed that vegetables are served only one day a week and fried food (like potatoes, meat or eggs) is served every day. Moreover, in the canteen, the options are just cakes, pizzas or sandwiches.</p><p>Furthermore, our department has seen a sharp decrease in the number of people who do sport in the mornings, probably due to maneuvers or classes.</p>
-<p class="h">Action plan</p><p>Our proposal is to change the menus in the mess hall to include more vegetables, less fried food and food that helps with recovery from exercise, such as fresh food with protein, carbohydrates and vitamins. In the canteen, healthy options should also be on offer, such as fruit and vegetable sandwiches.</p><p>Moreover, the different departments should include one hour of compulsory sport for all staff in the mornings, alternating between cardio and strength sessions.</p>
+<p class="h">Context</p><p>The objective of this report is to explain some of the possible causes of the recent increase in obesity cases in the ACING and to propose solutions.</p>
+<p class="h">Possible causes of obesity</p><p>One of the possible causes of this situation is the food in the mess hall and the canteen. It has been noticed that vegetables are served only one day a week and fried food is served every day. Moreover, in the canteen, the options are just cakes, pizzas or sandwiches.</p><p>Furthermore, our department has seen a sharp decrease in the number of people who do sport in the mornings, probably due to maneuvers or classes.</p>
+<p class="h">Action plan</p><p>Our proposal is to change the menus in the mess hall to include more vegetables, less fried food and more fresh food with protein and vitamins. In the canteen, healthy options should also be on offer, such as fruit and vegetable sandwiches.</p><p>Moreover, the different departments should include one hour of compulsory sport for all staff in the mornings, alternating between cardio and strength sessions.</p>
 <p class="h">Conclusion</p><p>All in all, being fit and healthy is a key part of being a soldier. Therefore, action needs to be taken by the management to improve nutrition in the unit and ensure all the staff do enough sport.</p>`
   }
 };
@@ -750,6 +750,7 @@ const CHECKS=[
   ["passive","Passive voice", t=>/\b(is|are|was|were|be|been|being)\s+(\w+ly\s+)?(\w+ed|built|sent|set|done|made|given|taken|seen|carried|held|found|known|spent|kept|brought|put|shown|written)\b/i.test(t)],
   ["concl","A conclusion section", t=>/\b(conclusion|recommendation|to sum up|all in all|to conclude|in conclusion)\b/i.test(t)],
   ["nocontr","No contractions", t=>!/(n['’]t\b|['’](re|ve|ll|m|d)\b|\b(it|that|there|he|she|what|let|here|who)['’]s\b)/i.test(t)],
+  ["len","About 200 words (180–220)", t=>{const w=(t.trim().match(/\S+/g)||[]).length; return w>=180&&w<=220;}],
   ["noyou","No “you” or direct questions", t=>!/\byou(r|rs)?\b/i.test(t) && !/\?/.test(t)]
 ];
 function runChecks(){

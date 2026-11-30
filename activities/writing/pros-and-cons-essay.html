@@ -241,7 +241,7 @@ textarea:focus{border-color:var(--color-text);outline:none}
 .counter .track{flex:1;min-width:160px;height:12px;background:var(--color-neutral-300);position:relative;overflow:hidden}
 .counter .track span{position:absolute;inset:0 auto 0 0;width:0;background:var(--color-text);transition:width .3s,background .3s}
 .counter .track span.good{background:var(--color-accent)}
-.counter .track em{position:absolute;top:0;bottom:0;left:75%;width:25%;background:var(--color-accent-300)}
+.counter .track em{position:absolute;top:0;bottom:0;left:81.8%;width:18.2%;background:var(--color-accent-300)}
 .counter b{color:var(--color-text)}
 .checklist{display:flex;flex-direction:column;margin-top:6px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--color-divider);font-size:16px;cursor:pointer;margin:0}
@@ -489,9 +489,9 @@ textarea:focus{border-color:var(--color-text);outline:none}
   <div class="wgrid">
     <div class="card" style="min-width:0">
       <label for="draft"><h3 style="margin:0">Write your essay</h3></label>
-      <p class="hint" style="font-size:15.5px;margin:2px 0 6px">Aim for 150–200 words in four paragraphs. Each task keeps its own draft in this browser.</p>
+      <p class="hint" style="font-size:15.5px;margin:2px 0 6px">Aim for about 200 words (180–220) in four paragraphs. Each task keeps its own draft in this browser.</p>
       <textarea id="draft" spellcheck="false" aria-describedby="words"></textarea>
-      <div class="counter"><span id="words"><b>0</b> words</span><div class="track" aria-hidden="true"><em></em><span id="word-bar"></span></div><span id="word-hint">Target: 150–200</span></div>
+      <div class="counter"><span id="words"><b>0</b> words</span><div class="track" aria-hidden="true"><em></em><span id="word-bar"></span></div><span id="word-hint">Target: 180–220</span></div>
       <div class="controls">
         <button type="button" class="secondary" id="use-template"><svg><use href="#i-note"/></svg>Use the magic template</button>
         <button type="button" class="secondary" id="download"><svg><use href="#i-down"/></svg>Download draft</button>
@@ -595,9 +595,9 @@ const models = [
     task:'Escribe un ensayo sobre deportes de aventura. Menciona al menos 3 deportes extremos' + L1 + ' y explica las ventajas y desventajas que puede tener la práctica de este tipo de actividades' + L2 + '.',
     paras:[
       [1, M('open','Would you like to feel an adrenaline rush?') + ' If your answer is “yes”, why not try one of the popular adventure sports? Some of the most common are ' + M('l1','parachuting, bungee jumping, mountain biking and parkour') + '. ' + M('con','However') + ', practising these sports also has a negative side. ' + M('open','In this essay, we will analyse') + ' the most important pros and cons of these activities.', 'Introduction · A rhetorical question as a hook, the L1 information (four sports) and the plan of the essay.'],
-      [2, M('pro','To begin with') + ', fans of adventure sports usually enjoy the rush of adrenaline and the feeling of being alive that comes with it. ' + M('explain','This is because') + ' these activities take them far from their daily routine, so they help them de-stress after a hard week. ' + M('add','In addition') + ', they are fun and give people the opportunity to visit incredible places, ' + M('explain','such as') + ' mountains, rivers or the coast.', 'Advantages · Main point, explanation, then a second advantage with examples.'],
-      [3, M('con','On the other hand, the main drawback of') + ' these sports is that they are dangerous. All of them involve serious risks that can even result in death, ' + M('explain','for example') + ', if a parachute fails to open or a harness breaks. ' + M('add','Moreover') + ', they are expensive: you need special equipment, training courses and insurance, and sometimes you have to travel to faraway places.', 'Disadvantages · Contrast linker, the strongest drawback first, an example and a second drawback.'],
-      [4, M('conclude','All things considered') + ', adventure sports have both advantages and disadvantages, and the right choice depends on your personality and your budget. If you are adventurous and courageous – and you have the money – you may want to try one of the sports we mentioned. If, on the contrary, you are calm and cautious, it is better to consider other kinds of activities.', 'Conclusion · Sums up both sides and speaks directly to the reader. No new ideas.']
+      [2, M('pro','To begin with') + ', fans of adventure sports usually enjoy the rush of adrenaline that comes with them. ' + M('explain','This is because') + ' these activities take them far from their daily routine, so they help them de-stress after a hard week. ' + M('add','In addition') + ', they are fun and give people the opportunity to visit incredible places, ' + M('explain','such as') + ' mountains, rivers or the coast.', 'Advantages · Main point, explanation, then a second advantage with examples.'],
+      [3, M('con','On the other hand, the main drawback of') + ' these sports is that they are dangerous. All of them involve serious risks that can even result in death, ' + M('explain','for example') + ', if a parachute fails to open or a harness breaks. ' + M('add','Moreover') + ', they are expensive: you need special equipment, training courses and insurance.', 'Disadvantages · Contrast linker, the strongest drawback first, an example and a second drawback.'],
+      [4, M('conclude','All things considered') + ', adventure sports have both advantages and disadvantages, and the right choice depends on your personality and your budget. If you are adventurous and have the money, try one of them. If you are calm and cautious, other activities may suit you better.', 'Conclusion · Sums up both sides and speaks directly to the reader. No new ideas.']
     ]},
   { label:'Internships', sub:'Follows the magic template', icon:'briefcase', title:'Internships: pros and cons',
     task:'Escribe un ensayo sobre las ventajas y desventajas de las prácticas en empresas' + L2 + '. Menciona tres sectores en los que las prácticas son habituales' + L1 + '.',
@@ -617,7 +617,7 @@ const writeTasks = [
     sample:{ title:'Working from home: pros and cons', paras:[
       [1, M('open','Can you imagine starting work without leaving your house?') + ' For many people, this is already normal, especially for ' + M('l1','programmers, translators and customer service agents') + '. ' + M('con','However') + ', working from home has both pros and cons. ' + M('open','In this essay, I will look at') + ' the most important ones.'],
       [2, M('pro','The main advantage of') + ' working from home is that people do not have to commute. ' + M('explain','This is because') + ' their office is just a few steps away, so they save time and money every day. ' + M('explain','For example') + ', someone who used to spend an hour in traffic can use that time to exercise or cook. ' + M('add','In addition') + ', many remote workers can organise their own timetable.'],
-      [3, M('con','On the other hand, one important drawback is that') + ' remote workers can feel lonely. They spend most of the day alone and have less contact with their colleagues. ' + M('add','Moreover') + ', it can be difficult to switch off, because home and work happen in the same place.'],
+      [3, M('con','On the other hand, one important drawback is that') + ' remote workers can feel lonely. They spend most of the day alone and have less contact with their colleagues. For example, many people miss chatting with workmates during coffee breaks. ' + M('add','Moreover') + ', it can be difficult to switch off, because home and work happen in the same place.'],
       [4, M('conclude','All things considered') + ', working from home has clear benefits, but it is not for everyone. ' + M('conclude','Personally, I believe') + ' that a mix of office days and home days is the best option for most people.']]}},
   { id:'social', short:'Social media',
     es:'Escribe un ensayo sobre las redes sociales. Menciona tres redes sociales populares' + L1 + '. Explica las ventajas y desventajas de usarlas para los jóvenes' + L2 + '.',
@@ -626,7 +626,7 @@ const writeTasks = [
     sample:{ title:'Social media and young people', paras:[
       [1, M('open','Nowadays') + ', it is hard to find a teenager without a smartphone. Most young people use social networks such as ' + M('l1','Instagram, TikTok and WhatsApp') + ' every day. ' + M('con','However') + ', these apps have a positive and a negative side. ' + M('open','In this essay, I will discuss') + ' both.'],
       [2, M('pro','Let’s begin by looking at the advantages.') + ' ' + M('pro','One of the main positives is that') + ' social media helps young people stay in touch with friends and family. ' + M('explain','For example') + ', a student who moves to another city can still talk to old friends every day. ' + M('add','Furthermore') + ', social networks can be a good way to learn new things, from cooking to languages.'],
-      [3, M('con','Turning to the other side of the argument') + ', social media can be addictive. ' + M('explain','To be more precise') + ', many teenagers spend hours scrolling, so they have less time to study or sleep. ' + M('add','What is more') + ', not everything they read online is true, and fake news spreads very quickly.'],
+      [3, M('con','Turning to the other side of the argument') + ', social media can be addictive. ' + M('explain','To be more precise') + ', many teenagers spend hours scrolling, so they have less time to study or sleep. ' + M('add','What is more') + ', not everything they read online is true, and fake news spreads very quickly. For instance, a false story can be shared thousands of times in a few hours.'],
       [4, M('conclude','To sum up') + ', social media is a useful tool, but young people need to use it with care. ' + M('conclude','In my opinion') + ', the benefits outweigh the drawbacks if users set limits on their screen time.']]}},
   { id:'electric', short:'Electric vehicles',
     es:'Escribe un ensayo sobre los vehículos eléctricos. Menciona tres tipos de vehículos eléctricos' + L1 + '. Explica las ventajas y desventajas de usarlos en la ciudad' + L2 + '.',
@@ -634,8 +634,8 @@ const writeTasks = [
     plan:['Which types? For example: cars, scooters, bikes.','Less pollution, cheaper to run, quiet…','High price, few charging points, short range…'],
     sample:{ title:'Electric vehicles in the city', paras:[
       [1, M('open','Have you noticed how many electric vehicles there are in our streets?') + ' ' + M('l1','Electric cars, scooters and bikes') + ' are becoming more popular every year. ' + M('con','Nevertheless') + ', they are not perfect. ' + M('open','This essay will consider') + ' their main pros and cons in the city.'],
-      [2, M('pro','The most important benefit of') + ' electric vehicles is that they are better for the environment. ' + M('explain','This is because') + ' they do not produce smoke, so the air in cities becomes cleaner. ' + M('add','Moreover') + ', they are cheaper to run than petrol vehicles, and they are much quieter.'],
-      [3, M('con','However, there are also some drawbacks.') + ' ' + M('con','The main one is') + ' the price, as an electric car is still more expensive than a traditional one. ' + M('add','In addition') + ', there are not enough charging points in many towns. ' + M('explain','For example') + ', drivers who live in flats often have nowhere to charge their car at night.'],
+      [2, M('pro','The most important benefit of') + ' electric vehicles is that they are better for the environment. ' + M('explain','This is because') + ' they do not produce smoke, so the air in cities becomes cleaner. ' + M('add','Moreover') + ', they are cheaper to run than petrol vehicles, and they are much quieter. For example, a full charge at home costs much less than a tank of petrol.'],
+      [3, M('con','However, there are also some drawbacks.') + ' ' + M('con','The main one is') + ' the price, as an electric car is still more expensive than a traditional one. ' + M('add','In addition') + ', there are not enough charging points in many towns. ' + M('explain','For example') + ', drivers who live in flats often have nowhere to charge their car at night. On top of that, charging a battery takes much longer than filling a tank.'],
       [4, M('conclude','Taking everything into account') + ', electric vehicles have clear benefits for the environment and, in the long term, for our wallets. ' + M('conclude','Personally, I believe') + ' they will be the norm in a few years, once prices fall and there are more charging points.']]}},
   { id:'abroad', short:'Studying abroad',
     es:'Escribe un ensayo sobre estudiar idiomas en el extranjero. Menciona tres países a los que suelen ir los estudiantes' + L1 + '. Explica las ventajas y desventajas de esta experiencia' + L2 + '.',
@@ -644,7 +644,7 @@ const writeTasks = [
     sample:{ title:'Studying a language abroad', paras:[
       [1, M('open','Nowadays') + ', many students decide to spend a summer abroad to improve their English. Popular destinations include ' + M('l1','the United Kingdom, Ireland and Malta') + '. ' + M('con','However') + ', there are both pros and cons to this decision. ' + M('open','In this essay, I will discuss') + ' the most important ones.'],
       [2, M('pro','Let’s begin by looking at the advantages.') + ' ' + M('pro','One of the main positives is that') + ' students have to use the language every day. ' + M('explain','For example') + ', they need English to buy food, take the bus or make friends. ' + M('explain','This can make them') + ' more confident speakers. ' + M('add','In addition') + ', they discover a new culture and become more independent.'],
-      [3, M('con','Turning to the other side of the argument') + ', studying abroad is expensive. ' + M('explain','To be more precise') + ', students have to pay for the course, the flights and the accommodation. ' + M('add','Moreover') + ', some of them feel homesick, especially during the first weeks.'],
+      [3, M('con','Turning to the other side of the argument') + ', studying abroad is expensive. ' + M('explain','To be more precise') + ', students have to pay for the course, the flights and the accommodation. For instance, a three-week course in Dublin can cost more than two thousand euros. ' + M('add','Moreover') + ', some of them feel homesick, especially during the first weeks, when they miss their families and friends.'],
       [4, M('conclude','All things considered') + ', a language course abroad is demanding, both financially and emotionally. ' + M('conclude','You need to weigh up the pros and the cons.') + ' ' + M('conclude','Personally, I believe') + ' the benefits in terms of confidence and independence ' + M('conclude','eventually outweigh any negatives') + '.']]}},
   { id:'shopping', short:'Online shopping',
     es:'Escribe un ensayo sobre las compras por internet. Menciona tres productos que la gente compra a menudo online' + L1 + '. Explica las ventajas y desventajas de comprar por internet' + L2 + '.',
@@ -652,8 +652,8 @@ const writeTasks = [
     plan:['Which products? For example: clothes, books, electronics.','Convenient, open 24 hours a day, easy to compare prices…','You cannot try things on, delivery problems, local shops lose customers…'],
     sample:{ title:'Online shopping: pros and cons', paras:[
       [1, M('open','Why go to a shop when you can buy almost anything from your sofa?') + ' Today, many people buy ' + M('l1','clothes, books and electronics') + ' online. ' + M('con','On the other hand') + ', shopping online also has some disadvantages. ' + M('open','In this essay, I will analyse') + ' both sides.'],
-      [2, M('pro','The first advantage of') + ' online shopping is convenience. Customers can buy what they need at any time of the day, without leaving home. ' + M('add','Furthermore') + ', it is easy to compare prices. ' + M('explain','For instance') + ', in a few minutes you can check several websites and find the best offer.'],
-      [3, M('con','The main drawback is that') + ' you cannot see or try on the product before you buy it. ' + M('explain','As a result') + ', many clothes have to be sent back because they are the wrong size. ' + M('add','In addition') + ', local shops are losing customers, and some of them have had to close.'],
+      [2, M('pro','The first advantage of') + ' online shopping is convenience. Customers can buy what they need at any time of the day, without leaving home. ' + M('add','Furthermore') + ', it is easy to compare prices. ' + M('explain','For instance') + ', in a few minutes you can check several websites and find the best offer. What is more, online shops often have special discounts that are not available in physical stores.'],
+      [3, M('con','The main drawback is that') + ' you cannot see or try on the product before you buy it. ' + M('explain','As a result') + ', many clothes have to be sent back because they are the wrong size. ' + M('add','In addition') + ', local shops are losing customers, and some of them have had to close. This can make town centres feel empty and less lively.'],
       [4, M('conclude','To conclude') + ', online shopping saves time and money, but it can also cause problems. ' + M('conclude','In my view') + ', the best solution is to buy online only when it is really useful and to support local shops whenever possible.']]}},
   { id:'city', short:'Living in a big city',
     es:'Escribe un ensayo sobre vivir en una gran ciudad. Menciona tres servicios o lugares que ofrecen las grandes ciudades' + L1 + '. Explica las ventajas y desventajas de vivir en ellas' + L2 + '.',
@@ -662,7 +662,7 @@ const writeTasks = [
     sample:{ title:'Living in a big city', paras:[
       [1, M('open','Would you prefer to live in a big city or in a small town?') + ' Big cities offer services and places that small towns often lack, such as ' + M('l1','large hospitals, universities and museums') + '. ' + M('con','However') + ', city life is not always easy. ' + M('open','This essay will look at') + ' its main pros and cons.'],
       [2, M('pro','One of the main advantages of') + ' living in a big city is that there are more job opportunities. ' + M('explain','This is because') + ' most large companies have their offices there. ' + M('add','Moreover') + ', public transport is usually good, so you do not need a car. ' + M('add','On top of that') + ', there is always something to do, from concerts to sports events.'],
-      [3, M('con','Nevertheless, there are some important drawbacks.') + ' Housing is very expensive, and many young people cannot afford to rent a flat on their own. ' + M('add','Besides') + ', big cities are often noisy and polluted, which can make people feel stressed.'],
+      [3, M('con','Nevertheless, there are some important drawbacks.') + ' Housing is very expensive, and many young people cannot afford to rent a flat on their own. For example, in some cities a small flat can cost more than half of a normal salary. ' + M('add','Besides') + ', big cities are often noisy and polluted, which can make people feel stressed.'],
       [4, M('conclude','All in all') + ', big cities offer many opportunities, but they also have a high cost. ' + M('conclude','Personally, I think') + ' they are ideal for young people who are starting their careers, while families may prefer a quieter place.']]}}
 ];
 
@@ -963,7 +963,7 @@ exercises.forEach((ex, index) => {
 });
 
 /* ================= YOUR TURN ================= */
-const WMIN = 150, WMAX = 200;
+const WMIN = 180, WMAX = 220;
 const draft = document.querySelector('#draft');
 const draftStatus = document.querySelector('#draft-status');
 const wordBar = document.querySelector('#word-bar');
@@ -1162,7 +1162,7 @@ Rules:
 - Write the task in Spanish, like the example, with the (L1) and (L2) parts.
 - Choose an everyday topic (for example: technology, travel, work, sport, health, the environment, city life).
 - Do not write the essay for me. Wait for my answer.
-- When I send my essay (150–200 words, four paragraphs), give me feedback in English: what I did well, a table of mistakes (My text | Correction | Why), a check of each task requirement and of the structure (introduction, advantages, disadvantages, conclusion), and a corrected version that keeps my ideas.`;
+- When I send my essay (about 200 words, four paragraphs), give me feedback in English: what I did well, a table of mistakes (My text | Correction | Why), a check of each task requirement and of the structure (introduction, advantages, disadvantages, conclusion), and a corrected version that keeps my ideas.`;
 document.querySelector('#new-task-box').textContent = newTask;
 document.querySelector('#copy-new').addEventListener('click', () => copyText(newTask, document.querySelector('#copy-new-status')));
 
