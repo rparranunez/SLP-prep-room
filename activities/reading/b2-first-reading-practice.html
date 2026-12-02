@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2 First Reading Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a printed exam paper, calm and exact
+   IDEA: the B2 First Reading booklet, part by part
+   PICTURE: the paper itself, text beside its questions
+   COLOUR and TYPE: white paper, ink, one exam-blue accent; serif for texts, grotesk for instructions
+   LAYOUT: sticky part tabs, two columns (text | questions) collapsing on phones */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#14171c);--paper:light-dark(#fff,#1d2128);--ink:light-dark(#16181d,#e9ebef);--soft:light-dark(#5b6270,#a4abb8);--line:light-dark(#d9dde4,#333944);--blue:light-dark(#1d4f91,#8fb6ff);--ok:light-dark(#0f7a55,#5fd3a3);--ko:light-dark(#b3261e,#ff8f86);--okbg:light-dark(#e3f4ec,#173a2c);--kobg:light-dark(#fbe6e4,#3e1f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:28px max(5vw,16px) 22px}
+:root[data-theme=dark] header,header{color:light-dark(#fff,#0d1422)}
+header h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;max-width:70ch;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:10px max(5vw,16px);align-items:center}
+nav button,.btn{font:600 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+nav .sp{flex:1}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0d1422)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 60px}
+.part{display:none}.part.on{display:block}
+.inst{background:var(--paper);border-left:5px solid var(--blue);padding:14px 18px;border-radius:8px;margin:0 0 18px;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.text{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 26px;font:17px/1.75 "Source Serif 4",Georgia,serif}
+.text h3{font:600 24px/1.2 "Source Serif 4",serif;text-align:center;margin:0 0 14px}
+.pn{display:inline-block;font:700 13px "Hanken Grotesk";color:var(--soft);width:22px}
+.qs{display:grid;gap:12px;position:sticky;top:76px;max-height:calc(100vh - 90px);overflow:auto;padding-right:4px}
+@media(max-width:900px){.qs{position:static;max-height:none}}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.q .t{font-weight:600;margin:0 0 8px}.q .t b{color:var(--blue);margin-right:6px}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;cursor:pointer}
+.q label:hover{background:var(--bg)}
+.q input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue)}
+.q label.ok{background:var(--okbg)}.q label.ko{background:var(--kobg)}
+.fb{display:none;font-size:14.5px;color:var(--soft);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.checked .fb{display:block}
+.gap{white-space:nowrap;font-family:"Hanken Grotesk",sans-serif}
+.gap b{color:var(--blue);margin:0 4px 0 2px}
+select{font:600 16px "Hanken Grotesk";min-height:38px;border-radius:8px;border:1.5px solid var(--blue);background:var(--paper);color:var(--ink);padding:0 8px}
+select.ok{background:var(--okbg);border-color:var(--ok)}select.ko{background:var(--kobg);border-color:var(--ko)}
+.sents{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sents li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:flex;gap:12px;font:16px/1.5 "Source Serif 4",serif}
+.sents b{font:700 17px "Hanken Grotesk";color:var(--blue)}
+.people{display:grid;gap:12px}
+.people article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font:16.5px/1.7 "Source Serif 4",serif}
+.people h4{margin:0 0 4px;font:700 17px "Hanken Grotesk";display:flex;gap:10px;align-items:center}
+.people h4 span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:light-dark(#fff,#0d1422)}
+.people p{margin:0}
+.m7{display:grid;gap:8px}
+.m7 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.m7 .row b{color:var(--blue);margin-right:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.score{font-weight:700;font-size:18px}
+.result{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin-top:20px}
+.result h2{margin:0 0 8px;font-size:clamp(24px,3vw,32px)}
+.meter{height:12px;background:var(--bg);border-radius:99px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:var(--blue);transition:width .6s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+footer{font-size:14px;color:var(--soft);max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 40px}
+footer a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header><a href="/#reading" style="color:inherit;opacity:.9;text-decoration:none;font-weight:600;display:inline-block;margin-bottom:8px">← SLP Prep Room · Reading</a><h1>B2 First · Reading practice test</h1><p><b>⚠️ This is a Cambridge B2 First model, not an SLP exam.</b> Extra reading practice.<br>Parts 5, 6 and 7 · 22 questions · about 45 minutes. Choose your answers, then press <b>Check my answers</b>.</p></header>
+<nav role="tablist" aria-label="Parts">
+<button role="tab" data-p="p5" aria-selected="true">Part 5</button>
+<button role="tab" data-p="p6" aria-selected="false">Part 6</button>
+<button role="tab" data-p="p7" aria-selected="false">Part 7</button>
+<span class="sp"></span>
+<button class="btn pri" id="check" type="button">Check my answers</button>
+<button class="btn" id="reset" type="button">Start again</button>
+</nav>
+<main>
+<section class="part on" id="p5">
+<p class="inst">You are going to read an article about a man who changed his life. For questions 31–36, choose the answer (A, B, C or D) which you think fits best according to the text.</p>
+<div class="cols"><div class="text"><h3>A new chapter</h3><p><span class="pn">1</span>For eleven years, Jonas Petersen spent his days in a glass office on the fourteenth floor of a bank in Copenhagen. ‘I was good at my job,’ he says, ‘and I was paid well for it. But somewhere along the way I stopped noticing whether it was sunny or raining outside.’ Today he runs a second-hand bookshop in a village of four hundred people in the Norwegian mountains, three hours’ drive from the nearest city. The shop has no website and no card machine, and it opens only when Jonas is not out walking his dog.</p><p><span class="pn">2</span>The decision, he insists, was not as sudden as it sounds. For years he had spent his holidays in the area and had got into the habit of visiting the small shop, then run by an elderly widow named Astrid. ‘I used to joke with her that one day I’d take it off her hands. I don’t think either of us took it seriously.’ When Astrid wrote to him three years ago to say she was finally retiring and would rather sell to someone who loved the place than to a stranger, Jonas found that the joke had stopped being funny. ‘I read the letter on the train to work and I knew, before I reached my station, what I was going to do. What surprised me was how calm I felt.’</p><p><span class="pn">3</span>His family were less calm. His mother, he recalls with a smile, asked whether he was ill. Friends were divided: some envied him openly; others predicted he would be back in Copenhagen within a year. ‘The ones who were most against it were people who weren’t happy in their own jobs either. I think I made them uncomfortable.’ Jonas does not pretend the first winter was easy. Snow cut the village off for days at a time, the heating failed twice, and on some days not a single customer came through the door. ‘I’d sit there surrounded by thousands of books and read, which sounds lovely, and it was – but I also lay awake at night doing sums.’</p><p><span class="pn">4</span>What saved the shop, in the end, was not tourism but the village itself. Jonas began opening on Thursday evenings for what he calls ‘reading nights’, when locals gather around the stove to read aloud from whatever they happen to be enjoying. Numbers were small at first – Astrid and two of her friends – but word spread. Now the evenings regularly attract thirty people, some of whom drive over an hour to attend. Sales have followed. ‘People buy books from someone they know,’ he explains. ‘That’s an advantage no online shop can take away from me.’</p><p><span class="pn">5</span>Not everything about his old life has been left behind. Jonas still does the shop’s accounts with the precision of a banker, and admits he checks the figures more often than is strictly necessary. He also misses certain things: good coffee, the cinema and, unexpectedly, his colleagues. ‘In an office you’re never really alone. Here I sometimes go a whole day without a conversation, and I’ve had to learn to be comfortable with that.’</p><p><span class="pn">6</span>Would he recommend the same path to others? He hesitates. ‘I’m wary of stories like mine, because they make it sound as if all you need is courage. I had savings, no children, and a shop that was already there. Most people aren’t that lucky.’ Then he smiles. ‘But if you have the chance and you keep thinking about it, maybe that’s telling you something.’</p></div><div class="qs" id="q5"></div></div>
+</section>
+<section class="part" id="p6">
+<p class="inst">You are going to read an article about beekeeping in cities. Six sentences have been removed from the article. Choose from the sentences A–G the one which fits each gap (37–42). There is one extra sentence which you do not need to use.</p>
+<div class="cols"><div class="text"><h3>The buzz on the rooftops</h3><p>Look up at the roofs of many European cities today and you might be surprised by what you see. Among the air-conditioning units and satellite dishes, there are wooden boxes painted white and green. They are beehives, and they belong to a growing number of urban beekeepers. In London alone, the number of registered hives more than doubled in a decade. <span class="gap"><b>37</b><select data-g="37" aria-label="Gap 37"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></span></p>
+<p>For many, the attraction is obvious. Keeping bees connects city dwellers with nature in a way that few other hobbies can. Hanna Kowalski, who keeps four hives on the roof of an office building in Warsaw, describes opening a hive as ‘like opening a door into another world’. <span class="gap"><b>38</b><select data-g="38" aria-label="Gap 38"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></span> ‘Everything else disappears. You can’t think about your emails when you’re surrounded by thirty thousand insects.’</p>
+<p>Cities can actually be surprisingly good places for bees. Parks, gardens, balconies and tree-lined streets offer a wide variety of flowers, often more than in the countryside, where enormous fields may grow only one crop. <span class="gap"><b>39</b><select data-g="39" aria-label="Gap 39"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></span> As a result, honey from urban hives often has a richer, more complex flavour.</p>
+<p>However, not everyone is enthusiastic. Some scientists warn that the boom in urban beekeeping may be doing more harm than good. <span class="gap"><b>40</b><select data-g="40" aria-label="Gap 40"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></span> Honeybees, which are kept in large numbers, compete with these wild species for the same limited supply of flowers.</p>
+<p>A study in Zurich found that in some districts there were simply too many hives for the flowers available. <span class="gap"><b>41</b><select data-g="41" aria-label="Gap 41"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></span> For this reason, some cities have started to limit the number of hives allowed in certain areas.</p>
+<p>Experienced beekeepers agree that the hobby should not be taken up lightly. Bees need regular checks, protection from disease and, in some seasons, extra food. <span class="gap"><b>42</b><select data-g="42" aria-label="Gap 42"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></span> Hanna’s advice to beginners is to plant flowers before buying bees. ‘If you really want to help bees,’ she says, ‘start with the garden, not the hive.’</p></div><div class="qs"><ul class="sents"><li><b>A</b><span>This means that city bees can collect nectar from dozens of different plants.</span></li><li><b>B</b><span>In those areas, wild bees were struggling to find enough food.</span></li><li><b>C</b><span>Wild bees, by contrast, are easy to keep in a back garden.</span></li><li><b>D</b><span>Paris, Berlin and Madrid have seen similar increases.</span></li><li><b>E</b><span>Many newcomers give up after a year or two, when they realise how much work is involved.</span></li><li><b>F</b><span>The problem is that cities are also home to hundreds of species of wild bees, many of which are already in decline.</span></li><li><b>G</b><span>She says it also forces her to slow down and concentrate completely.</span></li></ul></div></div>
+</section>
+<section class="part" id="p7">
+<p class="inst">You are going to read an article in which four people talk about learning something new as adults. For questions 43–52, choose from the people (A–D). The people may be chosen more than once.</p>
+<div class="cols"><div><h3 style="font:600 24px 'Source Serif 4',serif;text-align:center;margin:0 0 12px">Never too late to learn</h3><div class="people"><article><h4><span>A</span>Ruth</h4><p>I took up pottery after my children left home and the house suddenly felt very quiet. I’d always admired handmade cups and bowls, but I assumed you needed some kind of natural talent. My first attempts were a disaster – everything collapsed on the wheel – and I nearly gave up after the third class. What kept me going was the teacher, who laughed at her own early mistakes and even showed us photos of them. Now I go twice a week, and the studio has become a second home. I’ve made friends there of all ages. My kitchen cupboards are full of slightly uneven bowls, but I wouldn’t swap them for anything from a shop.</p></article><article><h4><span>B</span>Daniel</h4><p>Salsa was my wife’s idea, not mine. She’d been asking me for years and I finally agreed, mainly to end the conversation. I expected to hate it: I’m not someone who enjoys being looked at. For the first few weeks I spent the whole class staring at my feet. Then something changed. I stopped worrying about getting the steps exactly right and started listening to the music instead. These days I’m the one who reminds her when it’s Tuesday. Oddly, it has also helped me at work: I’m much less nervous when I have to give presentations.</p></article><article><h4><span>C</span>Mei</h4><p>I learned to code because my job was changing and I didn’t want to be left behind. I did an online course in the evenings, which was hard to fit around work and family, and there were plenty of nights when I shut the laptop in frustration. The course forum was a lifesaver – whatever time it was, there was always someone awake who could explain what I’d done wrong. Six months later I built a small app to organise my team’s schedules, and my manager was so impressed that she asked me to train other people in the department. I’d never have predicted that.</p></article><article><h4><span>D</span>Tomás</h4><p>I started Japanese two years ago, before a trip to Japan that I had been dreaming about for decades. I’m not going to pretend I’m fluent – I can order food and ask for directions, and that’s about it. But I love the process. I study for twenty minutes every morning with an app, and once a week I have a video call with a language exchange partner in Osaka, who is learning Spanish. We spend as much time laughing as studying. People sometimes ask me what the point is at my age. I tell them it keeps my brain busy and I enjoy it. That’s enough.</p></article></div></div><div class="qs"><p style="margin:0;font-weight:700">Which person…</p><div class="m7" id="q7"></div></div></div>
+</section>
+<div class="result" id="result" hidden></div>
+</main>
+<footer><p>Original practice test written in the format of Cambridge B2 First, Reading and Use of English, Parts 5–7. It is not an official Cambridge English paper. Free official sample tests: <a href="https://www.cambridgeenglish.org/exams-and-tests/first/preparation/" target="_blank" rel="noopener">cambridgeenglish.org</a>. Created by Raquel Parra Núñez.</p></footer>
+<script>
+{
+const D={"q5": [{"n": "31", "q": "What does Jonas suggest about his life in Copenhagen in the first paragraph?", "o": ["He found his work there increasingly difficult.", "He had lost touch with the world around him.", "He regretted not earning more money.", "He had too little time for his dog."], "a": 1, "fb": "Paragraph 1: “I stopped noticing whether it was sunny or raining outside.”"}, {"n": "32", "q": "When Jonas read Astrid’s letter, he was surprised by", "o": ["how quickly he had to make a decision.", "how seriously Astrid had taken his joke.", "how much he wanted to leave his job.", "how relaxed he felt about such a big change."], "a": 3, "fb": "Paragraph 2: “What surprised me was how calm I felt.”"}, {"n": "33", "q": "According to Jonas, the friends who were most against his decision", "o": ["felt uneasy because of their own situation.", "were worried about his finances.", "had never visited the area.", "later changed their minds."], "a": 0, "fb": "Paragraph 3: “people who weren’t happy in their own jobs either. I think I made them uncomfortable.”"}, {"n": "34", "q": "What does Jonas mean when he says he “lay awake at night doing sums” (paragraph 3)?", "o": ["He was counting his books.", "He was reading until late.", "He was worried about money.", "He was planning trips to the city."], "a": 2, "fb": "He had no customers, so he was worried about whether the shop could pay for itself."}, {"n": "35", "q": "According to Jonas, the main reason for the shop’s success has been", "o": ["an increase in tourism.", "the support of local people.", "his experience in banking.", "the low prices of his books."], "a": 1, "fb": "Paragraph 4: “What saved the shop… was not tourism but the village itself.”"}, {"n": "36", "q": "In the final paragraph, Jonas suggests that", "o": ["anyone with enough courage should follow his example.", "he would not make the same decision again.", "people should not believe stories they read in the media.", "his circumstances made the decision easier than it would be for most people."], "a": 3, "fb": "“I had savings, no children, and a shop that was already there. Most people aren’t that lucky.”"}], "q7": [{"n": "43", "q": "started the activity to please someone else?", "a": "B"}, {"n": "44", "q": "was motivated by changes in their professional life?", "a": "C"}, {"n": "45", "q": "almost stopped at an early stage?", "a": "A"}, {"n": "46", "q": "has become more confident in a work situation?", "a": "B"}, {"n": "47", "q": "admits that their level is still quite basic?", "a": "D"}, {"n": "48", "q": "was encouraged by someone who talked openly about her own failures?", "a": "A"}, {"n": "49", "q": "was given new responsibilities as a result of what they learned?", "a": "C"}, {"n": "50", "q": "once believed that the activity required a special gift?", "a": "A"}, {"n": "51", "q": "practises with someone who is also learning a language?", "a": "D"}, {"n": "52", "q": "could get help at any time of day?", "a": "C"}], "key6": {"37": "D", "38": "G", "39": "A", "40": "F", "41": "B", "42": "E"}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L='ABCD';
+$('#q5').innerHTML=D.q5.map((q,i)=>`<div class="q" data-i="${i}"><p class="t"><b>${q.n}</b>${q.q}</p>${q.o.map((o,j)=>`<label><input type="radio" name="q${q.n}" value="${j}"><span><b>${L[j]}</b>&nbsp; ${o}</span></label>`).join('')}<div class="fb"></div></div>`).join('');
+$('#q7').innerHTML=D.q7.map(q=>`<div class="row"><span><b>${q.n}</b>${q.q}</span><select data-m="${q.n}" aria-label="Question ${q.n}"><option value="">–</option>${'ABCD'.split('').map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('');
+const show=p=>{$$('nav [role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));$$('.part').forEach(s=>s.classList.toggle('on',s.id===p));scrollTo({top:0})};
+$$('nav [role=tab]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
+function check(){
+  let s5=0,s6=0,s7=0;
+  D.q5.forEach((q,i)=>{const box=$(`.q[data-i="${i}"]`),sel=box.querySelector('input:checked');box.classList.add('checked');
+    box.querySelectorAll('label').forEach((l,j)=>{l.classList.remove('ok','ko');if(j===q.a)l.classList.add('ok');else if(sel&&+sel.value===j)l.classList.add('ko')});
+    if(sel&&+sel.value===q.a)s5+=2;box.querySelector('.fb').innerHTML=`Answer: <b>${L[q.a]}</b>. ${q.fb}`});
+  $$('select[data-g]').forEach(s=>{const ok=s.value===D.key6[s.dataset.g];s.classList.remove('ok','ko');s.classList.add(ok?'ok':'ko');if(ok)s6+=2;s.title='Answer: '+D.key6[s.dataset.g]});
+  D.q7.forEach(q=>{const s=$(`select[data-m="${q.n}"]`),ok=s.value===q.a;s.classList.remove('ok','ko');s.classList.add(ok?'ok':'ko');if(ok)s7++;
+    const row=s.parentElement;let k=row.querySelector('.k');if(!k){k=document.createElement('small');k.className='k';k.style.gridColumn='1/-1';row.appendChild(k)}k.textContent=ok?'✓ Correct':`✗ Answer: ${q.a}`});
+  $$('select[data-g]').forEach(s=>{let k=s.parentElement.querySelector('.k');if(!k){k=document.createElement('small');k.className='k';s.after(k)}k.textContent=s.value===D.key6[s.dataset.g]?' ✓':` ✗ ${D.key6[s.dataset.g]}`});
+  const t=s5+s6+s7,pct=Math.round(t/34*100),r=$('#result');r.hidden=false;
+  r.innerHTML=`<h2>${t} / 34 marks · ${pct}%</h2><div class="meter"><i style="width:0"></i></div><p>Part 5: ${s5}/12 · Part 6: ${s6}/12 · Part 7: ${s7}/10</p><p style="color:var(--soft);margin:0">Questions in Parts 5 and 6 are worth 2 marks; Part 7 questions are worth 1 mark. Open each part to see the correct answers and explanations.</p>`;
+  requestAnimationFrame(()=>r.querySelector('.meter i').style.width=pct+'%');r.scrollIntoView({behavior:'smooth'});
+}
+$('#check').addEventListener('click',check);
+$('#reset').addEventListener('click',()=>{$$('input[type=radio]').forEach(x=>x.checked=false);$$('select').forEach(s=>{s.value='';s.classList.remove('ok','ko')});$$('.k').forEach(k=>k.remove());$$('.q').forEach(b=>{b.classList.remove('checked');b.querySelectorAll('label').forEach(l=>l.classList.remove('ok','ko'))});$('#result').hidden=true;show('p5')});
+}
+</script>
+</body>
+</html>
