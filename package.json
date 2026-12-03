@@ -1,0 +1,9 @@
+{
+  "name": "slp-prep-room",
+  "private": true,
+  "description": "SLP Prep Room site. Dependencies are only used by the WriteRight MCP Netlify function.",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
