@@ -14,3 +14,9 @@
   for = "/content/*"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/.well-known/openai-apps-challenge"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "no-cache"
