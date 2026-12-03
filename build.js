@@ -24,7 +24,7 @@ console.log("posts.json written with " + posts.length + " posts");
 const site = "https://slp-prep-room.netlify.app";
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith(".html") ? [path.join(d, e.name)] : []);
-const pages = ["/", ...walk(path.join(__dirname, "activities")).map(f => "/" + path.relative(__dirname, f).split(path.sep).join("/"))];
+const pages = ["/", ...["activities", "writeright"].flatMap(d => walk(path.join(__dirname, d))).map(f => "/" + path.relative(__dirname, f).split(path.sep).join("/").replace(/index\.html$/, ""))];
 fs.writeFileSync(path.join(__dirname, "sitemap.xml"),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   pages.map(u => `  <url><loc>${site}${u}</loc></url>`).join("\n") + "\n</urlset>\n");

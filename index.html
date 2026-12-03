@@ -216,6 +216,7 @@ const KINDS={task:"SLP task",material:"My material",activity:"Activity",link:"Li
 const FEATURED=[
  {tag:"slp-task",head:"SLP tasks",sub:"What the examiner will ask you to do: vocabulary, models and practice",badge:"SLP task",rest:"More resources"},
  {tag:"types-of-writing",head:"Types of writing",sub:"Model texts and practice for each type",badge:"Text type",rest:"More resources"},
+ {tag:"feedback-tool",head:"Feedback tool",sub:"Check your draft and plan your next version",badge:"✨ Featured",rest:"More resources"},
  {tag:"reading-tips",head:"Reading tips",sub:"Start here: how to approach the reading test",badge:"💡 Tip",rest:"Reading practice"}
 ];
 const featOf=p=>FEATURED.find(f=>p.tags.includes(f.tag));
@@ -228,7 +229,7 @@ const safeUrl=u=>typeof u==="string"&&(/^https:\/\//i.test(u.trim())||/^\/[^\/]/
 let posts=[];
 const st={skill:"all",q:"",kind:"",level:"",tag:""};
 
-function norm(d){return{id:String(d.id),title:String(d.title||"Untitled"),skill:SK[d.skill]?d.skill:"exam",kind:KINDS[d.kind]?d.kind:"material",level:String(d.level||""),tags:(Array.isArray(d.tags)?d.tags:String(d.tags||"").split(",")).map(t=>String(t).toLowerCase().trim()).filter(Boolean),summary:String(d.summary||""),body:String(d.body||""),url:safeUrl(d.url),date:String(d.date||"").slice(0,10),pinned:!!d.pinned}}
+function norm(d){return{id:String(d.id),title:String(d.title||"Untitled"),skill:SK[d.skill]?d.skill:"exam",kind:KINDS[d.kind]?d.kind:"material",levels:(Array.isArray(d.level)?d.level:String(d.level||"").split(",")).map(l=>String(l).trim()).filter(Boolean),tags:(Array.isArray(d.tags)?d.tags:String(d.tags||"").split(",")).map(t=>String(t).toLowerCase().trim()).filter(Boolean),summary:String(d.summary||""),body:String(d.body||""),url:safeUrl(d.url),date:String(d.date||"").slice(0,10),pinned:!!d.pinned,get level(){return this.levels.join(" · ")}}}
 
 /* Markdown from the panel → safe HTML (simple fallback if the libraries didn't load) */
 function md(t){
@@ -256,7 +257,7 @@ function renderTabs(){
 }
 function filtered(ignoreTag){
   const q=st.q.toLowerCase();
-  return posts.filter(p=>(st.skill==="all"||p.skill===st.skill)&&(!st.kind||p.kind===st.kind)&&(!st.level||p.level===st.level)&&(ignoreTag||!st.tag||p.tags.includes(st.tag))&&(!q||(p.title+" "+p.summary+" "+p.body+" "+p.tags.join(" ")).toLowerCase().includes(q)))
+  return posts.filter(p=>(st.skill==="all"||p.skill===st.skill)&&(!st.kind||p.kind===st.kind)&&(!st.level||p.levels.includes(st.level))&&(ignoreTag||!st.tag||p.tags.includes(st.tag))&&(!q||(p.title+" "+p.summary+" "+p.body+" "+p.tags.join(" ")).toLowerCase().includes(q)))
    .sort((a,b)=>(b.pinned-a.pinned)||b.date.localeCompare(a.date));
 }
 function renderTags(){

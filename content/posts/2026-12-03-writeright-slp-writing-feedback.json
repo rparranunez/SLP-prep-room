@@ -1,0 +1,20 @@
+{
+  "title": "WriteRight — SLP Writing Feedback",
+  "skill": "writing",
+  "kind": "material",
+  "level": [
+    "SLP 1",
+    "SLP 2"
+  ],
+  "tags": [
+    "feedback-tool",
+    "writing",
+    "feedback",
+    "writeright"
+  ],
+  "summary": "Get feedback on your STANAG 6001 writing. Share your teacher’s prompt and your draft to see how well you addressed the Level 1 and Level 2 tasks and what to improve in your next draft.",
+  "body": "",
+  "url": "/writeright/",
+  "date": "2026-12-03",
+  "pinned": false
+}
