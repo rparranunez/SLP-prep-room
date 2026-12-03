@@ -15,7 +15,7 @@
    LAYOUT: modest header, tab row, filters, card list; post opens in a reading panel with related posts. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#11161c);--paper:light-dark(#f4f6f8,#1a2129);--ink:light-dark(#15202b,#e8edf2);--soft:light-dark(#55626f,#9fadba);--line:light-dark(#dde3e8,#2c3641);
---L:#2459d6;--S:#e0533d;--R:#7b45d1;--W:#d98a00;--G:#11806a;--E:light-dark(#15202b,#c9d3dc);--GM:#c2187a;--acc:light-dark(#2459d6,#7ea2ff)}
+--L:#2459d6;--S:#e0533d;--R:#7b45d1;--W:#d98a00;--G:#11806a;--E:light-dark(#15202b,#c9d3dc);--GM:#c2187a;--FT:#3d5a80;--acc:light-dark(#2459d6,#7ea2ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -220,7 +220,7 @@ const KINDS={task:"SLP task",material:"My material",activity:"Activity",link:"Li
 const FEATURED=[
  {tag:"slp-task",head:"SLP tasks",sub:"What the examiner will ask you to do: vocabulary, models and practice",badge:"SLP task",rest:"More resources"},
  {tag:"types-of-writing",head:"Types of writing",sub:"Model texts and practice for each type",badge:"Text type",rest:"More resources"},
- {tag:"feedback-tool",head:"Feedback tool",sub:"Check your draft and plan your next version",badge:"✨ Featured",rest:"More resources"},
+ {tag:"feedback-tool",head:"Feedback tool",sub:"Check your draft and plan your next version",badge:"✨ Feedback tool",rest:"More resources",c:"var(--FT)"},
  {tag:"reading-tips",head:"Reading tips",sub:"Start here: how to approach the reading test",badge:"💡 Tip",rest:"Reading practice"}
 ];
 const featOf=p=>FEATURED.find(f=>p.tags.includes(f.tag));
@@ -276,7 +276,8 @@ function card(p){
   const s=SK[p.skill];
   const f=isFeat(p);
   const tag=p.url?"a":"article";
-  return `<${tag} class="card${f?" feat":""}" ${p.url?linkAttrs(p.url):`tabindex="0" data-open="${esc(p.id)}"`} style="--c:${s.c}">${p.pinned?'<span class="pin">Pinned</span>':f?`<span class="badge">${esc(featOf(p).badge)}</span>`:""}
+  const col=f&&featOf(p).c||s.c;
+  return `<${tag} class="card${f?" feat":""}" ${p.url?linkAttrs(p.url):`tabindex="0" data-open="${esc(p.id)}"`} style="--c:${col}">${p.pinned?'<span class="pin">Pinned</span>':f?`<span class="badge">${esc(featOf(p).badge)}</span>`:""}
   <div class="meta"><span class="kind">${KINDS[p.kind]}</span><span>${s.name}</span>${p.level?`<span>${esc(p.level)}</span>`:""}</div>
   <h3>${esc(p.title)}</h3>${p.summary?`<p>${esc(p.summary)}</p>`:""}
   <div class="meta">${p.tags.slice(0,4).map(t=>"#"+esc(t)).join(" ")}</div></${tag}>`;
