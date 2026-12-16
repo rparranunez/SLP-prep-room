@@ -58,6 +58,19 @@ a.card,a.relbtn{color:inherit;text-decoration:none}
 .card.feat .badge{position:absolute;top:10px;right:12px;font-size:12px;font-weight:600;color:#fff;background:var(--c);border-radius:999px;padding:2px 9px}
 .gridhead{grid-column:1/-1;margin:4px 0 -4px;font-size:20px}
 .gridhead span{font-family:'Source Sans 3',system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--soft);margin-left:8px}
+.recent{margin:4px 0 26px;padding:20px;border-radius:18px;background:var(--paper)}
+.recent[hidden]{display:none}
+.rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:14px}
+.rhead h2{font-size:clamp(22px,2.6vw,28px)}
+.rhead span{color:var(--soft);font-size:15px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.rgrid .card:first-child{grid-column:span 2;border-top-width:8px}
+.rgrid .card:first-child h3{font-size:clamp(21px,2.2vw,26px)}
+@media(max-width:700px){.rgrid .card:first-child{grid-column:auto}}
+.rgrid .pin,.rgrid .badge{display:none}
+.card.feat>.meta:first-of-type,.card:has(>.pin)>.meta:first-of-type{padding-right:120px}
+.rgrid .card>.meta:first-of-type{padding-right:0}
+.new{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 8px;letter-spacing:.02em}
 .empty{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:12px}
 .note{font-size:14px;color:var(--soft);margin:0 0 12px}
 /* reader */
@@ -177,6 +190,11 @@ body.reading{overflow:hidden}
     <button class="chip aboutbtn" type="button" data-about><span class="av" id="aboutAv" aria-hidden="true">R</span>About me</button>
   </header>
 
+  <section class="recent" id="recent" aria-labelledby="recentHead" hidden>
+    <div class="rhead"><h2 id="recentHead">Recently added</h2><span>The newest resources on the site</span></div>
+    <div class="rgrid" id="recentGrid"></div>
+  </section>
+
   <div class="allbar">
     <button class="chip" data-skill="all" aria-pressed="true" type="button">Everything</button>
     <span class="note" id="countNote" style="margin:0"></span>
@@ -271,6 +289,18 @@ function renderTags(){
   tb.innerHTML=(st.tag?"#"+esc(st.tag)+" ✕":"# Tags")+' <span aria-hidden="true">'+(tb.getAttribute("aria-expanded")==="true"?"▴":"▾")+"</span>";
   $("#tagrow").innerHTML=tags.map(t=>`<button class="tag" type="button" data-tag="${esc(t)}" aria-pressed="${st.tag===t}">#${esc(t)}</button>`).join("");
 }
+/* "New" = added in the last 14 days. Recently added = the newest posts, shown on the home view only. */
+const NEW_DAYS=14,RECENT_N=5;
+const isNew=p=>p.date&&(Date.now()-Date.parse(p.date+"T00:00:00"))/864e5<=NEW_DAYS;
+const byDate=(a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id);
+const homeView=()=>st.skill==="all"&&!st.q&&!st.kind&&!st.level&&!st.tag;
+function renderRecent(){
+  const on=homeView()&&posts.length>0;$("#recent").hidden=!on;
+  if(!on)return[];
+  const rec=[...posts].sort(byDate).slice(0,RECENT_N);
+  $("#recentGrid").innerHTML=rec.map(card).join("");
+  return rec;
+}
 const linkAttrs=u=>`href="${esc(u)}"`+(/^https:\/\//i.test(u)?' target="_blank" rel="noopener"':"");
 function card(p){
   const s=SK[p.skill];
@@ -278,13 +308,14 @@ function card(p){
   const tag=p.url?"a":"article";
   const col=f&&featOf(p).c||s.c;
   return `<${tag} class="card${f?" feat":""}" ${p.url?linkAttrs(p.url):`tabindex="0" data-open="${esc(p.id)}"`} style="--c:${col}">${p.pinned?'<span class="pin">Pinned</span>':f?`<span class="badge">${esc(featOf(p).badge)}</span>`:""}
-  <div class="meta"><span class="kind">${KINDS[p.kind]}</span><span>${s.name}</span>${p.level?`<span>${esc(p.level)}</span>`:""}</div>
+  <div class="meta">${isNew(p)?'<span class="new">New</span>':""}<span class="kind">${KINDS[p.kind]}</span><span>${s.name}</span>${p.level?`<span>${esc(p.level)}</span>`:""}</div>
   <h3>${esc(p.title)}</h3>${p.summary?`<p>${esc(p.summary)}</p>`:""}
   <div class="meta">${p.tags.slice(0,4).map(t=>"#"+esc(t)).join(" ")}</div></${tag}>`;
 }
 function render(){
   renderTabs();renderTags();
-  const list=filtered(false);
+  const rec=new Set(renderRecent());
+  const list=filtered(false).filter(p=>!rec.has(p));
   $("#countNote").textContent=`${posts.length} resources`;
   const groups=FEATURED.map(f=>({f,items:list.filter(p=>featOf(p)===f).sort((a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true}))})).filter(g=>g.items.length);
   const shown=new Set(groups.flatMap(g=>g.items));
