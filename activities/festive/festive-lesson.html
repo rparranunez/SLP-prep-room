@@ -120,6 +120,8 @@ mark{background:var(--gold-100);color:inherit;border-bottom:3px solid var(--gold
 .player .meta{flex:1 1 200px}
 .player .meta b{display:block;font-size:18px}
 .player .meta span{font-size:14px;opacity:.9}
+.ptrack{height:6px;border-radius:3px;background:rgb(255 255 255 / .3);margin:8px 0 4px;cursor:pointer;overflow:hidden}
+.ptrack>div{height:100%;background:#fff}
 .player select{font-size:14px;border-radius:999px;border:0;padding:6px 10px;background:rgb(255 255 255 / .9);color:#10241d}
 :root[data-theme=dark] .player,.player{color:#fff}
 @media (prefers-color-scheme:dark){.player{background:#155f45}}
@@ -230,7 +232,7 @@ mark{background:var(--gold-100);color:inherit;border-bottom:3px solid var(--gold
     <div class="row" style="justify-content:center"><span id="pageno" style="font-size:15px;font-weight:700;color:var(--n700)"></span><button type="button" class="btn btn-ghost" data-act="wipe" style="font-size:14px;min-height:36px;padding:4px 12px">Start again</button></div>
     <button type="button" class="btn btn-primary" id="next"></button>
   </div>
-  <div class="wrap credit"><span>SLP Prep Room · Your answers are saved in this browser. Audio uses your browser's English voice.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong> · ACING</span></div>
+  <div class="wrap credit"><span>SLP Prep Room · Your answers are saved in this browser. Listening audio created with ElevenLabs; other audio uses your browser's English voice.</span><span>Created by <strong style="color:var(--color-text)">Raquel Parra Núñez</strong> · ACING</span></div>
 </footer>
 </div>
 
@@ -390,11 +392,21 @@ const canSpeak=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in wi
 function voices(){const v=canSpeak()?speechSynthesis.getVoices():[];const gb=v.filter(x=>/^en[-_]GB/i.test(x.lang));const en=v.filter(x=>/^en/i.test(x.lang));return gb.length?gb.concat(en.filter(x=>!gb.includes(x))):en}
 if(canSpeak())speechSynthesis.onvoiceschanged=()=>{};
 let speaking=null;
-function stopAudio(){if(canSpeak())speechSynthesis.cancel();speaking=null;document.querySelectorAll('[data-playing]').forEach(b=>{b.removeAttribute('data-playing');if(b.dataset.icon)b.innerHTML=PLAY});document.querySelectorAll('.line.now').forEach(l=>l.classList.remove('now'))}
+function stopAudio(){if(window.AUD&&!AUD.paused)AUD.pause();if(canSpeak())speechSynthesis.cancel();speaking=null;document.querySelectorAll('[data-playing]').forEach(b=>{b.removeAttribute('data-playing');if(b.dataset.icon)b.innerHTML=PLAY});document.querySelectorAll('.line.now').forEach(l=>l.classList.remove('now'))}
 function say(text,opt={}){if(!canSpeak())return null;const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=opt.rate||.92;const v=voices();if(v.length)u.voice=v[(opt.voice||0)%v.length];if(opt.pitch)u.pitch=opt.pitch;speechSynthesis.speak(u);return u}
 function playLines(lines,btn,rate){stopAudio();if(!canSpeak()){btn.insertAdjacentHTML('afterend','<span style="font-size:14px"> Audio is not available in this browser.</span>');return}
  const v=voices();const two=v.length>1;speaking=btn;btn.setAttribute('data-playing','1');btn.innerHTML=STOP;
  lines.forEach((l,i)=>{const u=say(l.text,{voice:two?l.v:0,pitch:two?1:(l.v?1.25:.85),rate});if(!u)return;u.onstart=()=>{document.querySelectorAll('.line.now').forEach(x=>x.classList.remove('now'));const el=document.querySelector('[data-line="'+i+'"]');if(el)el.classList.add('now')};if(i===lines.length-1)u.onend=()=>{if(speaking===btn)stopAudio()}})}
+
+/* ================= LISTENING AUDIO (ElevenLabs) ================= */
+const PAUSE='<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const AUD=new Audio('/audio/listening-festive-christmas.mp3');AUD.preload='metadata';window.AUD=AUD;
+const LIS_T=[0,3.5,9.5,12.25,24.2,34.8,43.5,47.3,51.7,59.05],LIS_LEN=64;
+const fmtT=t=>{t=Math.floor(t||0);return Math.floor(t/60)+':'+pad(t%60)};
+function curLine(){if(AUD.paused&&AUD.currentTime===0)return -1;let k=0;LIS_T.forEach((t,i)=>{if(AUD.currentTime>=t)k=i});return k}
+function paintLis(){const f=$('lisfill'),t=$('listime'),b=$('lisbtn');if(f&&AUD.duration)f.style.width=(AUD.currentTime/AUD.duration*100)+'%';if(t)t.textContent=fmtT(AUD.currentTime)+' / '+fmtT(AUD.duration||LIS_LEN);if(b){b.innerHTML=AUD.paused?PLAY:PAUSE;b.setAttribute('aria-label',(AUD.paused?'Play':'Pause')+' the conversation')}const k=curLine();document.querySelectorAll('.line[data-line]').forEach(l=>l.classList.toggle('now',+l.dataset.line===k&&!AUD.ended))}
+['timeupdate','play','pause','ended','loadedmetadata'].forEach(ev=>AUD.addEventListener(ev,paintLis));
+document.addEventListener('change',e=>{if(e.target.id==='lisrate')AUD.playbackRate=+e.target.value});
 
 /* ================= SCORE ================= */
 function scoreParts(){
@@ -437,11 +449,11 @@ function readingHTML(){
 function listeningHTML(){
  const all=LIS.qs.every((q,i)=>st.ans['l'+i]!=null);
  const showS=st.showScript||all;
- const script=LIS.lines.map((l,i)=>`<div class="line" data-line="${i}"><span class="who" style="color:${l[0]==='L'?'var(--red-700)':'var(--green)'}">${LIS.who[l[0]]}</span><span>${esc(l[1])}</span></div>`).join('');
+ const script=LIS.lines.map((l,i)=>`<div class="line${i===curLine()?' now':''}" data-line="${i}" data-act="seek" data-i="${i}" title="Play from here" style="cursor:pointer"><span class="who" style="color:${l[0]==='L'?'var(--red-700)':'var(--green)'}">${LIS.who[l[0]]}</span><span>${esc(l[1])}</span></div>`).join('');
  return `<section class="sec"><div class="head"><span class="big">C</span><div style="flex:1 1 460px"><h2 class="h2">Listening: ${LIS.title}</h2><p class="lead">Lucía, from Seville, and her British colleague James talk about Christmas in their countries. Listen once without reading, answer the questions, then listen again.</p></div></div>
  <div class="split"><div style="display:flex;flex-direction:column;gap:16px">
-  <div class="player"><button type="button" class="btn-play" data-act="playlis" data-icon="1" aria-label="Play the conversation">${PLAY}</button><div class="meta"><b>Christmas here and there</b><span>Conversation · two colleagues · about 1 minute</span></div>
-   <label style="font-size:14px">Speed <select id="lisrate"><option value=".8">Slow</option><option value=".92" selected>Normal</option><option value="1.05">Fast</option></select></label></div>
+  <div class="player"><button type="button" class="btn-play" id="lisbtn" data-act="playlis" aria-label="${AUD.paused?'Play':'Pause'} the conversation">${AUD.paused?PLAY:PAUSE}</button><div class="meta"><b>Christmas here and there</b><span>Conversation · two colleagues · 1 minute</span><div class="ptrack" data-act="scrub" aria-hidden="true"><div id="lisfill" style="width:${AUD.duration?AUD.currentTime/AUD.duration*100:0}%"></div></div><span id="listime">${fmtT(AUD.currentTime)} / ${fmtT(AUD.duration||LIS_LEN)}</span></div>
+   <label style="font-size:14px">Speed <select id="lisrate">${[['.75','Slow'],['1','Normal']].map(o=>`<option value="${o[0]}"${+o[0]===AUD.playbackRate?' selected':''}>${o[1]}</option>`).join('')}</select></label></div>
   <div class="card">${LIS.qs.map((q,i)=>mcq('l'+i,'<span class="kicker" style="display:block">'+q.t+'</span>'+esc(q.stem),q.o.map(esc),q.a,q.why,null,i+1,true)).join('')}</div>
   <div class="tip"><b>Exam tip.</b> ${LIS.tip}</div></div>
   <div style="display:flex;flex-direction:column;gap:16px"><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3 class="h3" style="margin:0">Transcript</h3>${all?'':`<button type="button" class="btn btn-ghost" data-act="script" style="min-height:36px;padding:4px 12px">${showS?'Hide':'Show'} the transcript</button>`}</div>
@@ -545,7 +557,9 @@ document.addEventListener('click',async e=>{
  else if(a==='reset'){const p=b.dataset.p;Object.keys(st.ans).forEach(k=>{if(k.startsWith(p))delete st.ans[k]});if(p==='l')st.showScript=false;save();render(true)}
  else if(a==='say'){stopAudio();say(b.dataset.t)}
  else if(a==='readtext'){stopAudio();say(READ.paras.join(' '),{rate:.9})}
- else if(a==='playlis'){if(b.hasAttribute('data-playing')){stopAudio();return}const r=+($('lisrate')||{value:.92}).value;playLines(LIS.lines.map(l=>({text:l[1].replace('…',','),v:l[0]==='L'?1:0})),b,r)}
+ else if(a==='playlis'){if(AUD.paused){if(canSpeak())speechSynthesis.cancel();AUD.play().catch(()=>{const t=$('listime');if(t)t.textContent='The audio could not play. Check your connection.'})}else AUD.pause()}
+ else if(a==='seek'){AUD.currentTime=LIS_T[+b.dataset.i];if(AUD.paused)AUD.play().catch(()=>{});paintLis()}
+ else if(a==='scrub'){const r=b.getBoundingClientRect();if(AUD.duration){AUD.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*AUD.duration;paintLis()}}
  else if(a==='script'){st.showScript=!st.showScript;save();render(true)}
  else if(a==='chk'){st.checks[b.dataset.key]=!st.checks[b.dataset.key];save();render(true)}
  else if(a==='nextsp'){st.sp=(st.sp+1)%SP.length;st.fb.speak='';st.prompt.speak='';stopAudio();save();render(true)}
