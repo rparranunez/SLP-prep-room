@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role-play with a complication · SLP Prep Room</title>
+<meta name="description" content="STANAG 6001 SLP 2 speaking: the role-play with a complication (P-task). How it works, useful language, vocabulary, models and practice cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE exam practice, calm and confident: you can handle the unexpected
+   IDEA the two exam cards on the table: the candidate card you read aloud, the examiner card face down with the complication
+   PICTURE a scene band with the two cards, a speech bubble and a hidden "?" card
+   COLOUR coral speaking band (same family as Story time), candidate blue, examiner/complication red-coral, ink plum
+   TYPE Lexend 800 titles, 400 text
+   LAYOUT scene band with title and score, section pills, one section per screen, prev/next at the foot */
+:root{color-scheme:light dark;
+--page:light-dark(#fff8f4,#14111c);
+--bg:light-dark(#ffffff,#1d1928);
+--ink:light-dark(#22192f,#f5eee9);
+--surface:light-dark(#fff0e8,#2a2336);
+--acc:#ff5a3c;
+--acc-100:light-dark(#fff1ec,#3a2421);
+--acc-200:light-dark(#ffd9cc,#5b3128);
+--acc-700:light-dark(#b8321a,#ff9a82);
+--blue:light-dark(#2357a8,#9cc0ff);
+--blue-100:light-dark(#e8f0fd,#1f2a40);
+--green:light-dark(#0f7b5a,#6fd6a8);
+--green-100:light-dark(#e3f5ec,#1c3529);
+--gold:light-dark(#8a5d00,#ffd36b);
+--gold-100:light-dark(#fff5d9,#3a321c);
+--n300:light-dark(#efe7e2,#3b3348);
+--n400:light-dark(#d6ccc6,#584e66);
+--n700:light-dark(#5c5160,#c6bdc9);
+--line:light-dark(#ecdcd3,#3d3449);
+--font:"Lexend",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--font);overflow-x:clip}
+p{margin:0 0 10px}p:last-child{margin-bottom:0}
+a{color:var(--acc-700)}
+button,input,textarea,select{font:inherit;color:inherit}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.page{min-height:100vh;display:flex;flex-direction:column}
+.hero{position:relative;height:clamp(170px,21vw,240px);background:#ff7a52;overflow:hidden;color:#22192f}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;height:100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 24px;padding-top:clamp(14px,2.2vw,26px)}
+.hero h1{margin:0;font-weight:800;font-size:clamp(32px,4.6vw,54px);line-height:1;letter-spacing:-.03em;max-width:12em}
+.hero p{margin:6px 0 0;font-weight:500;font-size:15px;max-width:520px}
+.back{display:inline-block;margin-bottom:8px;font-size:14px;font-weight:700;color:#22192f;text-decoration:none;background:rgb(255 255 255 / .82);padding:3px 12px;border-radius:999px}
+.back:hover{background:#fff}
+.score{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;background:rgb(255 255 255 / .88);padding:8px 14px;border-radius:999px;color:#22192f}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;padding-bottom:10px}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.tab:hover{border-color:var(--acc)}
+.tab .n{font-size:12px;font-weight:800;color:var(--acc-700)}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab.on .n{color:#ff9a82}
+.btn{font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 20px;border-radius:999px;border:1.5px solid transparent;cursor:pointer;background:transparent;text-decoration:none}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover:not(:disabled){background:var(--acc-700);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{filter:brightness(1.1)}
+.btn-secondary{border-color:var(--n400);background:var(--bg)}
+.btn-secondary:hover:not(:disabled){border-color:var(--ink)}
+.btn-ghost{color:var(--acc-700)}
+.btn-ghost:hover{background:var(--acc-100)}
+.btn.sm{min-height:36px;padding:5px 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+section.sec{padding:28px 0 36px}
+.head{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:flex-end;margin-bottom:22px}
+.big{flex:0 0 64px;font-size:52px;font-weight:800;line-height:1;color:var(--acc)}
+.h2{margin:0 0 6px;font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:0;font-size:18px;max-width:75ch}
+.h3{margin:0 0 10px;font-weight:800;font-size:21px}
+.kicker{font-weight:700;font-size:14px;color:var(--n700)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+/* exam cards */
+.xcard{border-radius:16px;padding:20px 22px;border:2px solid;position:relative;font-size:17px;line-height:1.6}
+.xcard .lab{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.06em;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.xcard.cand{border-color:var(--blue);background:var(--blue-100)}
+.xcard.cand .lab{background:var(--blue);color:#fff}
+.xcard.exam{border-color:var(--acc);background:var(--acc-100)}
+.xcard.exam .lab{background:var(--acc);color:#22192f}
+.xcard ul{margin:6px 0 10px;padding-left:20px}
+.comp{display:block;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--bg);border-left:5px solid var(--acc);font-weight:700}
+.comp small{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--acc-700)}
+.facedown{border:2px dashed var(--acc);border-radius:16px;min-height:200px;display:grid;place-items:center;text-align:center;padding:22px;background:repeating-linear-gradient(135deg,var(--acc-100) 0 14px,var(--bg) 14px 28px)}
+.facedown b{display:block;font-size:44px;line-height:1;color:var(--acc)}
+.cardsrc{font-size:12px;font-weight:700;color:var(--n700);position:absolute;top:12px;right:16px}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-bottom:26px}
+.step{position:relative;padding:0 10px;text-align:center}
+.step .dot{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;background:var(--bg);border:3px solid var(--ink);position:relative;z-index:1}
+.step.hot .dot{background:var(--acc);border-color:var(--acc);color:#22192f}
+.step::after{content:"";position:absolute;top:29px;left:calc(50% + 29px);right:calc(-50% + 29px);border-top:3px dashed var(--n400)}
+.step:last-child::after{display:none}
+.step b{display:block;font-size:16px;line-height:1.25;margin-bottom:4px}
+.step span{font-size:14px;color:var(--n700);line-height:1.4;display:block}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:12px}.step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:4px 14px;text-align:left;align-items:center}.step .dot{grid-row:span 2;margin:0}.step::after{display:none}}
+.tip{border-radius:18px;padding:16px 18px;background:var(--gold-100)}
+.tip b{color:var(--gold)}
+.dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.dodont ul{margin:0;padding-left:20px}
+.dodont li{margin:4px 0}
+/* phrases */
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.ph:last-child{border-bottom:0}
+.ph .es{grid-column:2;font-size:14px;color:var(--n700);line-height:1.35}
+.say{width:32px;height:32px;border-radius:50%;border:1px solid var(--n400);background:var(--bg);cursor:pointer;display:inline-grid;place-items:center;padding:0;grid-row:span 2;margin-top:1px}
+.say:hover{border-color:var(--acc)}
+.say svg{width:15px;height:15px;fill:currentColor}
+.stagehead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.stagehead .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800}
+.stagehead.hot .num{background:var(--acc);color:#22192f}
+/* questions */
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.qtext{font-size:18px;margin-bottom:10px}
+.qn{display:inline-block;min-width:30px;font-weight:800;color:var(--n700)}
+.said{display:block;margin:6px 0 10px;padding:10px 14px;border-radius:12px;background:var(--acc-100);border-left:5px solid var(--acc);font-style:italic}
+.said small{display:block;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.05em;color:var(--acc-700)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font-size:16px;font-weight:600;text-align:left;padding:10px 16px;min-height:44px;cursor:pointer;border:1.5px solid var(--n400);background:var(--bg);border-radius:14px;line-height:1.4}
+.opts.inline{flex-direction:row;flex-wrap:wrap}
+.opts.inline .opt{border-radius:22px;padding:8px 16px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{border-color:var(--green);background:var(--green-100)}
+.opt.wrong{border-color:var(--acc);background:var(--acc-100)}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:16px;padding:10px 14px;border-radius:12px;background:var(--surface)}
+.why .es{display:block;font-size:15px;color:var(--n700);margin-top:4px}
+.badge{display:inline-block;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px;margin-right:6px}
+.badge.ok{background:var(--green);color:var(--bg)}.badge.bad{background:var(--acc);color:#22192f}
+/* vocab */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{font-size:14px;font-weight:700;padding:7px 14px;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.word{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.word:last-child{border-bottom:0}
+.word .es{grid-column:2;font-size:14px;color:var(--n700);line-height:1.35}
+.word .ex{grid-column:2;font-size:15px;font-style:italic;line-height:1.4}
+/* dialogue */
+.dlg{display:flex;flex-direction:column;gap:8px}
+.ln{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer}
+.ln:hover{background:var(--surface)}
+.ln .who{font-weight:800;font-size:14px;padding-top:2px}
+.ln.C .who{color:var(--blue)}.ln.E .who{color:var(--acc-700)}
+.ln.now{background:var(--gold-100)}
+.ln.cx{background:var(--acc-100);border-left:5px solid var(--acc)}
+.stg{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--n700);margin:10px 0 0 10px}
+.note{font-size:14px;color:var(--n700);margin:2px 0 0;font-style:italic}
+.player{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 18px;border-radius:18px;background:#22192f;color:#fff;margin-bottom:16px}
+.player .play{width:54px;height:54px;border-radius:50%;border:0;background:#ff7a52;color:#22192f;cursor:pointer;display:grid;place-items:center;flex:none}
+.player .play svg{width:22px;height:22px;fill:currentColor}
+.player .meta{flex:1 1 200px}.player .meta b{display:block}.player .meta span{font-size:14px;opacity:.85}
+/* practice */
+.prompt-box{width:100%;font-size:14px;line-height:1.5;padding:12px;border:1.5px solid var(--n400);border-radius:14px;background:var(--bg);min-height:120px;resize:vertical}
+.timer{font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--n300);overflow:hidden}
+.bar>div{height:100%;background:var(--ink);transition:width 1s linear}
+.ideas li{margin:4px 0}
+.foot{border-top:1px solid var(--line);background:var(--bg)}
+.foot .nav{padding-top:14px;padding-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot .credit{padding-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:13px;color:var(--n700)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+@media(max-width:700px){.tabrow{flex-wrap:nowrap;overflow-x:auto}}
+@media(max-width:600px){.big{flex-basis:auto;font-size:40px}.hero p{display:none}.ln{grid-template-columns:1fr;gap:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bob{animation:bob 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}}
+@media print{nav,button,.hero svg{display:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a52"/><stop offset="1" stop-color="#ffb487"/></linearGradient></defs>
+    <rect width="1200" height="240" fill="url(#sky)"/>
+    <path d="M0 200 L1200 186 L1200 240 L0 240Z" fill="#a94a63"/>
+    <path d="M0 214 L1200 202 L1200 240 L0 240Z" fill="#3a2440"/>
+    <g transform="translate(700 112) rotate(-6)">
+      <rect x="6" y="8" width="200" height="120" rx="10" fill="#22192f" opacity=".25"/>
+      <rect width="200" height="120" rx="10" fill="#fff"/>
+      <rect x="14" y="14" width="84" height="18" rx="9" fill="#2357a8"/>
+      <text x="56" y="27.5" text-anchor="middle" font-family="Lexend,sans-serif" font-size="11" font-weight="800" fill="#fff" letter-spacing="1">CANDIDATE</text>
+      <rect x="14" y="44" width="170" height="7" rx="3.5" fill="#cfd8e8"/><rect x="14" y="58" width="150" height="7" rx="3.5" fill="#cfd8e8"/><rect x="14" y="72" width="164" height="7" rx="3.5" fill="#cfd8e8"/><rect x="14" y="94" width="110" height="7" rx="3.5" fill="#cfd8e8"/>
+    </g>
+    <g transform="translate(930 104) rotate(7)">
+      <rect x="6" y="8" width="200" height="120" rx="10" fill="#22192f" opacity=".25"/>
+      <rect width="200" height="120" rx="10" fill="#22192f"/>
+      <rect x="8" y="8" width="184" height="104" rx="6" fill="none" stroke="#ff7a52" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="100" y="80" text-anchor="middle" font-family="Lexend,sans-serif" font-size="56" font-weight="800" fill="#ff7a52">?</text>
+    </g>
+    <g transform="translate(-90 0)"><g class="bob">
+      <path d="M760 22 h150 a16 16 0 0 1 16 16 v34 a16 16 0 0 1 -16 16 h-104 l-22 18 l4 -18 h-28 a16 16 0 0 1 -16 -16 v-34 a16 16 0 0 1 16 -16z" fill="#fff"/>
+      <circle cx="800" cy="55" r="6" fill="#22192f"/><circle cx="836" cy="55" r="6" fill="#22192f"/><circle cx="872" cy="55" r="6" fill="#22192f"/>
+    </g></g>
+    <g fill="#fff" opacity=".35"><circle cx="1150" cy="40" r="3"/><circle cx="1110" cy="70" r="2"/><circle cx="640" cy="40" r="2.5"/><circle cx="1180" cy="120" r="2"/></g>
+  </svg>
+  <div class="wrap">
+    <div><a class="back" href="/#speaking">← SLP Prep Room · Speaking</a><h1>Role-play with a complication</h1><p>Speaking P-task · SLP 2 · ACING</p></div>
+    <div class="score" aria-live="polite"><span>Score</span><b id="score">Not started</b></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="wrap tabrow" id="tabs"></div></nav>
+<main class="wrap" id="main" style="flex:1;width:100%"></main>
+<footer class="foot">
+  <div class="wrap nav">
+    <button type="button" class="btn btn-secondary" id="prev"></button>
+    <div class="row" style="justify-content:center"><span id="pageno" style="font-size:15px;font-weight:700;color:var(--n700)"></span><button type="button" class="btn btn-ghost sm" data-act="wipe">Start again</button></div>
+    <button type="button" class="btn btn-primary" id="next"></button>
+  </div>
+  <div class="wrap credit"><span>SLP Prep Room · Your answers are saved in this browser. Audio uses your browser's English voice.</span><span>Created by <strong style="color:var(--ink)">Raquel Parra Núñez</strong> · ACING</span></div>
+</footer>
+</div>
+
+<script>
+{
+/* ================= CONTENT ================= */
+const STEPS=[
+ {id:'how',label:'How it works'},
+ {id:'lang',label:'Useful language'},
+ {id:'vocab',label:'Vocabulary'},
+ {id:'comp',label:'Complications'},
+ {id:'models',label:'Model role-plays'},
+ {id:'cards',label:'Practice cards'}];
+
+/* ---- Useful language by stage: [phrase, Spanish] ---- */
+const LANG=[
+ {t:'Open and say what you want',p:[['Good morning. I wonder if you could help me.','¿Podría ayudarme?'],['I\'m calling about the new computer course.','Llamo por…'],['I\'d like to book a room for two nights.','Me gustaría…'],['I\'m looking for a present for my nephew.','Estoy buscando…']]},
+ {t:'Ask for information',p:[['Could you tell me what time it starts?','¿Podría decirme…? (pregunta indirecta: sin inversión)'],['Do you know if there are any classes in the evening?','¿Sabe si…?'],['How much does it cost, and what\'s included?','¿Cuánto cuesta y qué incluye?'],['Is it possible to pay by card?','¿Es posible…?']]},
+ {t:'Explain a problem politely',p:[['I\'m afraid there\'s a problem with my suitcase.','Me temo que hay un problema con…'],['When I picked it up, I noticed it had a big crack.','Cuando lo recogí, me di cuenta de que…'],['It was in perfect condition when I left Madrid.','Estaba en perfecto estado cuando…'],['I\'d like to make a complaint, please.','Quisiera poner una reclamación.']]},
+ {t:'React to the complication',hot:1,p:[['Oh, really? That\'s a shame.','Vaya, ¡qué pena!'],['I see. That\'s a bit of a problem, because I need it today.','Ya veo. Es un pequeño problema, porque…'],['Oh no. I wasn\'t expecting that.','No me lo esperaba.'],['That\'s not what I was told on the phone.','No es lo que me dijeron…']]},
+ {t:'Look for alternatives and negotiate',hot:1,p:[['Is there any other option?','¿Hay alguna otra opción?'],['What would you suggest?','¿Qué me sugiere?'],['Would it be possible to change it for a different model?','¿Sería posible…?'],['Could I have a room with a bath instead?','¿Podría… en su lugar?'],['How about a discount, as it\'s not what I asked for?','¿Y si me hace un descuento…?'],['That could work, as long as it arrives before Friday.','Podría valer, siempre que…'],['I\'d rather wait than take a different one.','Prefiero esperar a…']]},
+ {t:'Ask for a solution or compensation',p:[['What can you offer me?','¿Qué me puede ofrecer?'],['I\'m afraid fifty euros isn\'t enough. The suitcase cost two hundred.','Me temo que no es suficiente.'],['I\'d expect a refund or a new one.','Esperaría un reembolso o…'],['In that case, could I have a complaint form, please?','En ese caso, ¿me da una hoja de reclamaciones?']]},
+ {t:'Check and confirm',p:[['Sorry, could you repeat that, please?','Perdone, ¿puede repetirlo?'],['Just to confirm: the bus leaves at four from platform two?','Solo para confirmar…'],['So, if I understand correctly, I need to change in Birmingham.','Entonces, si lo he entendido bien…'],['Could you spell that for me?','¿Me lo puede deletrear?']]},
+ {t:'Close the conversation',p:[['Great, I\'ll take it. Thanks a lot for your help.','Perfecto, me lo quedo. Muchas gracias.'],['I\'ll think about it and come back later.','Lo pensaré y volveré más tarde.'],['Thank you anyway. Have a nice day.','Gracias de todas formas.']]}
+];
+/* quiz: [situation, options, answer, why] */
+const LQ=[
+ ['You need information about a course. You start the phone call. What do you say?',['Tell me about the course.','Hello, I\'m calling about the new computer course. Could you give me some information?','I want information. Now.'],1,'Say who you are or why you are calling, then ask politely. <i>Could you…?</i> is the safest form.'],
+ ['You want to know the price. Which question is correct?',['Could you tell me how much does it cost?','Could you tell me how much it costs?','Could you tell me how much costs it?'],1,'After <i>Could you tell me…</i>, <i>Do you know…</i>, the question is indirect: no <i>does</i>, normal word order. <b>…how much it costs.</b>'],
+ ['The receptionist says there are no rooms with a jacuzzi. What is the best reaction?',['OK. Goodbye.','That\'s impossible. I want a jacuzzi.','Oh, that\'s a shame. Do you have a room with a bath, or a suite?'],2,'React politely, then look for an alternative. Ending the conversation immediately gives the examiner nothing to rate.'],
+ ['You don\'t understand the clerk. What do you say?',['What?','Sorry, could you say that again, please?','Repeat.'],1,'<i>Sorry, could you say that again / repeat that, please?</i> is polite and natural. Asking for repetition is perfectly fine in the exam.'],
+ ['You want to suggest a different option. Which is correct?',['How about if I come on Wednesday instead?','How about I coming on Wednesday?','How about to come on Wednesday?'],0,'<i>How about + -ing</i> (How about coming on Wednesday?) or <i>How about if + clause</i>. Never <i>to</i> + verb.'],
+ ['The agent offers €50 for your broken suitcase, which cost €200. What do you say?',['Fine, thank you!','I\'m afraid that isn\'t enough. The suitcase was quite expensive. Could you offer a replacement instead?','You are a thief.'],1,'Disagree politely: <i>I\'m afraid…</i> + a reason + a counter-proposal. This is exactly the language of SLP 2.'],
+ ['You want to check the information. What do you say?',['Just to confirm: the train leaves at four from platform two?','The train leaves at four. Platform two. Yes?','Confirm the train.'],0,'<i>Just to confirm… / So, if I understand correctly…</i> show the examiner you can check details.'],
+ ['You accept a solution. Which sentence is the most natural?',['I agree with your proposal.','That sounds good. I\'ll take the room with the bath, then.','Yes. Room. Bath.'],1,'<i>That sounds good / That would be great. I\'ll take…, then.</i> Natural and complete.'],
+ ['You prefer to wait for the new model. Which is correct?',['I\'d rather to wait.','I\'d rather wait for the new model.','I rather waiting for the new model.'],1,'<i>I\'d rather + infinitive without to</i>. You can add <i>than + infinitive</i>: I\'d rather wait than buy the old one.'],
+ ['The role-play has a clear solution. How do you finish?',['Thanks a lot for your help. Have a nice day.','Finished.','OK, that\'s all, the role-play is over.'],0,'Stay in role until the end and close as you would in real life.']
+];
+
+/* ---- Vocabulary by setting: [word, Spanish, example] ---- */
+const VOC=[
+ {id:'hotel',name:'Hotel',w:[['a double / single room','habitación doble / individual','I\'d like a double room for three nights.'],['a twin room','habitación con dos camas','We\'d prefer a twin room, please.'],['fully booked','completo, sin habitaciones','I\'m sorry, we\'re fully booked this weekend.'],['check in / check out','registrarse / dejar el hotel','Check-out is at twelve.'],['half board','media pensión','Is breakfast included, or is it half board?'],['a deposit','un depósito, una fianza','We need a deposit of fifty euros.'],['an upgrade','una mejora de categoría','Could you give me an upgrade at no extra cost?'],['a sea view','vistas al mar','Is there a room with a sea view?']]},
+ {id:'travel',name:'Travel',w:[['a single / return ticket','billete de ida / de ida y vuelta','A return ticket to Liverpool, please.'],['delayed / cancelled','con retraso / cancelado','The three o\'clock train has been cancelled.'],['to change trains','hacer transbordo','You\'ll have to change trains in Birmingham.'],['a replacement bus','autobús alternativo','There\'s a replacement bus from Crewe.'],['the platform','el andén','It leaves from platform four.'],['baggage claim','recogida de equipajes','I picked up my suitcase at baggage claim.'],['damaged','dañado','One of my suitcases was damaged during the flight.'],['compensation','indemnización, compensación','Am I entitled to any compensation?']]},
+ {id:'shop',name:'Shopping',w:[['in stock / out of stock','disponible / agotado','I\'m afraid that model is out of stock.'],['the receipt','el tique, el recibo','Have you got the receipt?'],['a refund','un reembolso','I\'d like a refund, please.'],['to exchange','cambiar (por otro)','Can I exchange it for a bigger size?'],['on sale','rebajado','Sale items can\'t be returned.'],['a discount','un descuento','Is there any discount for students?'],['my budget','mi presupuesto','My budget is under two hundred euros.'],['the warranty','la garantía','It comes with a two-year warranty.']]},
+ {id:'food',name:'Restaurant',w:[['to book a table','reservar una mesa','I\'d like to book a table for eight.'],['today\'s specials','los platos del día','What are today\'s specials?'],['we\'ve run out of…','se nos ha acabado…','Sorry, we\'ve run out of soup.'],['I\'m allergic to…','soy alérgico/a a…','I\'m allergic to nuts.'],['a starter / a main course','un entrante / un plato principal','Just a main course for me, please.'],['the bill','la cuenta','Could we have the bill, please?'],['a tip','una propina','Is the tip included?'],['to take away','para llevar','Can I have it to take away?']]},
+ {id:'health',name:'Health',w:[['an appointment','una cita','I\'d like an appointment with Dr Smith.'],['urgent','urgente','It\'s quite urgent, I\'m in a lot of pain.'],['a stomach ache','dolor de estómago','I\'ve had a terrible stomach ache since last night.'],['a temperature / a fever','fiebre','My son has a temperature of 39.'],['a prescription','una receta','You need a prescription for that.'],['over-the-counter medicine','medicamento sin receta','Is there anything over the counter?'],['side effects','efectos secundarios','Does it have any side effects?'],['A&E (UK) / the ER (US)','urgencias','If it gets worse, go to A&E.']]},
+ {id:'phone',name:'Phone calls and services',w:[['to put someone through','pasar la llamada','I\'ll put you through to the department.'],['to hold the line','esperar sin colgar','Could you hold the line, please?'],['to leave a message','dejar un mensaje','Can I leave a message for her?'],['to enrol (US: enroll)','matricularse','I\'d like to enrol on the evening course.'],['the timetable / schedule','el horario','Does it fit into my schedule?'],['a fee','una tarifa, una tasa','Is there an enrolment fee?'],['a form','un formulario','You need to fill in this form.'],['a technician','un técnico','The technician can come next Thursday.']]}
+];
+const VQ=[
+ ['I\'m sorry, we\'re ___ this weekend. There are no rooms left.',['fully booked','out of stock','cancelled'],0,'Hotels, restaurants and flights are <i>fully booked</i>. Products are <i>out of stock</i>.'],
+ ['There\'s no direct train. You\'ll have to ___ in Birmingham.',['change trains','transfer the train','swap trains'],0,'<i>Change trains</i> (hacer transbordo) is the usual expression.'],
+ ['This jacket was ___, so we can\'t give you your money back.',['on sale','in sale','for sale'],0,'<i>On sale</i> = rebajado (also "available to buy"). <i>For sale</i> = se vende.'],
+ ['Have you got the ___? We need it for a refund.',['receipt','recipe','prescription'],0,'<i>Receipt</i> /rɪˈsiːt/ = tique. <i>Recipe</i> = receta de cocina. <i>Prescription</i> = receta médica.'],
+ ['My son has a ___ of 39 degrees.',['temperature','fever of temperature','heat'],0,'<i>Have a temperature</i> or <i>have a fever</i>.'],
+ ['Could you ___ the line, please? I\'ll check.',['hold','wait','keep'],0,'<i>Hold the line / hold on</i> = no cuelgue.'],
+ ['Sorry, we\'ve ___ pork chops. Would you like the fish?',['run out of','finished of','run off'],0,'<i>Run out of</i> something = se nos ha acabado.'],
+ ['The suitcase was ___ during the flight: it has a big crack.',['damaged','injured','hurt'],0,'Objects are <i>damaged</i>. People are <i>injured</i> or <i>hurt</i>.']
+];
+
+/* ---- Complications: [setting, what the candidate asked, examiner line, options, answer, why] ---- */
+const CQ=[
+ ['Hotel','You want a room with a double bed and a jacuzzi.','I\'m afraid we don\'t have any rooms with a jacuzzi.',['Oh. OK, bye.','Oh, that\'s a shame. Do you have a room with a bath, or maybe a suite? If not, could you recommend another hotel nearby?','You must have one. I booked a jacuzzi.'],1,'React, then offer two alternatives and a plan B. The first answer ends the task; the third is aggressive and not true (you didn\'t book).'],
+ ['Toy shop','You want a drone with a camera and GPS for less than 200 euros.','This one has a camera and GPS. It\'s 250 euros.',['That\'s a bit more than I wanted to spend. Do you have anything cheaper with a camera, even without GPS? Or any discounts?','That\'s too expensive.','OK, I\'ll take it.'],0,'You keep your budget in mind, say what matters most (the camera) and ask for options. The other two answers end the conversation too quickly.'],
+ ['Clinic','You need to see your doctor urgently: bad stomach ache.','I\'m sorry, Dr García has been called away on an emergency.',['When is he coming back?','Oh no. I\'m in a lot of pain. Is there another doctor I could see today, or should I go to A&E?','Then I\'ll go home.'],1,'Explain why it\'s urgent and ask for real alternatives. The first question is fine, but alone it\'s too short for SLP 2.'],
+ ['Restaurant','You really want hot soup and pork chops.','I\'m sorry, there\'s a problem in the kitchen. We can only serve cold food today.',['What cold dishes do you have? I was hoping for something hot, but a salad and some cold meat could be fine. Is there any discount?','Cold food? That\'s terrible.','Never mind.'],0,'Ask what is possible, show flexibility and negotiate a little. That shows the range of language the examiner needs.'],
+ ['Train station','You want a ticket on the direct train to Liverpool at three.','Because of the storm, the three o\'clock train has been cancelled.',['So I can\'t go?','Oh no, I need to be in Liverpool tonight. Is there any other way to get there? Maybe a train via another city, or a bus?','Why didn\'t you tell me before?'],1,'Explain your need and ask about specific alternatives. Blaming the clerk does not solve anything.'],
+ ['Airline desk','Your suitcase was damaged during the flight.','We can offer you a voucher for fifty euros.',['Thanks, that\'s great.','No.','I\'m afraid that\'s not enough. The suitcase cost two hundred euros and I can\'t use it anymore. Could you replace it, or give me a refund?'],2,'Politely refuse, give a reason and make a counter-proposal. If the agent still says no, ask for a complaint form.'],
+ ['College','You can only attend classes on Monday and Wednesday evenings.','The course is on Mondays and Thursdays.',['Then I can\'t do it.','I see. I can\'t make it on Thursdays because of work. Is there another group, an online option, or could I join Thursday\'s class later in the year?','Why Thursday?'],1,'Explain the problem with your schedule and ask about options: another group, online classes, a later start.'],
+ ['Pharmacy','Your child has a fever and a headache.','We\'ve got something for the fever, but nothing for headaches at the moment.',['OK, just the fever one, then. Is it suitable for a seven-year-old? And is there another all-night pharmacy nearby for the headache?','That\'s bad.','Give me anything.'],0,'Accept the partial solution, check that it\'s safe for a child and look for the rest elsewhere.']
+];
+
+/* ---- Model role-plays ---- */
+const MODELS=[
+ {id:'drone',title:'The drone',set:'Toy shop',card:'You go to a toy shop trying to find a drone for your nephew. It needs to have a camera and GPS included and cost less than 200 euros. The examiner will be the shop assistant.',
+  exam:'There are drones but they cost 250 euros or more. There is an old model which costs 150, but it doesn\'t have a camera.',
+  lines:[
+   ['stage','Opening'],
+   ['E','Good afternoon! Can I help you?'],
+   ['C','Yes, please. I\'m looking for a present for my nephew. He\'s twelve and he loves drones. I\'d like one with a camera and GPS, and my budget is under two hundred euros.','Says what he wants and gives the key details.'],
+   ['E','Drones are very popular this year. This one has a camera and GPS. It\'s our best seller.'],
+   ['C','It looks great. How much is it?'],
+   ['stage','The complication'],
+   ['E','It\'s two hundred and fifty euros.',null,1],
+   ['C','Oh, I see. That\'s a bit more than I wanted to spend. Do you have anything cheaper with the same features?','Reacts politely and asks for an alternative.'],
+   ['E','I\'m afraid all our drones with a camera and GPS cost two fifty or more. We do have an older model for a hundred and fifty, but it doesn\'t have a camera.',null,1],
+   ['stage','Solving it'],
+   ['C','Hmm, the camera is the most important thing for him, because he wants to make videos. Is there any discount at the moment, or is a cheaper model coming soon?','Explains what matters most and opens new options.'],
+   ['E','There\'s no discount right now, but a new model arrives next week. It\'ll be around a hundred and ninety euros, with a camera.'],
+   ['C','That sounds perfect. His birthday is on the twentieth, so next week is fine. Could you keep one for me, or call me when it arrives?','Accepts, gives a reason and asks for a commitment.'],
+   ['E','Of course. Can I have your name and phone number?'],
+   ['C','Sure. It\'s Javier Ruiz, six hundred, one two three, four five six. And will it have GPS as well?'],
+   ['E','I\'m not sure. I\'ll check with the supplier and tell you when I call.'],
+   ['stage','Closing'],
+   ['C','Great. If it has a camera, I\'ll probably take it anyway. Thank you very much for your help.','Clear ending, still in role.'],
+   ['E','You\'re welcome. We\'ll be in touch. Goodbye!']]},
+ {id:'train',title:'The train to Liverpool',set:'Train station',card:'You are in London and you want to buy tickets to go to Liverpool. You know there is a direct train at 3. Buy a ticket. The examiner is the ticket seller.',
+  exam:'Due to a very bad storm, trains are being delayed and the routes have been changed. Passengers may have to transfer several times, take a bus part of the way, etc.',
+  lines:[
+   ['stage','Opening'],
+   ['E','Good morning. How can I help you?'],
+   ['C','Hello. I\'d like a ticket to Liverpool on the three o\'clock direct train, please.'],
+   ['E','Single or return?'],
+   ['C','Return, please. I\'m coming back on Sunday.'],
+   ['stage','The complication'],
+   ['E','I\'m sorry, but because of the storm, the three o\'clock train has been cancelled, and all trains to the north are delayed.',null,1],
+   ['C','Oh no. I have a meeting in Liverpool at six this evening. Is there any other way to get there today?','Explains why it matters and asks for alternatives.'],
+   ['E','There\'s a train at four to Birmingham. From there you\'d take a replacement bus to Liverpool.',null,1],
+   ['stage','Solving it'],
+   ['C','How long would that take altogether?','Asks for the information he needs to decide.'],
+   ['E','About four and a half hours, if there are no more delays.'],
+   ['C','So I\'d arrive at about half past eight. That\'s too late for my meeting, but at least I\'d be there tonight. Is there a coach from London instead?','Thinks aloud and compares options.'],
+   ['E','There\'s a coach at half past three from Victoria, but it takes around five hours.'],
+   ['C','Then the train and the bus are better. Can I use the same ticket for the replacement bus?'],
+   ['E','Yes, it\'s included.'],
+   ['C','Perfect. And if the trains are back to normal on Sunday, can I travel back directly with this ticket?','Checks the details before accepting.'],
+   ['E','Yes, your return is valid on any train on Sunday. That\'s eighty-five pounds.'],
+   ['stage','Closing'],
+   ['C','Here you are. I\'ll call my colleagues and move the meeting. Thank you for your help.','Clear ending with a final decision.'],
+   ['E','You\'re welcome. Have a good trip.']]}
+];
+
+/* ---- Practice cards. src: 'exam' = card from the exam, 'new' = practice card in the same style ---- */
+const CARDS=[
+ {set:'Work and study',src:'exam',c:'Your teacher has just asked you to describe your English lessons to a military visitor. Give a clear summary that includes:<ul><li>the level of English you get with this course</li><li>the number of classes students have</li><li>the evaluation process: exams and homework.</li></ul>Answer any questions the visitor may have. The examiner will be the visitor.',
+  role:'A military visitor at the academy, interested in the English lessons.',info:['Listen to the summary of the level, the number of classes and the evaluation.','Ask about the material needed, the number of students in each class and what classes are like.'],x:'There is no problem here: the challenge is to answer the visitor\'s follow-up questions with clear, organised information.',ideas:['Organise the information: first…, then…, finally…','Give examples of a typical class.','If you don\'t know something, say so and offer to find out.']},
+ {set:'Phone calls and services',src:'exam',c:'You are trying to enrol in a computer class at a local college. You can only attend class on Monday and Wednesday evenings. Call the Department of Computer Science for information about their new course. Find out as much as possible about the course and how it fits into your schedule. The examiner will take the role of a member of the Department and will answer the phone when you call.',
+  role:'A member of the Department of Computer Science at a college. You answer the phone.',info:['Give information about the new course: content, length, price.'],x:'There are no classes on Monday.',ideas:['Ask if there is another group or an online option.','Ask if you could join the Monday content in another way.','Ask about the next course and its timetable.']},
+ {set:'Health',src:'exam',c:'While you are on holiday in a hotel in San Francisco, your child wakes up with a fever and a headache. You go to an all-night pharmacy and ask for advice on what to do or what medicine to buy. Explain to the pharmacist what is wrong and try to get help with your purchase. The examiner will be the pharmacist.',
+  role:'A pharmacist at an all-night pharmacy.',info:['Ask about the child\'s age and symptoms.'],x:'We have nothing for headaches at the moment.',ideas:['Ask if the fever medicine also helps with pain.','Ask about another all-night pharmacy nearby.','Ask when to see a doctor.']},
+ {set:'Travel',src:'exam',c:'You have just arrived in New York on a flight from Madrid. You are flying with the low-cost airline "Fly-Right Airlines". When you pick up your luggage from the baggage claim, you notice that one of your expensive suitcases has a big crack on one side. The case was in perfect condition when you left Madrid. Go to the airline\'s customer service desk and speak to the agent there to explain your complaint. The examiner will play the part of the airline agent.',
+  role:'An agent at the customer service desk of "Fly-Right Airlines".',info:['Find out which flight the passenger was on.','Ask to see the suitcase.','There are customer complaint forms if the passenger is not satisfied.'],x:'You can only offer a discount voucher of €50 or a second-hand replacement suitcase.',ideas:['Say politely why the offer isn\'t enough.','Ask for a new suitcase or a refund.','Ask for a complaint form and a reference number.']},
+ {set:'Hotel',src:'exam',c:'You want to reserve a room in a hotel. You want a room with a double bed and a jacuzzi. The examiner will be the receptionist.',
+  role:'The receptionist at a hotel.',info:['Ask for dates and number of guests.'],x:'There are no rooms like that.',ideas:['Ask for a different type of room (with a bath, a suite).','Ask for a discount or an upgrade.','Ask for another hotel nearby.']},
+ {set:'Shopping',src:'exam',c:'You go to a toy shop trying to find a drone for your nephew. It needs to have a camera and GPS included and cost less than 200 euros. The examiner will be the shop assistant.',
+  role:'The shop assistant at a toy shop.',info:['Show the drones you have.'],x:'The drones cost 250 euros or more. There is an old model which costs 150, but it doesn\'t have a camera.',ideas:['Ask for discounts or a new model soon.','Decide what matters most: camera, GPS or price.','Ask about another shop.']},
+ {set:'Health',src:'exam',c:'You go to your doctor because you have a really bad stomach ache. The examiner is the nurse at the reception of the clinic. Talk to the nurse because you need to be treated urgently by your doctor.',
+  role:'The nurse at the reception of a clinic.',info:['Ask about the symptoms.'],x:'The doctor was called away on an emergency.',ideas:['Ask for another doctor today.','Ask how long you would have to wait.','Ask where the nearest emergency service is.']},
+ {set:'Restaurant',src:'exam',c:'You go to a restaurant and you really want to have some hot soup and pork chops. The examiner is the waiter serving you.',
+  role:'The waiter at a restaurant.',info:['Take the order.'],x:'There has been a problem in the kitchen and the restaurant can only serve a very limited menu of cold food.',ideas:['Ask what cold food they have.','Ask for a recommendation or a discount.','Ask about another restaurant nearby.']},
+ {set:'Travel',src:'exam',c:'You are in London and you want to buy tickets to go to Liverpool. You know there is a direct train at 3. Buy a ticket. The examiner is the ticket seller.',
+  role:'The ticket clerk at a train station in London.',info:['Ask: single or return? Which day?'],x:'Due to a very bad storm, trains are being delayed and the routes have been changed. Passengers may have to change trains several times, take a bus part of the way, etc.',ideas:['Explain why you need to get there today.','Ask about routes, times and the total journey time.','Check that your ticket is valid on the new route.']},
+ {set:'Travel',src:'new',c:'You have booked a small car online for five days at the airport. You go to the car rental desk to pick it up. The examiner will be the employee at the desk.',
+  role:'An employee at a car rental desk at the airport.',info:['Ask for the booking reference and the driving licence.'],x:'There are no small cars left. There is a large car (€20 more per day) or a small car available in three hours.',ideas:['Ask for the large car at the same price (it isn\'t your fault).','Ask about waiting: is there a café, can they call you?','Ask for a discount or a free extra.']},
+ {set:'Shopping',src:'new',c:'You bought a jacket last week, but it\'s the wrong size. You go back to the shop to get your money back. The examiner will be the shop assistant.',
+  role:'A shop assistant at a clothes shop.',info:['Ask when it was bought and if there\'s a problem with it.'],x:'It was on sale: sale items can\'t be refunded, only exchanged. The customer doesn\'t have the receipt.',ideas:['Ask to exchange it for the right size or another item.','Offer to show the card payment on your phone.','Ask to speak to the manager.']},
+ {set:'Phone calls and services',src:'new',c:'The screen of your phone is broken. You need it for a trip tomorrow morning. Go to a phone repair shop and ask them to fix it. The examiner will be the shop assistant.',
+  role:'A shop assistant at a phone repair shop.',info:['Ask about the model and what happened.','The repair costs €90.'],x:'The new screen won\'t arrive for a week.',ideas:['Ask for a phone you can borrow for the trip.','Ask about another shop that can do it today.','Ask about a temporary repair.']},
+ {set:'Work and study',src:'new',c:'You arrive at a conference where you are going to give a short presentation. Go to the registration desk to get your badge and information pack. The examiner will be the person at the registration desk.',
+  role:'The person at the registration desk of a conference.',info:['Ask for the name and organisation.'],x:'The candidate\'s name is not on the list of speakers.',ideas:['Show the confirmation email on your phone.','Ask to speak to the organiser.','Ask what time your presentation is and where.']},
+ {set:'Hotel',src:'new',c:'You are staying at a hotel for a week. You want to check out on Sunday instead of Saturday because your flight has changed. Speak to the receptionist. The examiner will be the receptionist.',
+  role:'The receptionist at a hotel.',info:['Check the booking.'],x:'The hotel is fully booked on Saturday night.',ideas:['Ask about another room type, even if it\'s more expensive.','Ask if they can store your luggage and recommend another hotel.','Ask about a sister hotel nearby.']},
+ {set:'Restaurant',src:'new',c:'You want to book a table for eight people for a birthday dinner on Friday at 9 p.m. Call the restaurant. The examiner will answer the phone.',
+  role:'A waiter at a restaurant. You answer the phone.',info:['Ask for name, number of people and time.'],x:'There are no tables for eight at 9. There is a table for eight at 10.30, or two tables for four at 9 in different parts of the restaurant.',ideas:['Compare the two options and choose one with reasons.','Ask about Saturday instead.','Ask about a set menu or cake for the birthday.']},
+ {set:'Health',src:'new',c:'You have had toothache for two days. Call the dentist\'s to get an appointment this week. The examiner will be the receptionist.',
+  role:'The receptionist at a dental clinic.',info:['Ask about the pain and availability.'],x:'The dentist is on holiday until Monday.',ideas:['Ask for another dentist at the clinic.','Ask for an emergency clinic.','Ask what you can take for the pain until Monday.']},
+ {set:'Phone calls and services',src:'new',c:'Your internet at home has stopped working and you have to work from home tomorrow. Call the internet company to solve the problem. The examiner will be the person at customer service.',
+  role:'A customer service agent at an internet company.',info:['Ask for the customer number and what lights are on the router.'],x:'A technician can only come next Thursday.',ideas:['Explain why it\'s urgent and ask for an earlier visit.','Ask for a mobile data solution or a discount.','Ask if there is anything you can try yourself.']},
+ {set:'Shopping',src:'new',c:'You want to buy two tickets for a concert on Saturday for you and your partner. Go to the ticket office. The examiner will be the ticket seller.',
+  role:'The ticket seller at a concert hall.',info:['Ask for the day and the number of tickets.'],x:'Saturday is sold out. There are two seats together on Friday, or two separate seats on Saturday.',ideas:['Compare the options and choose one.','Ask about a waiting list or returned tickets.','Ask about prices and seat positions.']},
+ {set:'Travel',src:'new',c:'You left your bag on the train this morning. It has your laptop inside. Call the lost property office at the station. The examiner will answer the phone.',
+  role:'An employee at the lost property office of a train station.',info:['Ask about the train, the time and the bag.'],x:'The bag has been found, but it is at another station 60 km away. The office closes at 5 p.m. and you need ID to collect it.',ideas:['Ask if they can send it to your station.','Ask if someone else can collect it for you.','Ask for opening hours tomorrow.']}
+];
+const SETS=['All',...new Set(CARDS.map(c=>c.set))];
+
+/* ================= STATE ================= */
+const KEY='slp-roleplay-slp2-v1';
+const st={tab:'how',ans:{},vset:'hotel',model:0,cset:'All',ci:0,show:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)Object.assign(st,d)}catch(e){}
+if(!STEPS.some(s=>s.id===st.tab))st.tab='how';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const strip=s=>String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const pad=n=>(n<10?'0':'')+n;
+
+/* ================= AUDIO ================= */
+const SPK='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 0 1 0 8" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
+const STOP='<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+const canSpeak=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function voices(){const v=canSpeak()?speechSynthesis.getVoices():[];const gb=v.filter(x=>/^en[-_]GB/i.test(x.lang));const en=v.filter(x=>/^en/i.test(x.lang));return gb.length?gb.concat(en.filter(x=>!gb.includes(x))):en}
+if(canSpeak())speechSynthesis.onvoiceschanged=()=>{};
+let playing=false;
+function stopAudio(){if(canSpeak())speechSynthesis.cancel();playing=false;const b=$('mplay');if(b)b.innerHTML=PLAY;document.querySelectorAll('.ln.now').forEach(l=>l.classList.remove('now'))}
+function say(text,opt={}){if(!canSpeak())return null;const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=opt.rate||.95;const v=voices();if(v.length)u.voice=v[(opt.voice||0)%v.length];if(opt.pitch)u.pitch=opt.pitch;speechSynthesis.speak(u);return u}
+function playModel(from){
+ stopAudio();if(!canSpeak()){const m=$('mmeta');if(m)m.textContent='Audio is not available in this browser.';return}
+ const M=MODELS[st.model],v=voices(),two=v.length>1;playing=true;const b=$('mplay');if(b)b.innerHTML=STOP;
+ const items=M.lines.map((l,i)=>({l,i})).filter(x=>x.l[0]!=='stage'&&x.i>=(from||0));
+ items.forEach((x,k)=>{const isE=x.l[0]==='E';const u=say(x.l[1],{voice:two?(isE?1:0):0,pitch:two?1:(isE?.85:1.15)});if(!u)return;
+  u.onstart=()=>{document.querySelectorAll('.ln.now').forEach(e=>e.classList.remove('now'));const el=document.querySelector('.ln[data-i="'+x.i+'"]');if(el)el.classList.add('now')};
+  if(k===items.length-1)u.onend=()=>stopAudio()})}
+
+/* ================= SCORE ================= */
+function scoreParts(){const items=[];LQ.forEach((q,i)=>items.push([st.ans['l'+i],q[2]]));VQ.forEach((q,i)=>items.push([st.ans['v'+i],q[2]]));CQ.forEach((q,i)=>items.push([st.ans['c'+i],q[4]]));const d=items.filter(x=>x[0]!=null);return{ok:d.filter(x=>x[0]===x[1]).length,done:d.length,total:items.length}}
+
+/* ================= WIDGETS ================= */
+function mcq(key,stem,opts,a,why,n,inline,pre){
+ const v=st.ans[key],answered=v!=null;
+ const ob=opts.map((o,i)=>{let c='opt';if(answered){if(i===a)c+=' right';else if(i===v)c+=' wrong'}return `<button type="button" class="${c}" data-act="ans" data-k="${key}" data-v="${i}" ${answered?'disabled':''}>${esc(o)}</button>`}).join('');
+ const fb=answered?`<div class="why" aria-live="polite"><span class="badge ${v===a?'ok':'bad'}">${v===a?'Good choice':'Not the best'}</span>${why}</div>`:'';
+ return `<div class="q"><div class="qtext">${n!=null?`<span class="qn">${pad(n)}</span>`:''}${stem}</div>${pre||''}<div class="opts${inline?' inline':''}" role="group">${ob}</div>${fb}</div>`}
+const resetBtn=(p,l)=>`<button type="button" class="btn btn-ghost sm" data-act="reset" data-p="${p}">${l}</button>`;
+const sayBtn=(t,label)=>`<button type="button" class="say" data-act="say" data-t="${esc(t)}" aria-label="Listen: ${esc(label||t)}">${SPK}</button>`;
+
+/* ================= SECTIONS ================= */
+function howHTML(){
+ const flip=!!st.show.howflip;
+ return `<section class="sec"><div class="head"><span class="big">1</span><div style="flex:1 1 460px"><h2 class="h2">How the role-play works</h2><p class="lead">In the SLP 2 speaking test you act out a real-life situation with the examiner. It starts as a simple everyday task, but something goes wrong. Nobody tells you what: you discover the problem during the conversation, and you have to solve it.</p></div></div>
+ <div class="flow">
+  <div class="step"><span class="dot">1</span><b>You get a card</b><span>Read it aloud, so it is on the recording.</span></div>
+  <div class="step"><span class="dot">2</span><b>The examiner starts</b><span>They play the other person: clerk, nurse, waiter…</span></div>
+  <div class="step hot"><span class="dot">!</span><b>A complication appears</b><span>It is on the examiner's card, not on yours.</span></div>
+  <div class="step hot"><span class="dot">✓</span><b>You solve it</b><span>Ask, negotiate, find alternatives, decide.</span></div>
+  <div class="step"><span class="dot">5</span><b>A clear ending</b><span>Close the conversation, still in role.</span></div>
+ </div>
+ <div class="grid g2" style="margin-bottom:24px">
+  <div class="xcard cand"><span class="lab">CANDIDATE</span><span class="cardsrc">Your card</span><p>You want to reserve a room in a hotel. You want a room with a double bed and a jacuzzi.</p><p>The examiner will be the receptionist.</p><div class="row" style="margin-top:10px">${sayBtn('You want to reserve a room in a hotel. You want a room with a double bed and a jacuzzi. The examiner will be the receptionist.','the card')}<span class="kicker">Read it aloud, like in the exam</span></div></div>
+  ${flip?`<div class="xcard exam"><span class="lab">EXAMINER</span><span class="cardsrc">Only the examiner sees this</span><p>You are the receptionist at a hotel. The candidate wants a room with a double bed and a jacuzzi.</p><span class="comp"><small>COMPLICATION</small>There are no rooms like that.</span><p style="margin-top:10px">The candidate has to deal with the complication: try to get a different type of room, go to another hotel, etc.</p><button type="button" class="btn btn-ghost sm" data-act="howflip">Turn the card over again</button></div>`
+  :`<div class="facedown"><div><b>?</b><p style="margin:6px 0 12px;font-weight:700">The examiner's card</p><p class="kicker" style="margin-bottom:12px">You never see it in the exam. Here you can take a look.</p><button type="button" class="btn btn-primary" data-act="howflip">Turn it over</button></div></div>`}
+ </div>
+ <div class="grid g2">
+  <div class="card"><h3 class="h3">What the examiner wants to hear</h3><ul style="margin:0;padding-left:20px">
+   <li>That you <b>understand the situation</b> and say clearly what you want.</li>
+   <li>That you <b>react naturally</b> when something goes wrong.</li>
+   <li>That you <b>find a solution</b>: ask questions, suggest alternatives, negotiate, decide.</li>
+   <li>Polite, natural language: <i>Could you…? I'm afraid… What would you suggest?</i></li>
+   <li>A conversation, not a speech: listen to the examiner and answer what they say.</li></ul></div>
+  <div class="card"><h3 class="h3">Good to know</h3><ul style="margin:0;padding-left:20px">
+   <li>You can ask for <b>a moment to think</b> after reading the card. It's allowed.</li>
+   <li>The examiner acts as if they <b>don't speak Spanish</b>, won't give you words and won't correct you.</li>
+   <li>Keep the details simple: you don't need to translate every word on the card.</li>
+   <li>Don't give up when the problem appears. Saying <i>OK, bye</i> gives the examiner nothing to rate.</li>
+   <li>Stay in role until the end, and finish clearly: <i>Thanks for your help. Goodbye.</i></li></ul></div>
+ </div>
+ <div class="tip" style="margin-top:18px"><b>Level 1 vs level 2.</b> At level 1 the situation is simple: book a room, buy a ticket. At level 2 it is the same situation <b>with a complication</b>: the room isn't available, the train is cancelled. That complication is what shows your level.</div></section>`}
+
+function langHTML(){
+ const answered=LQ.filter((q,i)=>st.ans['l'+i]!=null).length;
+ return `<section class="sec"><div class="head"><span class="big">2</span><div style="flex:1 1 460px"><h2 class="h2">Useful language, step by step</h2><p class="lead">The phrases you need at each stage of the role-play. The two red stages are where the complication appears: that's where you show your level.</p></div></div>
+ <div class="grid g3">${LANG.map((g,i)=>`<div class="card"><div class="stagehead${g.hot?' hot':''}"><span class="num">${i+1}</span><h3 class="h3" style="margin:0;font-size:18px">${esc(g.t)}</h3></div>${g.p.map(p=>`<div class="ph">${sayBtn(p[0])}<span>${esc(p[0])}</span><span class="es">${esc(p[1])}</span></div>`).join('')}</div>`).join('')}</div>
+ <div class="card" style="margin-top:24px"><div class="row" style="justify-content:space-between"><h3 class="h3" style="margin:0">Practice: what would you say?</h3><span class="kicker">${answered} / ${LQ.length} answered</span></div>
+ ${LQ.map((q,i)=>mcq('l'+i,esc(q[0]),q[1],q[2],q[3],i+1)).join('')}
+ <div class="row" style="margin-top:12px">${resetBtn('l','Reset the practice')}</div></div></section>`}
+
+function vocabHTML(){
+ const g=VOC.find(v=>v.id===st.vset)||VOC[0];const answered=VQ.filter((q,i)=>st.ans['v'+i]!=null).length;
+ return `<section class="sec"><div class="head"><span class="big">3</span><div style="flex:1 1 460px"><h2 class="h2">Vocabulary for typical situations</h2><p class="lead">Most role-plays happen in the same places: hotels, stations, shops, restaurants, clinics and on the phone. Choose a situation and learn the key words.</p></div></div>
+ <div class="chips" role="group" aria-label="Situation">${VOC.map(v=>`<button type="button" class="chip" data-act="vset" data-id="${v.id}" aria-pressed="${v.id===g.id}">${esc(v.name)}</button>`).join('')}</div>
+ <div class="split"><div class="card"><h3 class="h3">${esc(g.name)}</h3>${g.w.map(w=>`<div class="word">${sayBtn(w[0]+'. '+w[2],w[0])}<b>${esc(w[0])}</b><span class="es">${esc(w[1])}</span><span class="ex">${esc(w[2])}</span></div>`).join('')}</div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3 class="h3" style="margin:0">Quick check</h3><span class="kicker">${answered} / ${VQ.length}</span></div>
+ ${VQ.map((q,i)=>mcq('v'+i,esc(q[0]).replace('___','<b>_____</b>'),q[1],q[2],q[3],i+1,true)).join('')}
+ <div class="row" style="margin-top:12px">${resetBtn('v','Reset')}</div></div></div></section>`}
+
+function compHTML(){
+ const answered=CQ.filter((q,i)=>st.ans['c'+i]!=null).length;
+ return `<section class="sec"><div class="head"><span class="big">4</span><div style="flex:1 1 460px"><h2 class="h2">Deal with the complication</h2><p class="lead">The examiner has just told you the problem. Before you choose, say your own answer out loud. Then pick the best reaction and read why.</p></div></div>
+ <div class="split"><div class="card"><div class="row" style="justify-content:space-between"><h3 class="h3" style="margin:0">8 complications</h3><span class="kicker">${answered} / ${CQ.length}</span></div>
+ ${CQ.map((q,i)=>mcq('c'+i,`<span class="kicker" style="display:block">${esc(q[0])} · ${esc(q[1])}</span>`,q[3],q[4],q[5],i+1,false,`<span class="said"><small>THE EXAMINER SAYS</small>“${esc(q[2])}” ${''}</span><div class="row" style="margin:-4px 0 10px">${sayBtn(q[2],'the examiner')}<span class="kicker">Listen</span></div>`)).join('')}
+ <div class="row" style="margin-top:12px">${resetBtn('c','Reset')}</div></div>
+ <div style="display:flex;flex-direction:column;gap:16px;position:sticky;top:76px"><div class="card"><h3 class="h3">A good answer has three parts</h3><ol style="margin:0;padding-left:20px"><li><b>React</b>: <i>Oh, that's a shame. / I see.</i></li><li><b>Explain why it matters</b>: <i>…because I need it today.</i></li><li><b>Look for a way out</b>: <i>Is there any other…? Could I…instead? What would you suggest?</i></li></ol></div>
+ <div class="tip"><b>Avoid two extremes.</b> Giving up (<i>OK, bye.</i>) ends the task. Getting angry (<i>That's terrible! You must…</i>) isn't realistic. Be polite and firm.</div></div></div></section>`}
+
+function modelsHTML(){
+ const M=MODELS[st.model];
+ const lines=M.lines.map((l,i)=>l[0]==='stage'?`<div class="stg">${esc(l[1]).toUpperCase()}</div>`:`<div class="ln ${l[0]}${l[3]?' cx':''}" data-i="${i}" data-act="lnplay" title="Play from here"><span class="who">${l[0]==='C'?'Candidate':'Examiner'}</span><span>${esc(l[1])}${l[2]&&st.show.notes?`<span class="note" style="display:block">${esc(l[2])}</span>`:''}</span></div>`).join('');
+ return `<section class="sec"><div class="head"><span class="big">5</span><div style="flex:1 1 460px"><h2 class="h2">Model role-plays</h2><p class="lead">Two complete role-plays based on real exam cards. Listen, follow the stages and notice how the candidate deals with the complication.</p></div></div>
+ <div class="chips" role="group" aria-label="Model">${MODELS.map((m,i)=>`<button type="button" class="chip" data-act="model" data-i="${i}" aria-pressed="${i===st.model}">${esc(m.title)}</button>`).join('')}</div>
+ <div class="split"><div><div class="player"><button type="button" class="play" id="mplay" data-act="mplay" aria-label="Play the role-play">${playing?STOP:PLAY}</button><div class="meta"><b>${esc(M.title)}</b><span id="mmeta">${esc(M.set)} · two voices · click a line to play from there</span></div><label class="row" style="font-size:14px;gap:6px"><input type="checkbox" data-act="notes" ${st.show.notes?'checked':''}> Show comments</label></div>
+ <div class="card"><div class="dlg">${lines}</div></div></div>
+ <div style="display:flex;flex-direction:column;gap:16px">
+  <div class="xcard cand"><span class="lab">CANDIDATE</span><p>${esc(M.card)}</p></div>
+  <div class="xcard exam"><span class="lab">EXAMINER</span><span class="comp"><small>COMPLICATION</small>${esc(M.exam)}</span></div>
+  <div class="tip"><b>Your turn.</b> Close the dialogue and do the same role-play with a partner or an AI. Can you find a different solution?</div></div></div></section>`}
+
+let ptimer=null,prem=60;
+function cardsHTML(){
+ const list=CARDS.map((c,i)=>({c,i})).filter(x=>st.cset==='All'||x.c.set===st.cset);
+ if(!list.some(x=>x.i===st.ci))st.ci=list[0].i;
+ const pos=list.findIndex(x=>x.i===st.ci),C=CARDS[st.ci],sh=st.show['card'+st.ci]||{};
+ const ai=aiPrompt(C);
+ return `<section class="sec"><div class="head"><span class="big">6</span><div style="flex:1 1 460px"><h2 class="h2">Practice cards</h2><p class="lead">${CARDS.filter(c=>c.src==='exam').length} cards from the exam and ${CARDS.filter(c=>c.src==='new').length} new ones in the same style. Read the card aloud, take a moment to think, and play it with a partner or with an AI as the examiner.</p></div></div>
+ <div class="chips" role="group" aria-label="Situation">${SETS.map(s=>`<button type="button" class="chip" data-act="cset" data-s="${esc(s)}" aria-pressed="${s===st.cset}">${esc(s)}</button>`).join('')}</div>
+ <div class="row" style="justify-content:space-between;margin-bottom:14px"><span class="kicker">Card ${pos+1} of ${list.length}${st.cset==='All'?'':' · '+esc(st.cset)}</span><div class="row"><button type="button" class="btn btn-secondary sm" data-act="cprev">← Previous</button><button type="button" class="btn btn-secondary sm" data-act="crand">Random card</button><button type="button" class="btn btn-secondary sm" data-act="cnext">Next →</button></div></div>
+ <div class="split">
+  <div style="display:flex;flex-direction:column;gap:16px">
+   <div class="xcard cand"><span class="lab">CANDIDATE</span><span class="cardsrc">${C.src==='exam'?'Exam card':'Practice card'} · ${esc(C.set)}</span><div>${C.c}</div><div class="row" style="margin-top:12px">${sayBtn(strip(C.c),'the card')}<span class="kicker">Listen to the card, then read it aloud yourself</span></div></div>
+   <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><div><span class="kicker">Thinking time (optional)</span><div class="timer" id="ptime">${pad(Math.floor(prem/60))}:${pad(prem%60)}</div></div><div class="row"><button type="button" class="btn btn-primary sm" data-act="pstart">Start</button><button type="button" class="btn btn-ghost sm" data-act="preset">Reset</button></div></div><div class="bar" style="margin-top:10px"><div id="pfill" style="width:${prem/60*100}%"></div></div></div>
+   <div class="card"><h3 class="h3">Option A · With a partner</h3><p>Your partner is the examiner. Give them your device so they can read their card without you seeing it.</p>
+    ${sh.ex?`<div class="xcard exam"><span class="lab">EXAMINER</span><p><b>Your role:</b> ${esc(C.role)}</p>${C.info.length?`<ul>${C.info.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<span class="comp"><small>COMPLICATION · don't say it at the start</small>${esc(C.x)}</span><p style="margin-top:10px;font-size:15px">Start the role-play yourself. Bring in the complication after two or three exchanges, and make sure it has a clear end.</p></div><button type="button" class="btn btn-ghost sm" data-act="cshow" data-k="ex" style="margin-top:8px">Hide the examiner card</button>`
+    :`<button type="button" class="btn btn-secondary" data-act="cshow" data-k="ex">Show the examiner card (partner only)</button>`}</div>
+   <div class="card"><h3 class="h3">After the role-play</h3>${sh.ideas?`<span class="comp" style="margin:0 0 10px"><small>THE COMPLICATION WAS</small>${esc(C.x)}</span><p style="margin:10px 0 4px;font-weight:700">Ways to solve it:</p><ul class="ideas" style="margin:0;padding-left:20px">${C.ideas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>Finished? See the complication on the card and some ways to solve it.</p><button type="button" class="btn btn-secondary" data-act="cshow" data-k="ideas">Show the complication and ideas</button>`}</div>
+  </div>
+  <div class="card" style="position:sticky;top:76px"><h3 class="h3">Option B · With an AI as the examiner</h3>
+   <p>Copy this request and paste it into any AI chat (Claude, ChatGPT, Gemini…). If the app has a voice mode, use it: it feels much more like the real exam. The AI will invent its own complication, so it will be a surprise.</p>
+   <textarea class="prompt-box" id="aiprompt" readonly aria-label="Request for the AI">${esc(ai)}</textarea>
+   <div class="row" style="margin-top:10px"><button type="button" class="btn btn-blue" data-act="copyai">Copy the request</button><span class="kicker" id="copymsg"></span></div>
+   <p class="kicker" style="margin-top:12px">At the end, the AI will give you feedback on how you dealt with the complication, your language and your fluency.</p></div>
+ </div></section>`}
+function aiPrompt(C){
+ return 'Let\'s practise the role-play of the STANAG 6001 speaking test, level 2 (SLP 2). You are the examiner and I am the candidate.\n\nMY CARD (I will read it aloud first):\n"'+strip(C.c)+'"\n\nYOUR ROLE: '+C.role+'\n\nRULES FOR YOU:\n- Invent ONE realistic complication that fits this situation (something is not available, a change of plan, a problem with the price or the time…). Do not tell me what it is before we start. Bring it in naturally after two or three exchanges.\n- Start the role-play yourself with a natural first line, then wait for my answer. Keep your turns short (one to three sentences) and stay in role.\n- Speak naturally at a normal speed. Do not correct me, do not teach and do not give me words during the role-play.\n- If I give up too quickly, give me a reason to keep trying. Bring the role-play to a clear end after about 10 to 14 turns.\n- When it ends, write "END OF ROLE-PLAY" and give me short feedback in simple English for an SLP 2 student: 1) did I deal with the complication? 2) useful language I used well, 3) up to five corrections (my words → better version), 4) one thing to do better next time.\n\nI\'ll read my card now. Then you start.';
+}
+
+/* ================= TIMER ================= */
+function paintP(){const t=$('ptime'),f=$('pfill');if(t)t.textContent=pad(Math.floor(prem/60))+':'+pad(prem%60);if(f){f.style.width=(prem/60*100)+'%';f.style.background=prem===0?'var(--acc)':'var(--ink)'}}
+function pstart(){if(ptimer)return;if(prem===0)prem=60;ptimer=setInterval(()=>{prem=Math.max(0,prem-1);paintP();if(!prem){clearInterval(ptimer);ptimer=null}},1000)}
+function preset(){clearInterval(ptimer);ptimer=null;prem=60;paintP()}
+
+/* ================= RENDER ================= */
+function render(keep){
+ const y=window.scrollY;
+ $('tabs').innerHTML=STEPS.map((s,i)=>`<button type="button" class="tab${s.id===st.tab?' on':''}" data-act="tab" data-id="${s.id}" ${s.id===st.tab?'aria-current="page"':''}><span class="n">${i+1}</span>${s.label}</button>`).join('');
+ const sc=scoreParts();$('score').textContent=sc.done?sc.ok+' / '+sc.done+' good choices'+(sc.done===sc.total?' · all done!':''):'Not started';
+ const i=STEPS.findIndex(s=>s.id===st.tab),p=STEPS[i-1],n=STEPS[i+1];
+ $('prev').disabled=!p;$('prev').textContent='← '+(p?p.label:'Back');$('next').disabled=!n;$('next').textContent=(n?n.label:'The end')+' →';$('pageno').textContent=(i+1)+' / '+STEPS.length;
+ $('main').innerHTML={how:howHTML,lang:langHTML,vocab:vocabHTML,comp:compHTML,models:modelsHTML,cards:cardsHTML}[st.tab]();
+ const on=document.querySelector('.tab.on'),row=$('tabs');if(on&&row.scrollWidth>row.clientWidth)row.scrollLeft=on.offsetLeft-row.clientWidth/2+on.offsetWidth/2;
+ if(keep)window.scrollTo(0,y);
+}
+function go(id){stopAudio();preset();st.tab=id;save();render();window.scrollTo(0,0)}
+function moveCard(d){const list=CARDS.map((c,i)=>({c,i})).filter(x=>st.cset==='All'||x.c.set===st.cset);let pos=list.findIndex(x=>x.i===st.ci);
+ if(d==='r'){let k;do{k=Math.floor(Math.random()*list.length)}while(list.length>1&&k===pos);pos=k}else pos=(pos+d+list.length)%list.length;
+ st.ci=list[pos].i;stopAudio();preset();save();render(true)}
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='tab')go(b.dataset.id);
+ else if(a==='ans'){st.ans[b.dataset.k]=+b.dataset.v;save();render(true)}
+ else if(a==='reset'){const p=b.dataset.p;Object.keys(st.ans).forEach(k=>{if(k[0]===p)delete st.ans[k]});save();render(true)}
+ else if(a==='say'){stopAudio();say(b.dataset.t)}
+ else if(a==='howflip'){st.show.howflip=!st.show.howflip;save();render(true)}
+ else if(a==='vset'){st.vset=b.dataset.id;save();render(true)}
+ else if(a==='model'){stopAudio();st.model=+b.dataset.i;save();render(true)}
+ else if(a==='notes'){st.show.notes=b.checked;save();render(true)}
+ else if(a==='mplay'){if(playing)stopAudio();else playModel(0)}
+ else if(a==='lnplay'){playModel(+b.dataset.i)}
+ else if(a==='cset'){st.cset=b.dataset.s;stopAudio();preset();save();render(true)}
+ else if(a==='cprev')moveCard(-1);else if(a==='cnext')moveCard(1);else if(a==='crand')moveCard('r');
+ else if(a==='cshow'){const k='card'+st.ci;st.show[k]=st.show[k]||{};st.show[k][b.dataset.k]=!st.show[k][b.dataset.k];save();render(true)}
+ else if(a==='pstart')pstart();else if(a==='preset')preset();
+ else if(a==='copyai'){const t=$('aiprompt').value;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){const ta=$('aiprompt');ta.select();try{ok=document.execCommand('copy')}catch(e2){}}$('copymsg').textContent=ok?'Copied! Now paste it into your AI chat.':'Select the text and copy it.'}
+ else if(a==='wipe'){if(b.dataset.armed){try{localStorage.removeItem(KEY)}catch(err){}Object.assign(st,{ans:{},show:{}});delete b.dataset.armed;b.textContent='Progress cleared';render(true);setTimeout(()=>{b.textContent='Start again'},1800)}else{b.dataset.armed='1';b.textContent='Delete all my answers? Click again';setTimeout(()=>{if(b.dataset.armed){delete b.dataset.armed;b.textContent='Start again'}},4000)}}
+});
+$('prev').addEventListener('click',()=>{const i=STEPS.findIndex(s=>s.id===st.tab);if(i>0)go(STEPS[i-1].id)});
+$('next').addEventListener('click',()=>{const i=STEPS.findIndex(s=>s.id===st.tab);if(i<STEPS.length-1)go(STEPS[i+1].id)});
+const h=location.hash.slice(1);if(STEPS.some(s=>s.id===h))st.tab=h;
+render();
+}
+</script>
+</body>
+</html>
