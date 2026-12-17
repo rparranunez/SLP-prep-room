@@ -164,6 +164,8 @@ section.sec{padding:28px 0 36px}
 .player{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 18px;border-radius:18px;background:#22192f;color:#fff;margin-bottom:16px}
 .player .play{width:54px;height:54px;border-radius:50%;border:0;background:#ff7a52;color:#22192f;cursor:pointer;display:grid;place-items:center;flex:none}
 .player .play svg{width:22px;height:22px;fill:currentColor}
+.ptrack{height:6px;border-radius:3px;background:rgb(255 255 255 / .25);margin:8px 0 4px;cursor:pointer;overflow:hidden}
+.ptrack>div{height:100%;background:#ff7a52}
 .player .meta{flex:1 1 200px}.player .meta b{display:block}.player .meta span{font-size:14px;opacity:.85}
 /* practice */
 .prompt-box{width:100%;font-size:14px;line-height:1.5;padding:12px;border:1.5px solid var(--n400);border-radius:14px;background:var(--bg);min-height:120px;resize:vertical}
@@ -223,7 +225,7 @@ section.sec{padding:28px 0 36px}
     <div class="row" style="justify-content:center"><span id="pageno" style="font-size:15px;font-weight:700;color:var(--n700)"></span><button type="button" class="btn btn-ghost sm" data-act="wipe">Start again</button></div>
     <button type="button" class="btn btn-primary" id="next"></button>
   </div>
-  <div class="wrap credit"><span>SLP Prep Room · Your answers are saved in this browser. Audio uses your browser's English voice.</span><span>Created by <strong style="color:var(--ink)">Raquel Parra Núñez</strong> · ACING</span></div>
+  <div class="wrap credit"><span>SLP Prep Room · Your answers are saved in this browser. Model role-plays recorded with ElevenLabs; other audio uses your browser's English voice.</span><span>Created by <strong style="color:var(--ink)">Raquel Parra Núñez</strong> · ACING</span></div>
 </footer>
 </div>
 
@@ -297,7 +299,7 @@ const CQ=[
 
 /* ---- Model role-plays ---- */
 const MODELS=[
- {id:'drone',title:'The drone',set:'Toy shop',card:'You go to a toy shop trying to find a drone for your nephew. It needs to have a camera and GPS included and cost less than 200 euros. The examiner will be the shop assistant.',
+ {id:'drone',title:'The drone',set:'Toy shop',audio:'/audio/roleplay-drone.mp3',t:[0,3.05,15.45,22.55,25.55,28.6,36.3,46.8,57.15,65.65,74.35,78.05,87,91.8,98.6],card:'You go to a toy shop trying to find a drone for your nephew. It needs to have a camera and GPS included and cost less than 200 euros. The examiner will be the shop assistant.',
   exam:'There are drones but they cost 250 euros or more. There is an old model which costs 150, but it doesn\'t have a camera.',
   lines:[
    ['stage','Opening'],
@@ -319,7 +321,7 @@ const MODELS=[
    ['stage','Closing'],
    ['C','Great. If it has a camera, I\'ll probably take it anyway. Thank you very much for your help.','Clear ending, still in role.'],
    ['E','You\'re welcome. We\'ll be in touch. Goodbye!']]},
- {id:'train',title:'The train to Liverpool',set:'Train station',card:'You are in London and you want to buy tickets to go to Liverpool. You know there is a direct train at 3. Buy a ticket. The examiner is the ticket seller.',
+ {id:'train',title:'The train to Liverpool',set:'Train station',audio:'/audio/roleplay-train.mp3',t:[0,2.65,7.95,10.25,13.95,21.6,28.75,34.7,37.45,41.75,51.8,57.35,63.15,65.5,72.65,78.5,83.95],card:'You are in London and you want to buy tickets to go to Liverpool. You know there is a direct train at 3. Buy a ticket. The examiner is the ticket seller.',
   exam:'Due to a very bad storm, trains are being delayed and the routes have been changed. Passengers may have to transfer several times, take a bus part of the way, etc.',
   lines:[
    ['stage','Opening'],
@@ -407,15 +409,17 @@ const canSpeak=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in wi
 function voices(){const v=canSpeak()?speechSynthesis.getVoices():[];const gb=v.filter(x=>/^en[-_]GB/i.test(x.lang));const en=v.filter(x=>/^en/i.test(x.lang));return gb.length?gb.concat(en.filter(x=>!gb.includes(x))):en}
 if(canSpeak())speechSynthesis.onvoiceschanged=()=>{};
 let playing=false;
-function stopAudio(){if(canSpeak())speechSynthesis.cancel();playing=false;const b=$('mplay');if(b)b.innerHTML=PLAY;document.querySelectorAll('.ln.now').forEach(l=>l.classList.remove('now'))}
+function stopAudio(){if(canSpeak())speechSynthesis.cancel();if(window.__AUD&&!window.__AUD.paused)window.__AUD.pause();playing=false}
 function say(text,opt={}){if(!canSpeak())return null;const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=opt.rate||.95;const v=voices();if(v.length)u.voice=v[(opt.voice||0)%v.length];if(opt.pitch)u.pitch=opt.pitch;speechSynthesis.speak(u);return u}
-function playModel(from){
- stopAudio();if(!canSpeak()){const m=$('mmeta');if(m)m.textContent='Audio is not available in this browser.';return}
- const M=MODELS[st.model],v=voices(),two=v.length>1;playing=true;const b=$('mplay');if(b)b.innerHTML=STOP;
- const items=M.lines.map((l,i)=>({l,i})).filter(x=>x.l[0]!=='stage'&&x.i>=(from||0));
- items.forEach((x,k)=>{const isE=x.l[0]==='E';const u=say(x.l[1],{voice:two?(isE?1:0):0,pitch:two?1:(isE?.85:1.15)});if(!u)return;
-  u.onstart=()=>{document.querySelectorAll('.ln.now').forEach(e=>e.classList.remove('now'));const el=document.querySelector('.ln[data-i="'+x.i+'"]');if(el)el.classList.add('now')};
-  if(k===items.length-1)u.onend=()=>stopAudio()})}
+/* Model role-plays: recorded audio (ElevenLabs) */
+const AUD=new Audio();AUD.preload='metadata';window.__AUD=AUD;let audIdx=-1;
+const fmtT=t=>{t=Math.floor(t||0);return Math.floor(t/60)+':'+pad(t%60)};
+function spokenIdx(M){return M.lines.map((l,i)=>l[0]==='stage'?-1:i).filter(i=>i>=0)}
+function loadModel(){const M=MODELS[st.model];if(audIdx!==st.model){AUD.src=M.audio;audIdx=st.model}}
+function curLn(){const M=MODELS[st.model];if(audIdx!==st.model||(AUD.paused&&AUD.currentTime===0))return -1;let k=0;M.t.forEach((t,i)=>{if(AUD.currentTime>=t-0.05)k=i});return spokenIdx(M)[k]}
+function paintModel(){const b=$('mplay'),f=$('mfill'),tm=$('mtime');playing=!AUD.paused;if(b)b.innerHTML=AUD.paused?PLAY:STOP;if(f&&AUD.duration)f.style.width=(AUD.currentTime/AUD.duration*100)+'%';if(tm)tm.textContent=fmtT(AUD.currentTime)+' / '+fmtT(AUD.duration||0);const k=AUD.ended?-1:curLn();document.querySelectorAll('.ln[data-i]').forEach(l=>l.classList.toggle('now',+l.dataset.i===k))}
+['timeupdate','play','pause','ended','loadedmetadata'].forEach(ev=>AUD.addEventListener(ev,paintModel));
+function playModel(from){if(canSpeak())speechSynthesis.cancel();loadModel();const M=MODELS[st.model];if(from!=null){const k=spokenIdx(M).indexOf(from);if(k>=0)AUD.currentTime=M.t[k]}AUD.play().catch(()=>{const m=$('mmeta');if(m)m.textContent='The audio could not play. Check your connection.'})}
 
 /* ================= SCORE ================= */
 function scoreParts(){const items=[];LQ.forEach((q,i)=>items.push([st.ans['l'+i],q[2]]));VQ.forEach((q,i)=>items.push([st.ans['v'+i],q[2]]));CQ.forEach((q,i)=>items.push([st.ans['c'+i],q[4]]));const d=items.filter(x=>x[0]!=null);return{ok:d.filter(x=>x[0]===x[1]).length,done:d.length,total:items.length}}
@@ -489,10 +493,10 @@ function compHTML(){
 
 function modelsHTML(){
  const M=MODELS[st.model];
- const lines=M.lines.map((l,i)=>l[0]==='stage'?`<div class="stg">${esc(l[1]).toUpperCase()}</div>`:`<div class="ln ${l[0]}${l[3]?' cx':''}" data-i="${i}" data-act="lnplay" title="Play from here"><span class="who">${l[0]==='C'?'Candidate':'Examiner'}</span><span>${esc(l[1])}${l[2]&&st.show.notes?`<span class="note" style="display:block">${esc(l[2])}</span>`:''}</span></div>`).join('');
+ const lines=M.lines.map((l,i)=>l[0]==='stage'?`<div class="stg">${esc(l[1]).toUpperCase()}</div>`:`<div class="ln ${l[0]}${l[3]?' cx':''}${i===curLn()?' now':''}" data-i="${i}" data-act="lnplay" title="Play from here"><span class="who">${l[0]==='C'?'Candidate':'Examiner'}</span><span>${esc(l[1])}${l[2]&&st.show.notes?`<span class="note" style="display:block">${esc(l[2])}</span>`:''}</span></div>`).join('');
  return `<section class="sec"><div class="head"><span class="big">5</span><div style="flex:1 1 460px"><h2 class="h2">Model role-plays</h2><p class="lead">Two complete role-plays based on real exam cards. Listen, follow the stages and notice how the candidate deals with the complication.</p></div></div>
  <div class="chips" role="group" aria-label="Model">${MODELS.map((m,i)=>`<button type="button" class="chip" data-act="model" data-i="${i}" aria-pressed="${i===st.model}">${esc(m.title)}</button>`).join('')}</div>
- <div class="split"><div><div class="player"><button type="button" class="play" id="mplay" data-act="mplay" aria-label="Play the role-play">${playing?STOP:PLAY}</button><div class="meta"><b>${esc(M.title)}</b><span id="mmeta">${esc(M.set)} · two voices · click a line to play from there</span></div><label class="row" style="font-size:14px;gap:6px"><input type="checkbox" data-act="notes" ${st.show.notes?'checked':''}> Show comments</label></div>
+ <div class="split"><div><div class="player"><button type="button" class="play" id="mplay" data-act="mplay" aria-label="Play or pause the role-play">${audIdx===st.model&&!AUD.paused?STOP:PLAY}</button><div class="meta"><b>${esc(M.title)}</b><span id="mmeta">${esc(M.set)} · click a line to play from there</span><div class="ptrack" data-act="mscrub" aria-hidden="true"><div id="mfill" style="width:${audIdx===st.model&&AUD.duration?AUD.currentTime/AUD.duration*100:0}%"></div></div><span id="mtime" style="font-size:13px">${audIdx===st.model?fmtT(AUD.currentTime)+' / '+fmtT(AUD.duration||0):''}</span></div><label class="row" style="font-size:14px;gap:6px"><input type="checkbox" data-act="notes" ${st.show.notes?'checked':''}> Show comments</label></div>
  <div class="card"><div class="dlg">${lines}</div></div></div>
  <div style="display:flex;flex-direction:column;gap:16px">
   <div class="xcard cand"><span class="lab">CANDIDATE</span><p>${esc(M.card)}</p></div>
@@ -556,9 +560,10 @@ document.addEventListener('click',async e=>{
  else if(a==='say'){stopAudio();say(b.dataset.t)}
  else if(a==='howflip'){st.show.howflip=!st.show.howflip;save();render(true)}
  else if(a==='vset'){st.vset=b.dataset.id;save();render(true)}
- else if(a==='model'){stopAudio();st.model=+b.dataset.i;save();render(true)}
+ else if(a==='model'){AUD.pause();st.model=+b.dataset.i;save();render(true)}
  else if(a==='notes'){st.show.notes=b.checked;save();render(true)}
- else if(a==='mplay'){if(playing)stopAudio();else playModel(0)}
+ else if(a==='mplay'){loadModel();if(!AUD.paused)AUD.pause();else{if(canSpeak())speechSynthesis.cancel();AUD.play().catch(()=>{})}}
+ else if(a==='mscrub'){loadModel();const r=b.getBoundingClientRect();if(AUD.duration){AUD.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*AUD.duration;paintModel()}}
  else if(a==='lnplay'){playModel(+b.dataset.i)}
  else if(a==='cset'){st.cset=b.dataset.s;stopAudio();preset();save();render(true)}
  else if(a==='cprev')moveCard(-1);else if(a==='cnext')moveCard(1);else if(a==='crand')moveCard('r');
